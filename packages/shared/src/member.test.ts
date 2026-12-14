@@ -128,17 +128,32 @@ describe('DB 접근 규칙: 회원 데이터는 본인 것만', () => {
   };
 
   beforeAll(async () => {
-    db = await createTestDb(['001_schema.sql', '002_seed_sample.sql']);
-    await db.exec(`
-      insert into auth.users (id) values ('${A}'), ('${B}');
-      grant usage on schema public, auth to anon, authenticated;
-      grant all on all tables in schema public to anon, authenticated;
-      grant execute on all functions in schema public, auth to anon, authenticated;
-    `);
+    // 테이블 권한(grant)은 003 이 준다. 테스트에서 따로 권한을 주지 않아야 실제 Supabase 와 같다
+    db = await createTestDb();
+    await db.exec(`insert into auth.users (id) values ('${A}'), ('${B}')`);
     const ids = await db.query<{ id: string }>(`select id from facilities where slug in ('s01','s02') order by slug`);
     [f1, f2] = ids.rows.map((r) => r.id);
   }, 30_000);
   afterAll(async () => db?.close());
+
+  it('로그인 안 한 사람도 공개 정보는 읽을 수 있고, 초안 시설은 안 보인다', async () => {
+    await as(null);
+    const visible = await db.query<{ slug: string }>(`select slug from facilities`);
+    expect(visible.rows).toHaveLength(29);
+    expect(visible.rows.some((r) => r.slug === 's15')).toBe(false);
+    for (const t of ['business_hours', 'closures', 'prices', 'photos', 'stations', 'notices']) {
+      await expect(db.query(`select 1 from ${t} limit 1`), t).resolves.toBeDefined();
+    }
+    await expect(db.query(`select 1 from favorites`)).rejects.toThrow(/permission denied/);
+    await expect(db.query(`insert into notices (title, body) values ('x', 'y')`)).rejects.toThrow(/permission denied/);
+  });
+
+  it('관리자는 역을 추가할 수 있다 (번호 자동 생성 권한)', async () => {
+    await db.exec(`reset role; insert into admins (user_id) values ('${A}')`);
+    await as(A);
+    await db.query(`insert into stations (name, line, lat, lng) values ('점검역', '1호선', 37.5, 127.0)`);
+    await db.exec(`reset role; delete from admins; delete from stations where name = '점검역'`);
+  });
 
   it('본인 찜은 넣고 읽을 수 있고, 찜 수가 늘어난다', async () => {
     await as(A);

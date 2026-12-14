@@ -17,6 +17,9 @@ export const SUPABASE_MOCK = `
     select nullif(current_setting('test.uid', true), '')::uuid
   $$;
   create role anon; create role authenticated;
+  -- Supabase 처럼 auth.uid() 는 누구나 쓸 수 있게. 테이블 권한은 주지 않는다 (최근 Supabase 와 같음: SQL 의 grant 로 직접 줌)
+  grant usage on schema auth to anon, authenticated;
+  grant execute on function auth.uid() to anon, authenticated;
   create schema storage;
   create table storage.buckets (id text primary key, name text not null, public boolean default false);
   create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text);

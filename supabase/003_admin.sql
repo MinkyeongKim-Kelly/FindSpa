@@ -94,8 +94,21 @@ end $$;
 
 grant execute on function save_facility(jsonb) to authenticated;
 
--- 관리자 웹에서 "내가 관리자인지" 확인할 때 쓴다
-grant execute on function is_admin() to authenticated;
+-- 관리자 웹에서 "내가 관리자인지" 확인할 때 쓴다.
+-- 공개 조회 규칙과 함께 "관리자" 규칙도 검사되므로 로그인 안 한 사람(anon)도 실행할 수 있어야 한다 (항상 false)
+grant execute on function is_admin() to anon, authenticated;
+
+-- ---------- 테이블 사용 권한 ----------
+-- 최근 Supabase 프로젝트는 새 테이블에 앱(anon·authenticated)의 권한을 자동으로 주지 않는다.
+-- 여기서는 "어떤 동작을 할 수 있는가"만 열고, "어떤 행을 볼·쓸 수 있는가"는 001 의 접근 규칙(RLS)이 정한다.
+-- 다시 실행해도 안전하다.
+-- 로그인 안 한 사람: 공개 정보 읽기만
+grant usage on schema public to anon, authenticated;
+grant select on facilities, business_hours, closures, prices, photos, stations, notices to anon;
+-- 로그인한 사람: 읽기·쓰기 동작 허용 (본인 찜·제보·문의, 관리자는 전체 — 실제 허용 범위는 RLS)
+grant select, insert, update, delete on all tables in schema public to authenticated;
+-- 역(stations)의 번호 자동 생성
+grant usage, select on all sequences in schema public to authenticated;
 
 -- ---------- 사진 저장소 ----------
 -- 버킷 이름: facility-photos (누구나 사진을 볼 수 있고, 올리기·지우기는 관리자만)
