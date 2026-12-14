@@ -1,0 +1,557 @@
+-- 자동 생성 파일입니다. 직접 고치지 말고 data/sample-facilities.json 을 고친 뒤
+-- npm run seed:sql 로 다시 만드세요.
+-- 사용법: Supabase SQL Editor 에 전체를 붙여넣고 Run (001_schema.sql 실행 후)
+
+begin;
+
+delete from facilities where data_source = 'sample';
+
+-- s01 한빛 불가마 찜질방
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s01', '한빛 불가마 찜질방', array['jjimjilbang']::facility_category[], '서울역 도보 5분, 불한증막과 소금방이 있는 24시간 찜질방', '02-0000-0001', null, '서울 중구 한강대로 일대 (샘플)', 37.553, 126.969, '서울역', 5, true, false, true, null, null, 13000, array['hot', 'cold', 'sauna']::text[], false, null, array['bulhanjeungmak', 'salt', 'ice']::text[], false, array['sleeping_room', 'restaurant', 'massage', 'locker', 'wifi']::text[], 'unknown', 'not_allowed', 'allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's01'), 0, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's01'), 1, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's01'), 2, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's01'), 3, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's01'), 4, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's01'), 5, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's01'), 6, '00:00', '00:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's01'), 'adult', 'day', '성인 주간', 13000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's01'), 'adult', 'night', '성인 야간', 15000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's01'), 'child', 'all', '아동', 9000, 2);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's01'), 'extra', 'all', '찜질복 추가', 2000, 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s02 소담 스파라운지
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s02', '소담 스파라운지', array['spa', 'jjimjilbang']::facility_category[], '강남역 인근 도심형 스파, 피트니스와 라운지 함께 이용', '02-0000-0002', null, '서울 강남구 강남대로 일대 (샘플)', 37.499, 127.03, '강남역', 3, true, false, true, null, null, 18000, array['hot', 'cold', 'sauna']::text[], false, null, array['jade', 'ice']::text[], false, array['sleeping_room', 'restaurant', 'fitness', 'locker', 'wifi']::text[], 'not_allowed', 'not_allowed', 'allowed', true, null, '만 13세 이상 (야간)', 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's02'), 0, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's02'), 1, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's02'), 2, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's02'), 3, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's02'), 4, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's02'), 5, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's02'), 6, '00:00', '00:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's02'), 'adult', 'day', '성인 주간', 18000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's02'), 'adult', 'night', '성인 야간', 22000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's02'), 'adult', 'weekend', '성인 주말', 24000, 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s03 연남 동네목욕탕
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s03', '연남 동네목욕탕', array['bathhouse']::facility_category[], '새벽부터 여는 동네 대중탕, 월요일 휴무', '02-0000-0003', null, '서울 마포구 연남동 일대 (샘플)', 37.56, 126.922, '홍대입구역', 8, false, null, false, 30, '매주 월요일 휴무', 9000, array['hot', 'cold', 'sauna']::text[], false, null, '{}'::text[], false, array['massage', 'locker']::text[], 'allowed', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's03'), 0, '05:30', '20:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's03'), 2, '05:30', '20:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's03'), 3, '05:30', '20:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's03'), 4, '05:30', '20:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's03'), 5, '05:30', '20:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's03'), 6, '05:30', '20:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's03'), 'adult', 'all', '성인', 9000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's03'), 'child', 'all', '아동', 6000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's03'), 'extra', 'all', '세신', 25000, 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s04 호수 스파앤찜
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s04', '호수 스파앤찜', array['jjimjilbang', 'spa']::facility_category[], '석촌호수 근처 가족형 대형 찜질스파, 키즈존 보유', '02-0000-0004', null, '서울 송파구 잠실동 일대 (샘플)', 37.511, 127.098, '잠실역', 7, true, true, true, null, null, 16000, array['hot', 'cold', 'sauna', 'foot']::text[], false, null, array['bulhanjeungmak', 'salt', 'yellow_clay']::text[], false, array['sleeping_room', 'restaurant', 'kids', 'locker', 'wifi']::text[], 'unknown', 'not_allowed', 'allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's04'), 0, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's04'), 1, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's04'), 2, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's04'), 3, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's04'), 4, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's04'), 5, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's04'), 6, '00:00', '00:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's04'), 'adult', 'day', '성인 주간', 16000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's04'), 'adult', 'night', '성인 야간', 18000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's04'), 'child', 'all', '아동', 11000, 2);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's04'), 'senior', 'all', '경로', 12000, 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s05 자양 사우나
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s05', '자양 사우나', array['bathhouse']::facility_category[], '건대입구 근처 깔끔한 사우나 중심 목욕탕', '02-0000-0005', null, '서울 광진구 자양동 일대 (샘플)', 37.538, 127.071, '건대입구역', 6, true, true, false, 30, null, 9500, array['hot', 'cold', 'sauna']::text[], false, null, '{}'::text[], false, array['massage', 'locker', 'fitness']::text[], 'unknown', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's05'), 0, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's05'), 1, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's05'), 2, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's05'), 3, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's05'), 4, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's05'), 5, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's05'), 6, '05:00', '22:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's05'), 'adult', 'all', '성인', 9500, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's05'), 'child', 'all', '아동', 6000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s06 신림 황토 찜질방
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s06', '신림 황토 찜질방', array['jjimjilbang']::facility_category[], '새벽 2시까지 운영하는 황토방 찜질방', '02-0000-0006', null, '서울 관악구 신림동 일대 (샘플)', 37.485, 126.931, '신림역', 4, false, null, false, null, null, 11000, array['hot', 'cold']::text[], false, null, array['yellow_clay', 'salt']::text[], false, array['restaurant', 'locker', 'wifi']::text[], 'allowed', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's06'), 0, '06:00', '02:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's06'), 1, '06:00', '02:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's06'), 2, '06:00', '02:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's06'), 3, '06:00', '02:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's06'), 4, '06:00', '02:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's06'), 5, '06:00', '02:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's06'), 6, '06:00', '02:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's06'), 'adult', 'all', '성인', 11000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's06'), 'child', 'all', '아동', 8000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s07 불암 가족탕
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s07', '불암 가족탕', array['private_bath', 'bathhouse']::facility_category[], '가족 단위로 빌려 쓰는 개별탕, 화요일 휴무', '02-0000-0007', null, '서울 노원구 상계동 일대 (샘플)', 37.654, 127.064, '노원역', 10, true, true, false, null, '매주 화요일 휴무', 30000, array['hot']::text[], false, null, '{}'::text[], true, array['wifi']::text[], 'allowed', 'not_allowed', 'not_allowed', false, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's07'), 0, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's07'), 1, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's07'), 3, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's07'), 4, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's07'), 5, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's07'), 6, '10:00', '22:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's07'), 'adult', 'all', '가족탕 1시간 (4인)', 30000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's07'), 'adult', 'weekend', '가족탕 1시간 주말 (4인)', 35000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's07'), 'extra', 'all', '인원 추가 (1인)', 5000, 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s08 영등포 24 사우나
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s08', '영등포 24 사우나', array['bathhouse']::facility_category[], '영등포역 앞 24시간 사우나', '02-0000-0008', null, '서울 영등포구 영등포동 일대 (샘플)', 37.517, 126.905, '영등포역', 2, false, null, true, null, null, 10000, array['hot', 'cold', 'sauna']::text[], false, null, '{}'::text[], false, array['sleeping_room', 'locker', 'massage']::text[], 'unknown', 'not_allowed', 'allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's08'), 0, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's08'), 1, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's08'), 2, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's08'), 3, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's08'), 4, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's08'), 5, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's08'), 6, '00:00', '00:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's08'), 'adult', 'day', '성인 주간', 10000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's08'), 'adult', 'night', '성인 야간', 13000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s09 성동 숯가마 찜질
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s09', '성동 숯가마 찜질', array['jjimjilbang']::facility_category[], '참숯 가마가 있는 찜질방, 자정까지 운영', '02-0000-0009', null, '서울 성동구 행당동 일대 (샘플)', 37.562, 127.035, '왕십리역', 6, true, false, false, 60, null, 12000, array['hot', 'cold']::text[], false, null, array['charcoal', 'bulhanjeungmak']::text[], false, array['charcoal_kiln', 'restaurant', 'locker']::text[], 'unknown', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's09'), 0, '05:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's09'), 1, '05:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's09'), 2, '05:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's09'), 3, '05:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's09'), 4, '05:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's09'), 5, '05:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's09'), 6, '05:00', '00:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's09'), 'adult', 'all', '성인', 12000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's09'), 'child', 'all', '아동', 8000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s10 한강뷰 스파
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s10', '한강뷰 스파', array['spa']::facility_category[], '한강이 보이는 수영복 착용 스파, 주말 연장 운영', '02-0000-0010', null, '서울 용산구 이촌동 일대 (샘플)', 37.528, 126.963, '용산역', 12, true, false, false, 60, null, 25000, array['hot', 'outdoor', 'sauna']::text[], false, null, '{}'::text[], false, array['restaurant', 'locker', 'wifi']::text[], 'not_allowed', 'not_allowed', 'not_allowed', false, true, '수영복 착용 필수', 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's10'), 0, '09:00', '23:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's10'), 1, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's10'), 2, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's10'), 3, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's10'), 4, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's10'), 5, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's10'), 6, '09:00', '23:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's10'), 'adult', 'day', '성인 평일', 25000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's10'), 'adult', 'weekend', '성인 주말', 32000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's10'), 'child', 'all', '아동', 18000, 2);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's10'), 'extra', 'all', '수영복 대여', 5000, 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s11 종로 목욕탕
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s11', '종로 목욕탕', array['bathhouse']::facility_category[], '오래된 동네 목욕탕, 일요일 휴무', '02-0000-0011', null, '서울 종로구 종로3가 일대 (샘플)', 37.572, 126.993, '종로3가역', 3, false, null, false, null, '매주 일요일 휴무', 8000, array['hot', 'cold']::text[], false, null, '{}'::text[], false, array['massage']::text[], 'allowed', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's11'), 1, '06:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's11'), 2, '06:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's11'), 3, '06:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's11'), 4, '06:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's11'), 5, '06:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's11'), 6, '06:00', '19:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's11'), 'adult', 'all', '성인', 8000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's11'), 'child', 'all', '아동', 5000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's11'), 'senior', 'all', '경로', 6000, 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s12 북한산 찜질스파
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s12', '북한산 찜질스파', array['jjimjilbang']::facility_category[], '등산 후 들르기 좋은 24시간 찜질방', '02-0000-0012', null, '서울 강북구 수유동 일대 (샘플)', 37.639, 127.024, '수유역', 9, true, true, true, null, null, 12000, array['hot', 'cold', 'sauna']::text[], false, null, array['bulhanjeungmak', 'ice', 'jade']::text[], false, array['sleeping_room', 'restaurant', 'massage', 'locker']::text[], 'unknown', 'not_allowed', 'allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's12'), 0, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's12'), 1, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's12'), 2, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's12'), 3, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's12'), 4, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's12'), 5, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's12'), 6, '00:00', '00:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's12'), 'adult', 'day', '성인 주간', 12000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's12'), 'adult', 'night', '성인 야간', 14000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's12'), 'child', 'all', '아동', 8000, 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s13 오목 키즈스파
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s13', '오목 키즈스파', array['spa']::facility_category[], '아이와 함께 가기 좋은 실내 물놀이 스파', '02-0000-0013', null, '서울 양천구 목동 일대 (샘플)', 37.526, 126.876, '오목교역', 5, true, false, false, 60, null, 22000, array['hot', 'foot']::text[], false, null, '{}'::text[], false, array['kids', 'restaurant', 'locker', 'wifi']::text[], 'unknown', 'not_allowed', 'not_allowed', false, true, '수영복 착용 필수', 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's13'), 0, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's13'), 1, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's13'), 2, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's13'), 3, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's13'), 4, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's13'), 5, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's13'), 6, '09:00', '21:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's13'), 'adult', 'all', '성인', 22000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's13'), 'child', 'all', '아동', 17000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s14 사당 소금방 찜질
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s14', '사당 소금방 찜질', array['jjimjilbang']::facility_category[], '소금방이 유명한 찜질방 (현재 내부 수리로 임시 휴무)', '02-0000-0014', null, '서울 동작구 사당동 일대 (샘플)', 37.477, 126.98, '사당역', 4, false, null, true, null, null, 12000, array['hot', 'cold']::text[], false, null, array['salt', 'ice']::text[], false, array['sleeping_room', 'restaurant', 'locker']::text[], 'unknown', 'not_allowed', 'allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's14'), 0, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's14'), 1, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's14'), 2, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's14'), 3, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's14'), 4, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's14'), 5, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's14'), 6, '00:00', '00:00');
+insert into closures (facility_id, start_date, end_date, reason) values ((select id from facilities where slug = 's14'), '2026-12-10', '2027-01-10', '내부 수리');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's14'), 'adult', 'all', '성인', 12000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's14'), 'child', 'all', '아동', 8000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s15 천호 대중탕
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s15', '천호 대중탕', array['bathhouse']::facility_category[], '검수 대기 중인 시설 (앱에 노출되면 안 됨 — 초안 상태 테스트용)', '02-0000-0015', null, '서울 강동구 천호동 일대 (샘플)', 37.539, 127.125, '천호역', 5, false, null, false, null, '매주 수요일 휴무', 9000, array['hot', 'cold']::text[], false, null, '{}'::text[], false, array['locker']::text[], 'unknown', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'draft', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's15'), 0, '05:30', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's15'), 1, '05:30', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's15'), 2, '05:30', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's15'), 4, '05:30', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's15'), 5, '05:30', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's15'), 6, '05:30', '21:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's15'), 'adult', 'all', '성인', 9000, 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s16 여의 호텔 스파
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s16', '여의 호텔 스파', array['hotel_spa']::facility_category[], '호텔 부속 스파, 투숙객이 아니어도 당일 이용 가능', '02-0000-0016', null, '서울 영등포구 여의도동 일대 (샘플)', 37.522, 126.926, '여의도역', 6, true, false, false, 60, null, 45000, array['hot', 'cold', 'sauna']::text[], false, null, '{}'::text[], false, array['fitness', 'locker', 'wifi']::text[], 'not_allowed', 'not_allowed', 'not_allowed', true, null, '만 16세 이상', 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's16'), 0, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's16'), 1, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's16'), 2, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's16'), 3, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's16'), 4, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's16'), 5, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's16'), 6, '07:00', '22:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's16'), 'adult', 'all', '성인 (비투숙)', 45000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's16'), 'adult', 'weekend', '성인 주말 (비투숙)', 55000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s17 팔달 온천랜드
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s17', '팔달 온천랜드', array['hot_spring', 'jjimjilbang']::facility_category[], '온천수를 쓰는 24시간 찜질 온천', '031-0000-0017', null, '경기 수원시 팔달구 일대 (샘플)', 37.267, 127.002, '수원역', 7, true, true, true, null, null, 14000, array['hot', 'cold', 'sauna']::text[], true, '알칼리성 단순천', array['bulhanjeungmak', 'salt']::text[], false, array['sleeping_room', 'restaurant', 'massage', 'locker', 'wifi']::text[], 'unknown', 'not_allowed', 'allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's17'), 0, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's17'), 1, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's17'), 2, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's17'), 3, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's17'), 4, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's17'), 5, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's17'), 6, '00:00', '00:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's17'), 'adult', 'day', '성인 주간', 14000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's17'), 'adult', 'night', '성인 야간', 16000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's17'), 'child', 'all', '아동', 10000, 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s18 서현 스파월드
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s18', '서현 스파월드', array['spa', 'jjimjilbang']::facility_category[], '분당 서현역 앞 대형 스파, 키즈존과 피트니스 보유', '031-0000-0018', null, '경기 성남시 분당구 서현동 일대 (샘플)', 37.386, 127.122, '서현역', 3, true, false, true, null, null, 17000, array['hot', 'cold', 'sauna', 'foot']::text[], false, null, array['jade', 'salt', 'ice']::text[], false, array['sleeping_room', 'restaurant', 'kids', 'fitness', 'locker', 'wifi']::text[], 'not_allowed', 'not_allowed', 'allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's18'), 0, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's18'), 1, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's18'), 2, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's18'), 3, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's18'), 4, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's18'), 5, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's18'), 6, '00:00', '00:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's18'), 'adult', 'day', '성인 주간', 17000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's18'), 'adult', 'night', '성인 야간', 20000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's18'), 'child', 'all', '아동', 12000, 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s19 호수공원 찜질방
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s19', '호수공원 찜질방', array['jjimjilbang']::facility_category[], '일산 호수공원 근처 24시간 찜질방', '031-0000-0019', null, '경기 고양시 일산동구 일대 (샘플)', 37.659, 126.77, '정발산역', 5, true, true, true, null, null, 13000, array['hot', 'cold']::text[], false, null, array['bulhanjeungmak', 'yellow_clay']::text[], false, array['sleeping_room', 'restaurant', 'kids', 'locker']::text[], 'unknown', 'not_allowed', 'allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's19'), 0, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's19'), 1, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's19'), 2, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's19'), 3, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's19'), 4, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's19'), 5, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's19'), 6, '00:00', '00:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's19'), 'adult', 'all', '성인', 13000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's19'), 'child', 'all', '아동', 9000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s20 부천 목욕센터
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s20', '부천 목욕센터', array['bathhouse']::facility_category[], '부천역 근처 대중목욕탕', '032-0000-0020', null, '경기 부천시 원미구 일대 (샘플)', 37.485, 126.784, '부천역', 4, true, true, false, null, null, 9000, array['hot', 'cold', 'sauna']::text[], false, null, '{}'::text[], false, array['massage', 'locker']::text[], 'allowed', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's20'), 0, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's20'), 1, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's20'), 2, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's20'), 3, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's20'), 4, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's20'), 5, '05:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's20'), 6, '05:00', '22:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's20'), 'adult', 'all', '성인', 9000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's20'), 'child', 'all', '아동', 6000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s21 범계 사우나
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s21', '범계 사우나', array['bathhouse']::facility_category[], '범계역 상가 내 사우나, 월요일 휴무', '031-0000-0021', null, '경기 안양시 동안구 일대 (샘플)', 37.39, 126.952, '범계역', 2, true, false, false, 30, '매주 월요일 휴무', 9000, array['hot', 'cold', 'sauna']::text[], false, null, '{}'::text[], false, array['locker', 'fitness']::text[], 'unknown', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's21'), 0, '05:30', '21:30');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's21'), 2, '05:30', '21:30');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's21'), 3, '05:30', '21:30');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's21'), 4, '05:30', '21:30');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's21'), 5, '05:30', '21:30');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's21'), 6, '05:30', '21:30');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's21'), 'adult', 'all', '성인', 9000, 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s22 회룡 가족탕
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s22', '회룡 가족탕', array['private_bath']::facility_category[], '개별 객실형 가족탕, 예약 권장', '031-0000-0022', null, '경기 의정부시 호원동 일대 (샘플)', 37.739, 127.045, '의정부역', 15, true, true, false, null, null, 35000, array['hot']::text[], false, null, '{}'::text[], true, array['wifi']::text[], 'allowed', 'unknown', 'not_allowed', false, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's22'), 0, '10:00', '23:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's22'), 1, '10:00', '23:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's22'), 2, '10:00', '23:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's22'), 3, '10:00', '23:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's22'), 4, '10:00', '23:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's22'), 5, '10:00', '23:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's22'), 6, '10:00', '23:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's22'), 'adult', 'all', '개별탕 1시간 (4인)', 35000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's22'), 'adult', 'night', '개별탕 1시간 야간 (4인)', 40000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s23 설봉 온천
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s23', '설봉 온천', array['hot_spring']::facility_category[], '노천탕이 있는 온천 목욕탕', '031-0000-0023', null, '경기 이천시 일대 (샘플)', 37.275, 127.44, '이천역', 25, true, true, false, 60, null, 12000, array['hot', 'cold', 'outdoor', 'sauna']::text[], true, '알칼리성 단순천', '{}'::text[], false, array['restaurant', 'locker', 'massage']::text[], 'unknown', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's23'), 0, '06:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's23'), 1, '06:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's23'), 2, '06:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's23'), 3, '06:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's23'), 4, '06:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's23'), 5, '06:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's23'), 6, '06:00', '21:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's23'), 'adult', 'all', '성인', 12000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's23'), 'child', 'all', '아동', 8000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's23'), 'senior', 'all', '경로', 9000, 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s24 신북 노천온천
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s24', '신북 노천온천', array['hot_spring', 'spa']::facility_category[], '산속 노천 온천, 족욕장과 수영복 스파 구역', '031-0000-0024', null, '경기 포천시 신북면 일대 (샘플)', 37.93, 127.2, null, null, true, true, false, 60, null, 20000, array['hot', 'cold', 'outdoor', 'foot', 'sauna']::text[], true, '중탄산나트륨천', '{}'::text[], false, array['restaurant', 'kids', 'locker']::text[], 'not_allowed', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's24'), 0, '08:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's24'), 1, '09:00', '20:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's24'), 2, '09:00', '20:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's24'), 3, '09:00', '20:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's24'), 4, '09:00', '20:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's24'), 5, '09:00', '20:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's24'), 6, '08:00', '21:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's24'), 'adult', 'day', '성인 평일', 20000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's24'), 'adult', 'weekend', '성인 주말', 26000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's24'), 'child', 'all', '아동', 14000, 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s25 청평 리조트 스파
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s25', '청평 리조트 스파', array['hotel_spa', 'spa']::facility_category[], '리조트 부속 스파, 당일 이용 가능', '031-0000-0025', null, '경기 가평군 청평면 일대 (샘플)', 37.737, 127.425, '청평역', 20, true, true, false, 60, null, 35000, array['hot', 'outdoor', 'sauna']::text[], false, null, '{}'::text[], false, array['restaurant', 'kids', 'locker', 'wifi']::text[], 'not_allowed', 'not_allowed', 'allowed', false, true, '수영복 착용 필수', 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's25'), 0, '10:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's25'), 1, '10:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's25'), 2, '10:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's25'), 3, '10:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's25'), 4, '10:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's25'), 5, '10:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's25'), 6, '10:00', '19:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's25'), 'adult', 'all', '성인 (비투숙)', 35000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's25'), 'child', 'all', '아동 (비투숙)', 25000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s26 율암 온천 가족탕
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s26', '율암 온천 가족탕', array['hot_spring', 'private_bath']::facility_category[], '온천수 개별탕을 시간 단위로 대여', '031-0000-0026', null, '경기 화성시 팔탄면 일대 (샘플)', 37.158, 126.955, null, null, true, true, false, null, null, 40000, array['hot', 'cold']::text[], true, '알칼리성 단순천', '{}'::text[], true, array['locker']::text[], 'allowed', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's26'), 0, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's26'), 1, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's26'), 2, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's26'), 3, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's26'), 4, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's26'), 5, '09:00', '21:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's26'), 6, '09:00', '21:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's26'), 'adult', 'all', '가족탕 1시간 (4인)', 40000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's26'), 'extra', 'all', '대중탕 성인', 10000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s27 부평 대형찜질방
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s27', '부평 대형찜질방', array['jjimjilbang']::facility_category[], '부평역 인근 대형 24시간 찜질방, 키즈존 보유', '032-0000-0027', null, '인천 부평구 부평동 일대 (샘플)', 37.49, 126.723, '부평역', 5, true, false, true, null, null, 12000, array['hot', 'cold', 'sauna']::text[], false, null, array['bulhanjeungmak', 'salt', 'ice', 'charcoal']::text[], false, array['sleeping_room', 'restaurant', 'kids', 'massage', 'locker', 'wifi', 'charcoal_kiln']::text[], 'unknown', 'not_allowed', 'allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's27'), 0, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's27'), 1, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's27'), 2, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's27'), 3, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's27'), 4, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's27'), 5, '00:00', '00:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's27'), 6, '00:00', '00:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's27'), 'adult', 'day', '성인 주간', 12000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's27'), 'adult', 'night', '성인 야간', 14000, 1);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's27'), 'child', 'all', '아동', 8000, 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s28 센트럴 스파
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s28', '센트럴 스파', array['spa']::facility_category[], '송도 도심형 스파 라운지', '032-0000-0028', null, '인천 연수구 송도동 일대 (샘플)', 37.392, 126.64, '센트럴파크역', 4, true, false, false, null, null, 28000, array['hot', 'cold', 'sauna']::text[], false, null, '{}'::text[], false, array['restaurant', 'fitness', 'locker', 'wifi']::text[], 'not_allowed', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's28'), 0, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's28'), 1, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's28'), 2, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's28'), 3, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's28'), 4, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's28'), 5, '10:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's28'), 6, '10:00', '22:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's28'), 'adult', 'all', '성인', 28000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's28'), 'adult', 'weekend', '성인 주말', 33000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s29 바다 리조트 스파
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s29', '바다 리조트 스파', array['hotel_spa', 'hot_spring']::facility_category[], '바다가 보이는 노천 온천 리조트 스파', '032-0000-0029', null, '인천 중구 영종도 일대 (샘플)', 37.49, 126.495, null, null, true, true, false, 60, null, 50000, array['hot', 'outdoor', 'sauna']::text[], true, '해수 온천', '{}'::text[], false, array['restaurant', 'fitness', 'locker', 'wifi']::text[], 'not_allowed', 'not_allowed', 'allowed', true, null, '만 13세 이상', 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's29'), 0, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's29'), 1, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's29'), 2, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's29'), 3, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's29'), 4, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's29'), 5, '07:00', '22:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's29'), 6, '07:00', '22:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's29'), 'adult', 'all', '성인 (비투숙)', 50000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's29'), 'child', 'all', '아동 (비투숙)', 35000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- s30 석모 해수온천
+insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
+values ('s30', '석모 해수온천', array['hot_spring']::facility_category[], '바다를 보며 즐기는 해수 노천 온천, 월요일 휴무', '032-0000-0030', null, '인천 강화군 삼산면 일대 (샘플)', 37.695, 126.345, null, null, true, true, false, 60, '매주 월요일 휴무', 9000, array['hot', 'outdoor', 'foot']::text[], true, '해수 온천', '{}'::text[], false, array['restaurant', 'locker']::text[], 'unknown', 'not_allowed', 'not_allowed', true, null, null, 'sample', '2026-12-01', '2026-12-01', '2026-12-01', 'published', 'open');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's30'), 0, '07:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's30'), 2, '07:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's30'), 3, '07:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's30'), 4, '07:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's30'), 5, '07:00', '19:00');
+insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's30'), 6, '07:00', '19:00');
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's30'), 'adult', 'all', '성인', 9000, 0);
+insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's30'), 'child', 'all', '아동', 6000, 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+
+-- 개발용 역 (공공데이터를 넣으면 이 목록은 덮어써도 됨)
+insert into stations (name, line, lat, lng) values ('서울역', '1호선', 37.5547, 126.9707) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('강남', '2호선', 37.4979, 127.0276) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('홍대입구', '2호선', 37.5572, 126.9245) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('잠실', '2호선', 37.5133, 127.1001) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('건대입구', '2호선', 37.5404, 127.0692) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('신림', '2호선', 37.4842, 126.9297) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('노원', '4호선', 37.6551, 127.0613) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('영등포', '1호선', 37.5156, 126.9073) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('왕십리', '2호선', 37.5612, 127.0371) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('용산', '1호선', 37.5298, 126.9648) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('종로3가', '1호선', 37.5714, 126.9918) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('수유', '4호선', 37.638, 127.0257) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('오목교', '5호선', 37.5245, 126.8751) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('사당', '2호선', 37.4765, 126.9816) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('천호', '5호선', 37.5387, 127.1236) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('여의도', '5호선', 37.5216, 126.9243) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('시청', '1호선', 37.5657, 126.977) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('수원', '1호선', 37.2659, 127) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('서현', '수인분당선', 37.385, 127.1233) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('정발산', '3호선', 37.6597, 126.7733) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('부천', '1호선', 37.484, 126.7827) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('범계', '4호선', 37.3897, 126.9507) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('의정부', '1호선', 37.7385, 127.0461) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('이천', '경강선', 37.2655, 127.4425) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('청평', '경춘선', 37.7353, 127.4265) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('부평', '1호선', 37.4895, 126.7245) on conflict (name, line) do nothing;
+insert into stations (name, line, lat, lng) values ('센트럴파크', '인천1호선', 37.3925, 126.639) on conflict (name, line) do nothing;
+
+commit;

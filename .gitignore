@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+web-build/
+.next/
+out/
+*.log
+.DS_Store
+
+# 키·비밀 정보
+.env
+.env.*
+!.env.example
+
+# 공공데이터 원본 (용량이 크고 다시 받을 수 있음)
+data/raw/

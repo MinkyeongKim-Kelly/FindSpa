@@ -1,0 +1,39 @@
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { useEffect } from 'react';
+import { useColorScheme } from 'react-native';
+
+import { AppStoreProvider, useAppStore } from '@/store/app-store';
+
+SplashScreen.preventAutoHideAsync();
+
+function RootStack() {
+  const { ready } = useAppStore();
+
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
+
+  return (
+    <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="facility/[id]" options={{ title: '' }} />
+      <Stack.Screen name="gallery/[id]" options={{ title: '사진' }} />
+      <Stack.Screen name="filter" options={{ title: '필터', presentation: 'modal' }} />
+      <Stack.Screen name="recent" options={{ title: '최근 본 시설' }} />
+    </Stack>
+  );
+}
+
+export default function RootLayout() {
+  const colorScheme = useColorScheme();
+  return (
+    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+      <AppStoreProvider>
+        <RootStack />
+      </AppStoreProvider>
+    </ThemeProvider>
+  );
+}

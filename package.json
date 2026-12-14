@@ -1,0 +1,18 @@
+{
+  "name": "fandspa",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm run test --workspace @fandspa/shared",
+    "seed:sql": "tsx scripts/generate-seed.ts",
+    "db:check": "tsx scripts/check-sql.mts",
+    "mobile": "npm run start --workspace mobile"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "tsx": "^4.19.0"
+  }
+}
