@@ -1,4 +1,4 @@
-# 코드를 올릴 때마다 자동 검사: 테스트, 타입 검사, 린트, DB SQL 검사
+# 코드를 올릴 때마다 자동 검사: 테스트, 타입 검사, 린트, 관리자 웹 빌드, DB SQL 검사
 name: CI
 
 on:
@@ -23,6 +23,8 @@ jobs:
         run: npm run typecheck
       - name: 린트
         run: npm run lint
+      - name: 관리자 웹 빌드
+        run: npm run admin:build
       - name: DB SQL 검사
         run: npm run db:check
       - name: 시드 SQL 최신 여부

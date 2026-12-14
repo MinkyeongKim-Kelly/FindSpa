@@ -8,3 +8,5 @@ export * from './sample';
 export * from './db';
 export * from './admin';
 export * from './csv';
+export * from './ops';
+export * from './geocode';

@@ -10,8 +10,10 @@
     "seed:sql": "tsx scripts/generate-seed.ts",
     "db:check": "tsx scripts/check-sql.mts",
     "mobile": "npm run start --workspace mobile",
+    "admin": "npm run dev --workspace admin",
+    "admin:build": "npm run build --workspace admin",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "npm run lint --workspace mobile"
+    "lint": "npm run lint --workspaces --if-present"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",

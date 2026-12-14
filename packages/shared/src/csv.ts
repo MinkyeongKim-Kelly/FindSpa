@@ -58,6 +58,19 @@ export const CSV_COLUMNS: CsvColumn[] = [
 
 // ---------- CSV 읽기 ----------
 
+/**
+ * 파일 바이트를 글자로 바꾼다.
+ * 한글 윈도우 엑셀의 "CSV (쉼표로 분리)" 는 UTF-8 이 아니라 CP949(EUC-KR)로 저장하므로,
+ * UTF-8 로 읽다가 깨지면 EUC-KR 로 다시 읽는다.
+ */
+export function decodeCsvBytes(bytes: Uint8Array): string {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return new TextDecoder('euc-kr').decode(bytes);
+  }
+}
+
 /** 따옴표·줄바꿈·쉼표가 들어간 칸까지 처리하는 CSV 파서 */
 export function parseCsv(text: string): string[][] {
   const src = text.replace(/^﻿/, ''); // 엑셀 UTF-8 BOM 제거
