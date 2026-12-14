@@ -4,7 +4,7 @@ import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { Radius, Spacing, useColors } from '@/constants/theme';
 
-import { T } from './ui';
+import { MAX_FONT_SCALE, T } from './ui';
 
 export function Field({
   label,
@@ -30,6 +30,7 @@ export function Field({
         maxLength={max}
         multiline={multiline}
         accessibilityLabel={label}
+        maxFontSizeMultiplier={MAX_FONT_SCALE}
         placeholderTextColor={c.textSecondary}
         textAlignVertical={multiline ? 'top' : 'center'}
         style={[

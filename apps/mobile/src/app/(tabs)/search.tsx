@@ -16,7 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FacilityList } from '@/components/facility-list';
 import { FilterSortBar } from '@/components/list-toolbar';
-import { Chip, Row, T } from '@/components/ui';
+import { Chip, MAX_FONT_SCALE, Row, T } from '@/components/ui';
 import { Radius, Spacing, useColors } from '@/constants/theme';
 import { useAppStore } from '@/store/app-store';
 
@@ -111,6 +111,7 @@ export default function SearchScreen() {
           returnKeyType="search"
           autoCorrect={false}
           accessibilityLabel="검색어 입력"
+          maxFontSizeMultiplier={MAX_FONT_SCALE}
           style={[styles.input, { backgroundColor: c.backgroundElement, color: c.text }]}
         />
         {text.length > 0 && (

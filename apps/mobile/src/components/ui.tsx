@@ -16,6 +16,13 @@ import { Radius, Spacing, useColors } from '@/constants/theme';
 
 type Variant = 'title' | 'heading' | 'body' | 'bodyBold' | 'small' | 'caption';
 
+/**
+ * 휴대폰 설정의 글자 크기를 따르되, 가장 큰 설정(최대 3배 이상)에서 화면이 깨지지 않게 상한을 둔다.
+ * 큰 제목은 이미 크므로 덜 키운다. 입력칸도 같은 값을 쓴다 (form.tsx, 검색창).
+ */
+export const MAX_FONT_SCALE = 1.6;
+const VARIANT_MAX_SCALE: Partial<Record<Variant, number>> = { title: 1.3, heading: 1.4 };
+
 const VARIANT_STYLE: Record<Variant, TextStyle> = {
   title: { fontSize: 22, fontWeight: '700', lineHeight: 30 },
   heading: { fontSize: 17, fontWeight: '700', lineHeight: 24 },
@@ -35,6 +42,7 @@ export function T({
   const c = useColors();
   return (
     <Text
+      maxFontSizeMultiplier={VARIANT_MAX_SCALE[variant] ?? MAX_FONT_SCALE}
       {...rest}
       style={[
         VARIANT_STYLE[variant],
