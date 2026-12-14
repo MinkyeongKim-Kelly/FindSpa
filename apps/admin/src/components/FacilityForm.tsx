@@ -165,8 +165,9 @@ export default function FacilityForm({
   const issues: FieldIssue[] = useMemo(() => (tried ? validateFacility(f) : []), [tried, f]);
   const dirty = useMemo(() => JSON.stringify(f) !== JSON.stringify(initial), [f, initial]);
 
-  // 저장하지 않고 창을 닫거나 다른 메뉴로 가려 하면 확인 (저장 중에는 묻지 않음)
-  useUnsavedGuard(dirty && !saving);
+  // 저장하지 않고 창을 닫거나 다른 메뉴·뒤로 가기로 떠나려 하면 확인.
+  // 저장 중에도 켜 둔다 (저장이 끝나면 페이지가 router.replace 로 목록에 보냄)
+  useUnsavedGuard(dirty);
 
   const set = <K extends keyof Facility>(key: K, value: Facility[K]) => setF((prev) => ({ ...prev, [key]: value }));
   const bad = (field: string) => issues.some((i) => i.field === field || i.field.startsWith(`${field}.`));

@@ -27,7 +27,7 @@ export default function EditFacilityPage() {
           <h1>
             {data.name} <span className={`badge ${data.reviewStatus}`}>{REVIEW_STATUS_LABEL[data.reviewStatus]}</span>
           </h1>
-          <FacilityForm key={data.id} initial={data} onSaved={() => router.push('/facilities')} />
+          <FacilityForm key={data.id} initial={data} onSaved={() => router.replace('/facilities')} />
         </>
       )}
     </>

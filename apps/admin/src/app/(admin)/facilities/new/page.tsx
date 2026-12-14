@@ -19,7 +19,7 @@ export default function NewFacilityPage() {
       <p className="muted">
         새 시설은 &apos;초안&apos;으로 저장됩니다. 내용을 확인한 뒤 &apos;검수 완료&apos; → &apos;노출&apos; 순서로 바꾸면 앱에 보입니다.
       </p>
-      <FacilityForm initial={initial} onSaved={() => router.push('/facilities')} />
+      <FacilityForm initial={initial} onSaved={() => router.replace('/facilities')} />
     </>
   );
 }
