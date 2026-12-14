@@ -9,7 +9,9 @@
     "test": "npm run test --workspace @fandspa/shared",
     "seed:sql": "tsx scripts/generate-seed.ts",
     "db:check": "tsx scripts/check-sql.mts",
-    "mobile": "npm run start --workspace mobile"
+    "mobile": "npm run start --workspace mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspace mobile"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",

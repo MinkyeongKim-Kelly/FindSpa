@@ -27,6 +27,8 @@
 | `npm test` | 영업 상태·필터·검색 자동 테스트 |
 | `npm run seed:sql` | `data/sample-facilities.json` → `supabase/002_seed_sample.sql` 다시 만들기 |
 | `npm run db:check` | DB SQL 파일 오류 확인 (Supabase 없이 PC에서) |
+| `npm run typecheck` | 타입 검사 (앱·공통 로직) |
+| `npm run lint` | 앱 코드 규칙 검사 |
 
 ## 폴더
 
@@ -37,3 +39,8 @@
 | `data` | 샘플 시설 30곳, 샘플 역 목록 |
 | `supabase` | DB 스키마와 샘플 데이터 SQL |
 | `docs` | 기능정의서, 키 발급 가이드 |
+
+## 자동 검사 (CI)
+
+GitHub에 코드를 올리면 `.github/workflows/ci.yml` 이 테스트·타입 검사·린트·DB SQL 검사를 자동으로 돌립니다.
+PR 화면에 초록 체크(✔)가 뜨면 통과, 빨간 X가 뜨면 고칠 곳이 있다는 뜻입니다.
