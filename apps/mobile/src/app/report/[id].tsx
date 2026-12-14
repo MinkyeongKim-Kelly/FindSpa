@@ -6,8 +6,8 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Field } from '@/components/form';
-import { Button, Chip, Row, T } from '@/components/ui';
-import { Spacing, useColors } from '@/constants/theme';
+import { Button, Card, Chip, Icon, Row, T } from '@/components/ui';
+import { Radius, Spacing, useColors } from '@/constants/theme';
 import { DATA_MODE } from '@/data/source';
 import { submitReport } from '@/data/user-posts';
 import { useAppStore } from '@/store/app-store';
@@ -44,6 +44,9 @@ export default function ReportScreen() {
   if (done) {
     return (
       <View style={styles.done}>
+        <View style={[styles.doneIcon, { backgroundColor: c.tintSoft }]}>
+          <Icon name="checkmark" size={34} color={c.tint} />
+        </View>
         <T variant="title">고마워요!</T>
         <T secondary style={styles.center}>
           {DATA_MODE === 'sample'
@@ -61,8 +64,17 @@ export default function ReportScreen() {
       keyboardShouldPersistTaps="handled"
       automaticallyAdjustKeyboardInsets
       contentInsetAdjustmentBehavior="automatic">
-      <T variant="heading">{facility?.name ?? '시설'}</T>
-      <T secondary>틀리거나 바뀐 정보를 알려 주시면 확인 후 고칠게요.</T>
+      <Card style={styles.intro}>
+        <View style={[styles.introIcon, { backgroundColor: c.tintSoft }]}>
+          <Icon name="create-outline" size={20} color={c.tint} />
+        </View>
+        <View style={styles.flex}>
+          <T variant="heading">{facility?.name ?? '시설'}</T>
+          <T variant="small" secondary>
+            틀리거나 바뀐 정보를 알려 주시면 확인 후 고칠게요.
+          </T>
+        </View>
+      </Card>
 
       <T variant="bodyBold">어떤 정보인가요?</T>
       <Row>
@@ -87,7 +99,7 @@ export default function ReportScreen() {
       />
 
       {error && <T color={c.danger}>{error}</T>}
-      <Button label={busy ? '보내는 중…' : '보내기'} onPress={send} disabled={busy} />
+      <Button label={busy ? '보내는 중…' : '보내기'} icon="paper-plane-outline" onPress={send} disabled={busy} />
     </ScrollView>
   );
 }
@@ -96,5 +108,9 @@ const styles = StyleSheet.create({
   body: { padding: Spacing.four, gap: Spacing.three },
   done: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.five, gap: Spacing.three },
   center: { textAlign: 'center' },
+  flex: { flex: 1, gap: 2 },
+  intro: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, padding: Spacing.four },
+  introIcon: { width: 42, height: 42, borderRadius: Radius.medium, alignItems: 'center', justifyContent: 'center' },
+  doneIcon: { width: 72, height: 72, borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center' },
   wide: { alignSelf: 'stretch' },
 });

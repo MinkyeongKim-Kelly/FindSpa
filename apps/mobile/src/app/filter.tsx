@@ -30,8 +30,8 @@ export default function FilterScreen() {
 
   return (
     <SafeAreaView style={[styles.flex, { backgroundColor: c.background }]} edges={['bottom']}>
-      <ScrollView>
-        <Section title="시설 유형">
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <Section title="시설 유형" icon="business-outline">
           <Row>
             {CATEGORIES.map((cat) => (
               <Chip
@@ -45,7 +45,7 @@ export default function FilterScreen() {
           </Row>
         </Section>
 
-        <Section title="영업 상태">
+        <Section title="영업 상태" icon="time-outline">
           <Row>
             {OPEN_FILTER_OPTIONS.map((o) => (
               <Chip
@@ -58,7 +58,7 @@ export default function FilterScreen() {
           </Row>
         </Section>
 
-        <Section title="가격대 (성인 기본 요금)">
+        <Section title="가격대 (성인 기본 요금)" icon="pricetag-outline">
           <Row>
             {PRICE_OPTIONS.map((p) => (
               <Chip
@@ -71,7 +71,7 @@ export default function FilterScreen() {
           </Row>
         </Section>
 
-        <Section title="탕·시설">
+        <Section title="탕·시설" icon="water-outline">
           <Row>
             {BATH_FILTER_OPTIONS.map((o) => (
               <Chip
@@ -84,7 +84,7 @@ export default function FilterScreen() {
           </Row>
         </Section>
 
-        <Section title="편의시설">
+        <Section title="편의시설" icon="sparkles-outline">
           <Row>
             {AMENITY_FILTER_OPTIONS.map((o) => (
               <Chip
@@ -97,7 +97,7 @@ export default function FilterScreen() {
           </Row>
         </Section>
 
-        <Section title="이용 정책">
+        <Section title="이용 정책" icon="shield-checkmark-outline">
           <Row>
             {POLICY_FILTER_OPTIONS.map((o) => (
               <Chip
@@ -113,7 +113,7 @@ export default function FilterScreen() {
           </T>
         </Section>
 
-        <Section title={`거리${usingDeviceLocation ? '' : ' (서울 시청 기준)'}`}>
+        <Section title={`거리${usingDeviceLocation ? '' : ' (서울 시청 기준)'}`} icon="navigate-outline">
           <Row>
             {DISTANCE_OPTIONS.map((d) => (
               <Chip
@@ -130,10 +130,11 @@ export default function FilterScreen() {
         </T>
       </ScrollView>
 
-      <View style={[styles.bottom, { borderTopColor: c.border }]}>
+      <View style={[styles.bottom, { borderTopColor: c.border, backgroundColor: c.surface }]}>
         <Button
           label={`초기화${activeCount ? ` (${activeCount})` : ''}`}
           kind="secondary"
+          icon="refresh-outline"
           onPress={() => setFilter(EMPTY_FILTER)}
           disabled={activeCount === 0}
         />
@@ -145,7 +146,8 @@ export default function FilterScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  rule: { padding: Spacing.four },
+  scroll: { paddingBottom: Spacing.two },
+  rule: { padding: Spacing.four, textAlign: 'center' },
   bottom: {
     flexDirection: 'row',
     gap: Spacing.three,

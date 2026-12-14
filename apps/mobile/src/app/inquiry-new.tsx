@@ -62,7 +62,7 @@ export default function NewInquiryScreen() {
         </T>
       )}
       {error && <T color={c.danger}>{error}</T>}
-      <Button label={busy ? '보내는 중…' : '보내기'} onPress={send} disabled={busy} />
+      <Button label={busy ? '보내는 중…' : '보내기'} icon="paper-plane-outline" onPress={send} disabled={busy} />
     </ScrollView>
   );
 }

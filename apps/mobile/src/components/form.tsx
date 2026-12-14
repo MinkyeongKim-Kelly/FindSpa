@@ -1,5 +1,6 @@
 // 입력 칸 (제보·문의 작성)
 
+import { useState } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { Radius, Spacing, useColors } from '@/constants/theme';
@@ -15,6 +16,7 @@ export function Field({
   ...rest
 }: TextInputProps & { label: string; value: string; onChangeText: (v: string) => void; max: number }) {
   const c = useColors();
+  const [focused, setFocused] = useState(false);
   return (
     <View style={styles.field}>
       <View style={styles.labelRow}>
@@ -25,6 +27,14 @@ export function Field({
       </View>
       <TextInput
         {...rest}
+        onFocus={(e) => {
+          setFocused(true);
+          rest.onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setFocused(false);
+          rest.onBlur?.(e);
+        }}
         value={value}
         onChangeText={onChangeText}
         maxLength={max}
@@ -36,7 +46,7 @@ export function Field({
         style={[
           styles.input,
           multiline && styles.multiline,
-          { color: c.text, backgroundColor: c.backgroundElement, borderColor: c.border },
+          { color: c.text, backgroundColor: c.surface, borderColor: focused ? c.tint : c.border },
         ]}
       />
     </View>
@@ -49,9 +59,10 @@ const styles = StyleSheet.create({
   input: {
     minHeight: 48,
     borderRadius: Radius.medium,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1.5,
+    outlineWidth: 0,
     paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
+    paddingVertical: Spacing.three,
     fontSize: 15,
   },
   multiline: { minHeight: 140 },

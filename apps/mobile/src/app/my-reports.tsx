@@ -5,7 +5,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { T } from '@/components/ui';
+import { Badge, Card, EmptyState, Icon, T } from '@/components/ui';
 import { Spacing, useColors } from '@/constants/theme';
 import { loadMyReports } from '@/data/user-posts';
 
@@ -30,33 +30,38 @@ export default function MyReportsScreen() {
       data={list ?? []}
       keyExtractor={(r) => r.id}
       contentInsetAdjustmentBehavior="automatic"
+      contentContainerStyle={styles.content}
       ListHeaderComponent={
         <View style={styles.hint}>
-          <T secondary>시설 화면 아래의 &quot;정보 수정 제안하기&quot;에서 보낼 수 있어요.</T>
+          <View style={styles.hintRow}>
+            <Icon name="information-circle-outline" size={16} color={c.textSecondary} />
+            <T variant="small" secondary style={styles.flex}>
+              시설 화면 아래의 &quot;정보 수정 제안하기&quot;에서 보낼 수 있어요.
+            </T>
+          </View>
           {error && <T color={c.danger}>{error}</T>}
         </View>
       }
       renderItem={({ item }) => (
-        <View style={[styles.item, { borderBottomColor: c.border }]}>
+        <Card style={styles.item}>
           <View style={styles.row}>
-            <T variant="bodyBold">
-              [{item.field}] {item.facilityName}
-            </T>
-            <T variant="small" color={item.status === 'pending' ? c.warning : c.success}>
-              {REPORT_STATUS_LABEL[item.status]}
-            </T>
+            <Badge label={item.field} tone="tint" />
+            <Badge
+              label={REPORT_STATUS_LABEL[item.status]}
+              tone={item.status === 'pending' ? 'warning' : 'success'}
+              icon={item.status === 'pending' ? 'hourglass-outline' : 'checkmark-circle'}
+            />
           </View>
+          <T variant="bodyBold">{item.facilityName}</T>
           <T>{item.content}</T>
           <T variant="caption" secondary>
             {formatDateTime(item.createdAt)}
           </T>
-        </View>
+        </Card>
       )}
       ListEmptyComponent={
         list ? (
-          <View style={styles.empty}>
-            <T variant="heading">보낸 제안이 없어요</T>
-          </View>
+          <EmptyState icon="create-outline" title="보낸 제안이 없어요" message="틀린 정보를 보면 알려 주세요. 확인 후 고칠게요." />
         ) : undefined
       }
     />
@@ -64,8 +69,10 @@ export default function MyReportsScreen() {
 }
 
 const styles = StyleSheet.create({
-  hint: { padding: Spacing.four, gap: Spacing.two },
-  item: { paddingHorizontal: Spacing.four, paddingVertical: Spacing.three, gap: Spacing.one, borderBottomWidth: StyleSheet.hairlineWidth },
+  content: { padding: Spacing.four, gap: Spacing.three },
+  hint: { gap: Spacing.two },
+  hintRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one },
+  flex: { flex: 1 },
+  item: { padding: Spacing.four, gap: Spacing.two },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: Spacing.two },
-  empty: { alignItems: 'center', padding: Spacing.six },
 });

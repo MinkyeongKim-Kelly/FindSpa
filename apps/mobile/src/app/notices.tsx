@@ -3,10 +3,10 @@
 import { formatDateTime } from '@fandspa/shared';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
+import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 
-import { T } from '@/components/ui';
-import { Spacing, useColors } from '@/constants/theme';
+import { Card, EmptyState, Icon, T } from '@/components/ui';
+import { Radius, Spacing, useColors } from '@/constants/theme';
 import { useAppStore } from '@/store/app-store';
 
 export default function NoticesScreen() {
@@ -30,34 +30,35 @@ export default function NoticesScreen() {
       data={notices}
       keyExtractor={(n) => n.id}
       contentInsetAdjustmentBehavior="automatic"
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
+      contentContainerStyle={styles.content}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={c.tint} />}
       renderItem={({ item }) => (
-        <Pressable
+        <Card
           onPress={() => router.push({ pathname: '/notice/[id]', params: { id: item.id } })}
-          accessibilityRole="button"
-          style={({ pressed }) => [styles.item, { borderBottomColor: c.border }, pressed && styles.pressed]}>
-          <T variant="bodyBold">{item.title}</T>
-          <T variant="small" secondary>
-            {formatDateTime(item.publishedAt ?? item.createdAt).slice(0, 10)}
-          </T>
-        </Pressable>
+          accessibilityLabel={item.title}
+          style={styles.item}>
+          <View style={[styles.icon, { backgroundColor: c.tintSoft }]}>
+            <Icon name="megaphone-outline" size={18} color={c.tint} />
+          </View>
+          <View style={styles.flex}>
+            <T variant="bodyBold" numberOfLines={2}>
+              {item.title}
+            </T>
+            <T variant="caption" secondary>
+              {formatDateTime(item.publishedAt ?? item.createdAt).slice(0, 10)}
+            </T>
+          </View>
+          <Icon name="chevron-forward" size={16} color={c.textSecondary} />
+        </Card>
       )}
-      ListEmptyComponent={
-        <View style={styles.empty}>
-          <T variant="heading">공지사항이 없어요</T>
-        </View>
-      }
+      ListEmptyComponent={<EmptyState icon="megaphone-outline" title="공지사항이 없어요" message="새 소식이 생기면 여기에 알려 드릴게요." />}
     />
   );
 }
 
 const styles = StyleSheet.create({
-  item: {
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.three,
-    gap: Spacing.one,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
-  pressed: { opacity: 0.6 },
-  empty: { alignItems: 'center', padding: Spacing.six },
+  content: { padding: Spacing.four, gap: Spacing.three },
+  item: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, padding: Spacing.three },
+  icon: { width: 38, height: 38, borderRadius: Radius.medium, alignItems: 'center', justifyContent: 'center' },
+  flex: { flex: 1, gap: 2 },
 });
