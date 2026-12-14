@@ -14,7 +14,7 @@ import {
   type Facility,
 } from '@fandspa/shared';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { Radius, Spacing, cardShadow, useColors, useIsDark } from '@/constants/theme';
 import { useAppStore } from '@/store/app-store';
@@ -22,6 +22,10 @@ import { useAppStore } from '@/store/app-store';
 import { OpenBadge } from './open-badge';
 import { PhotoView } from './photo-view';
 import { Badge, Icon, IconButton, T } from './ui';
+
+// 웹에서 카드가 <button> 이면 안의 찜 버튼이 "버튼 속 버튼"이 되어 HTML 규칙에 어긋난다.
+// 카드는 상세 화면으로 이동하므로 웹에서는 링크 역할로 둔다.
+const CARD_ROLE = Platform.OS === 'web' ? 'link' : 'button';
 
 export function FacilityCard({ facility: f, compact }: { facility: Facility; compact?: boolean }) {
   const c = useColors();
@@ -54,7 +58,7 @@ export function FacilityCard({ facility: f, compact }: { facility: Facility; com
     return (
       <Pressable
         onPress={open}
-        accessibilityRole="button"
+        accessibilityRole={CARD_ROLE}
         accessibilityLabel={a11y}
         style={({ pressed }) => [styles.compact, pressed && styles.pressed]}>
         <PhotoView
@@ -89,7 +93,7 @@ export function FacilityCard({ facility: f, compact }: { facility: Facility; com
   return (
     <Pressable
       onPress={open}
-      accessibilityRole="button"
+      accessibilityRole={CARD_ROLE}
       accessibilityLabel={a11y}
       style={({ pressed }) => [
         styles.card,
