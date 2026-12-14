@@ -6,8 +6,10 @@
 // - 여러 값은 "/" 로 구분 (예: 찜질방/스파)
 // - 예/아니오 칸은 Y·N, 예·아니오, O·X 모두 인식
 // - 등록된 시설은 모두 '초안' 상태로 들어감 (검수 후 노출)
+// - 위도·경도를 비워 두면 관리자 웹이 주소로 좌표를 찾아 채운다 (네이버 키 필요)
 
 import { emptyFacility, isValidKoreaCoord, validateFacility } from './admin';
+import type { GeocodeCandidate } from './geocode';
 import { AMENITY_LABEL, BATH_TYPE_LABEL, CATEGORIES, POLICY_LABEL, SAUNA_ROOM_LABEL, WEEKDAY_LABEL } from './labels';
 import type { Amenity, BathType, Category, Facility, PolicyValue, PriceItem, SaunaRoom } from './types';
 
@@ -22,8 +24,8 @@ export const CSV_COLUMNS: CsvColumn[] = [
   { header: '시설명', required: true, example: '한빛 불가마 찜질방', help: '' },
   { header: '카테고리', required: true, example: '찜질방/스파', help: '찜질방, 스파, 온천, 동네 목욕탕, 호텔·리조트 스파, 가족탕·개별탕' },
   { header: '주소', required: true, example: '서울 중구 한강대로 405', help: '' },
-  { header: '위도', required: true, example: '37.5530', help: '네이버 지도 키 연결 후 주소로 자동 변환 예정' },
-  { header: '경도', required: true, example: '126.9690', help: '' },
+  { header: '위도', example: '37.5530', help: '비워 두면 주소로 자동 변환 (네이버 키 필요)' },
+  { header: '경도', example: '126.9690', help: '위도와 함께 넣거나 함께 비우기' },
   { header: '한줄소개', example: '서울역 도보 5분 24시간 찜질방', help: '' },
   { header: '전화번호', example: '02-000-0000', help: '' },
   { header: '홈페이지', example: '', help: '' },
@@ -152,6 +154,8 @@ export interface CsvRowResult {
   name: string;
   facility: Facility | null;
   errors: string[];
+  /** 위도·경도가 비어 있어 주소로 좌표를 찾아야 하는 줄 (찾기 전에는 등록하지 않음) */
+  needsCoords: boolean;
 }
 
 export interface CsvImportResult {
@@ -248,8 +252,12 @@ function rowToFacility(get: (header: string) => string, line: number): CsvRowRes
   f.parkingAvailable = yesNo('주차');
   f.parkingFree = yesNo('무료주차');
 
-  const lat = num('위도', true);
-  const lng = num('경도', true);
+  const lat = num('위도');
+  const lng = num('경도');
+  const needsCoords = lat == null && lng == null;
+  if ((lat == null) !== (lng == null)) {
+    errors.push('위도·경도: 둘 다 넣거나 둘 다 비우세요 (비우면 주소로 자동 변환)');
+  }
   if (lat != null && lng != null) {
     // 위도·경도를 바꿔 쓰는 실수가 많아서 따로 알려 준다
     if (!isValidKoreaCoord(lat, lng) && isValidKoreaCoord(lng, lat)) {
@@ -313,10 +321,31 @@ function rowToFacility(get: (header: string) => string, line: number): CsvRowRes
 
   // 칸 단위 오류가 없을 때만 전체 규칙 검사 (같은 문제를 두 번 알리지 않도록)
   if (errors.length === 0) {
-    for (const issue of validateFacility(f)) errors.push(issue.message);
+    for (const issue of validateFacility(f)) {
+      if (needsCoords && issue.field === 'lat') continue; // 좌표는 나중에 주소로 채운다
+      errors.push(issue.message);
+    }
   }
 
-  return { line, name: f.name || '(이름 없음)', facility: errors.length ? null : f, errors };
+  const ok = errors.length === 0;
+  return { line, name: f.name || '(이름 없음)', facility: ok ? f : null, errors, needsCoords: ok && needsCoords };
+}
+
+/**
+ * 주소로 찾은 좌표 후보를 CSV 줄에 반영한다.
+ * 후보가 딱 하나일 때만 채우고, 없거나 여러 개면 직접 넣도록 오류로 돌려준다.
+ */
+export function applyCsvGeocode(row: CsvRowResult, candidates: GeocodeCandidate[]): CsvRowResult {
+  if (!row.needsCoords || !row.facility) return row;
+  if (candidates.length === 1) {
+    const { lat, lng } = candidates[0];
+    return { ...row, needsCoords: false, facility: { ...row.facility, lat, lng } };
+  }
+  const reason =
+    candidates.length === 0
+      ? '주소로 좌표를 찾지 못했습니다. 도로명 주소로 고치거나 위도·경도를 직접 넣으세요'
+      : `주소에 맞는 곳이 ${candidates.length}개입니다. 주소를 더 자세히 쓰거나 위도·경도를 직접 넣으세요`;
+  return { ...row, needsCoords: false, facility: null, errors: [reason] };
 }
 
 /** "5:30" → "05:30" */

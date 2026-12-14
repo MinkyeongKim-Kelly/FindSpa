@@ -1,10 +1,18 @@
 'use client';
 
-import { CSV_COLUMNS, csvTemplate, decodeCsvBytes, importFacilitiesCsv, type CsvImportResult } from '@fandspa/shared';
+import {
+  CSV_COLUMNS,
+  applyCsvGeocode,
+  csvTemplate,
+  decodeCsvBytes,
+  importFacilitiesCsv,
+  type CsvImportResult,
+} from '@fandspa/shared';
 import Link from 'next/link';
 import { useState } from 'react';
 
 import { api } from '@/lib/api';
+import { GeocodeError, geocodeAddress } from '@/lib/geocode-client';
 
 type SaveResult = { ok: true } | { ok: false; message: string };
 
@@ -25,6 +33,7 @@ export default function ImportPage() {
   const [existing, setExisting] = useState<Set<string>>(new Set());
   const [saved, setSaved] = useState<Record<number, SaveResult>>({});
   const [running, setRunning] = useState(false);
+  const [geocoding, setGeocoding] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function readFile(file: File | undefined) {
@@ -44,8 +53,34 @@ export default function ImportPage() {
   }
 
   const rows = result?.rows ?? [];
-  const valid = rows.filter((r) => r.facility);
+  // 좌표를 아직 못 채운 줄은 등록하지 않는다
+  const valid = rows.filter((r) => r.facility && !r.needsCoords);
   const pending = valid.filter((r) => !saved[r.line]?.ok);
+  const needCoords = rows.filter((r) => r.needsCoords);
+
+  /** 위도·경도가 빈 줄을 주소로 하나씩 찾아 채운다 */
+  async function fillCoords() {
+    if (!result) return;
+    setGeocoding(true);
+    setError(null);
+    let next = result.rows;
+    try {
+      for (const r of needCoords) {
+        const candidates = await geocodeAddress(r.facility!.address);
+        next = next.map((x) => (x.line === r.line ? applyCsvGeocode(x, candidates) : x));
+        setResult({ ...result, rows: next });
+      }
+    } catch (e) {
+      // 키가 없거나 권한 문제면 나머지 줄도 같은 오류라 멈춘다
+      setError(
+        e instanceof GeocodeError && e.fatal
+          ? e.message
+          : `좌표 찾기 중 오류: ${(e as Error).message}`,
+      );
+    } finally {
+      setGeocoding(false);
+    }
+  }
 
   async function registerAll() {
     if (!confirm(`정상인 ${pending.length}곳을 '초안' 상태로 등록할까요?`)) return;
@@ -134,15 +169,22 @@ export default function ImportPage() {
           <div className="row" style={{ marginBottom: 12 }}>
             <h2 style={{ margin: 0 }}>3. 확인 후 등록</h2>
             <span className="muted">
-              전체 {rows.length}줄 · 정상 {valid.length} · 오류 {rows.length - valid.length}
+              전체 {rows.length}줄 · 정상 {valid.length}
+              {needCoords.length > 0 && ` · 좌표 찾기 필요 ${needCoords.length}`} · 오류{' '}
+              {rows.length - valid.length - needCoords.length}
               {doneCount > 0 && ` · 등록 완료 ${doneCount}`}
             </span>
             <span className="spacer" />
-            <button className="primary" disabled={running || pending.length === 0} onClick={registerAll}>
+            {needCoords.length > 0 && (
+              <button disabled={geocoding || running} onClick={fillCoords}>
+                {geocoding ? '좌표 찾는 중…' : `주소로 좌표 채우기 (${needCoords.length}줄)`}
+              </button>
+            )}
+            <button className="primary" disabled={running || geocoding || pending.length === 0} onClick={registerAll}>
               {running ? '등록 중…' : `정상 ${pending.length}곳 초안으로 등록`}
             </button>
           </div>
-          {rows.length > valid.length && (
+          {rows.length > valid.length + needCoords.length && (
             <p className="small muted">오류가 있는 줄은 등록되지 않습니다. 엑셀에서 고친 뒤 파일을 다시 올리세요.</p>
           )}
           {doneCount > 0 && !running && (
@@ -177,6 +219,8 @@ export default function ImportPage() {
                         <span className="badge accepted">등록됨</span>
                       ) : s ? (
                         <span style={{ color: 'var(--danger)' }}>등록 실패: {s.message}</span>
+                      ) : r.needsCoords ? (
+                        <span className="badge pending">좌표 찾기 필요 (위도·경도 비어 있음)</span>
                       ) : (
                         <>
                           <span className="badge">등록 가능</span>

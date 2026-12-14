@@ -30,6 +30,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { api } from '@/lib/api';
 import { confirmPublish } from '@/lib/confirm';
+import { geocodeAddress } from '@/lib/geocode-client';
 
 /** 월~일 순서로 보여 준다 (데이터는 0=일요일) */
 const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
@@ -178,13 +179,7 @@ export default function FacilityForm({
   async function findCoords() {
     setGeo({ busy: true });
     try {
-      const token = await api.accessToken();
-      const res = await fetch(`/api/geocode?query=${encodeURIComponent(f.address)}`, {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
-      const body = (await res.json()) as { error?: string; candidates?: GeocodeCandidate[] };
-      if (!res.ok) throw new Error(body.error ?? `오류 ${res.status}`);
-      const candidates = body.candidates ?? [];
+      const candidates = await geocodeAddress(f.address);
       if (candidates.length === 0) throw new Error('주소를 찾지 못했습니다. 도로명 주소로 다시 입력해 보세요.');
       if (candidates.length === 1) {
         setF((prev) => ({ ...prev, lat: candidates[0].lat, lng: candidates[0].lng }));

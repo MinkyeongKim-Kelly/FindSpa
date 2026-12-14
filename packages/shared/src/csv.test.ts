@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { CSV_COLUMNS, csvTemplate, importFacilitiesCsv, parseCsv } from './csv';
+import { validateFacility } from './admin';
+import { CSV_COLUMNS, applyCsvGeocode, csvTemplate, importFacilitiesCsv, parseCsv } from './csv';
 
 const header = CSV_COLUMNS.map((c) => c.header).join(',');
 const q = (v: string) => (v.includes(',') ? `"${v}"` : v);
@@ -73,6 +74,32 @@ describe('importFacilitiesCsv', () => {
 
   it('필수 칸이 없는 파일은 파일 오류', () => {
     expect(importFacilitiesCsv('이름,주소\n가,나').fileErrors[0]).toContain('시설명');
+  });
+
+  it('위도·경도를 비우면 좌표 찾기 대기, 하나만 넣으면 오류', () => {
+    const { rows } = importFacilitiesCsv(
+      [header, cols({ ...BASE, 위도: '', 경도: '' }), cols({ ...BASE, 경도: '' })].join('\n'),
+    );
+    expect(rows[0].errors).toEqual([]);
+    expect(rows[0].needsCoords).toBe(true);
+    expect(rows[0].facility).not.toBeNull();
+    expect(rows[1].needsCoords).toBe(false);
+    expect(rows[1].errors[0]).toContain('둘 다 넣거나');
+    expect(rows.every((r) => r.line > 1)).toBe(true);
+  });
+
+  it('applyCsvGeocode: 후보가 하나면 채우고, 없거나 여러 개면 오류', () => {
+    const [row] = importFacilitiesCsv(`${header}\n${cols({ ...BASE, 위도: '', 경도: '' })}`).rows;
+    const one = { roadAddress: 'a', jibunAddress: 'b', lat: 37.5, lng: 127 };
+    const filled = applyCsvGeocode(row, [one]);
+    expect(filled.needsCoords).toBe(false);
+    expect([filled.facility!.lat, filled.facility!.lng]).toEqual([37.5, 127]);
+    expect(validateFacility(filled.facility!)).toEqual([]);
+    expect(applyCsvGeocode(row, []).facility).toBeNull();
+    expect(applyCsvGeocode(row, [one, one]).errors[0]).toContain('2개');
+    // 이미 좌표가 있는 줄은 그대로
+    const [plain] = importFacilitiesCsv(`${header}\n${cols(BASE)}`).rows;
+    expect(applyCsvGeocode(plain, [])).toBe(plain);
   });
 
   it('24시간이면 영업시간 칸 없이도 등록', () => {
