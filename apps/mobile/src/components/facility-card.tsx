@@ -35,6 +35,7 @@ export function FacilityCard({ facility: f }: { facility: Facility }) {
       style={({ pressed }) => [styles.card, { borderBottomColor: c.border }, pressed && styles.pressed]}>
       <PhotoView
         photo={main}
+        thumbnail
         accent={CATEGORY_COLOR[f.categories[0]]}
         style={[styles.photo, dimmed && styles.dimmed]}
       />

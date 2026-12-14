@@ -13,6 +13,9 @@ import {
   rowToNotice,
   rowToReport,
   storagePathFromUrl,
+  THUMBNAIL_SIZE,
+  thumbnailPath,
+  withThumbnails,
   type FacilityRow,
   type InquiryRow,
   type NoticeRow,
@@ -129,7 +132,7 @@ export function createSupabaseApi(url: string, key: string): AdminApi {
       const { error } = await sb().from('facilities').delete().eq('id', id);
       if (error) fail(error);
       // 우리 저장소에 올린 사진 파일도 정리 (실패해도 시설 삭제는 이미 끝났으므로 무시)
-      const paths = (photos ?? []).map((p) => storagePathFromUrl(p.url)).filter((p): p is string => !!p);
+      const paths = withThumbnails((photos ?? []).map((p) => storagePathFromUrl(p.url)).filter((p): p is string => !!p));
       if (paths.length) await sb().storage.from(PHOTO_BUCKET).remove(paths);
     },
     async uploadPhoto(file) {
@@ -138,6 +141,14 @@ export function createSupabaseApi(url: string, key: string): AdminApi {
       const path = `${month}/${crypto.randomUUID()}.jpg`;
       const { error } = await sb().storage.from(PHOTO_BUCKET).upload(path, blob, { contentType: 'image/jpeg' });
       if (error) fail(error);
+      // 앱 목록용 작은 사진도 함께 올린다. 실패해도 앱이 원본으로 대신하므로 사진 올리기는 성공으로 둔다
+      try {
+        const thumb = await resizeImage(file, THUMBNAIL_SIZE, 0.75);
+        const res = await sb().storage.from(PHOTO_BUCKET).upload(thumbnailPath(path)!, thumb, { contentType: 'image/jpeg' });
+        if (res.error) console.warn('작은 사진 올리기 실패', res.error.message);
+      } catch (e) {
+        console.warn('작은 사진 올리기 실패', e);
+      }
       return sb().storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl;
     },
 

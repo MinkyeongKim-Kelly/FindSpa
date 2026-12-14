@@ -261,5 +261,38 @@ export function storagePathFromUrl(url: string, bucket: string = PHOTO_BUCKET): 
 export function photoFilesToDelete(before: string[], after: string[], uploaded: string[] = []): string[] {
   const keep = new Set(after);
   const gone = [...before, ...uploaded].filter((u) => !keep.has(u));
-  return [...new Set(gone.map((u) => storagePathFromUrl(u)).filter((p): p is string => !!p))];
+  return withThumbnails(gone.map((u) => storagePathFromUrl(u)).filter((p): p is string => !!p));
+}
+
+// ── 목록용 작은 사진 (썸네일) ─────────────────────────────────
+// 관리자 웹이 사진을 올릴 때 같은 이름에 ".thumb" 를 붙인 작은 사진도 함께 올린다.
+//   2026-12/abc.jpg → 2026-12/abc.thumb.jpg
+// 앱 목록은 작은 사진을 쓰고, 없으면(예전에 올린 사진·실패) 원본으로 대신한다.
+// Supabase 무료 요금제에는 사진 크기 자동 변환이 없어서 이렇게 한다.
+
+/** 목록 카드용 작은 사진의 긴 변 (px). 카드 사진이 96pt 라 고해상도 화면 3배를 생각해 넉넉히 */
+export const THUMBNAIL_SIZE = 400;
+const THUMB_SUFFIX = '.thumb.jpg';
+
+/** 원본 파일 경로 → 작은 사진 경로. 이미 작은 사진이거나 jpg 가 아니면 null */
+export function thumbnailPath(path: string): string | null {
+  if (path.endsWith(THUMB_SUFFIX) || !/\.jpe?g$/i.test(path)) return null;
+  return path.replace(/\.jpe?g$/i, THUMB_SUFFIX);
+}
+
+/** 원본 사진 주소 → 작은 사진 주소. 우리 저장소 사진이 아니면 null (원본을 그대로 씀) */
+export function thumbnailUrl(url: string, bucket: string = PHOTO_BUCKET): string | null {
+  if (!storagePathFromUrl(url, bucket)) return null;
+  const [base, rest] = url.split(/(?=[?#])/);
+  const thumb = thumbnailPath(base);
+  return thumb ? thumb + (rest ?? '') : null;
+}
+
+/** 지울 파일 경로에 짝이 되는 작은 사진 경로도 더한다 (없는 파일을 지우라고 해도 저장소는 오류 없이 넘어감) */
+export function withThumbnails(paths: string[]): string[] {
+  const all = paths.flatMap((p) => {
+    const t = thumbnailPath(p);
+    return t ? [p, t] : [p];
+  });
+  return [...new Set(all)];
 }
