@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.large,
     borderWidth: StyleSheet.hairlineWidth,
   },
-  input: { flex: 1, fontSize: 16, paddingVertical: Spacing.three, outlineWidth: 0 },
+  input: { flex: 1, fontSize: 16, fontFamily: 'Pretendard-Regular', paddingVertical: Spacing.three, outlineWidth: 0 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   suggestion: {
     flexDirection: 'row',

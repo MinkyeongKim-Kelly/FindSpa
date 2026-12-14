@@ -12,7 +12,7 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import { Spacing } from '@/constants/theme';
 import { useAppStore } from '@/store/app-store';
 
-import { FacilityCard } from './facility-card';
+import { FacilityCard, FacilityCardSkeleton } from './facility-card';
 import { Chip, EmptyState, Row } from './ui';
 
 export function FacilityList({
@@ -23,6 +23,7 @@ export function FacilityList({
   relaxBase,
   filter,
   empty,
+  loading,
 }: {
   data: Facility[];
   header?: ReactElement;
@@ -31,6 +32,8 @@ export function FacilityList({
   empty?: ReactElement;
   relaxBase?: Facility[];
   filter?: FilterState;
+  /** 데이터를 받는 중이면 스켈레톤 카드 */
+  loading?: boolean;
 }) {
   return (
     <FlatList
@@ -38,7 +41,16 @@ export function FacilityList({
       keyExtractor={(f) => f.id}
       renderItem={({ item }) => <FacilityCard facility={item} />}
       ListHeaderComponent={header}
-      ListEmptyComponent={empty ?? <EmptyResult title={emptyTitle} base={relaxBase} filter={filter} />}
+      ListEmptyComponent={
+        loading ? (
+          <View>
+            <FacilityCardSkeleton />
+            <FacilityCardSkeleton />
+          </View>
+        ) : (
+          (empty ?? <EmptyResult title={emptyTitle} base={relaxBase} filter={filter} />)
+        )
+      }
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={styles.content}
@@ -81,6 +93,7 @@ function EmptyResult({
 }
 
 const styles = StyleSheet.create({
-  content: { paddingTop: Spacing.one, paddingBottom: Spacing.six },
+  // 아래쪽은 떠 있는 지도 버튼에 가리지 않게 넉넉히
+  content: { paddingTop: Spacing.one, paddingBottom: 96 },
   center: { justifyContent: 'center', paddingHorizontal: Spacing.four, marginTop: -Spacing.five },
 });

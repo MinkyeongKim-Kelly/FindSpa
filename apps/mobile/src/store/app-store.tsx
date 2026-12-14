@@ -33,6 +33,8 @@ export type LocationStatus = 'unknown' | 'granted' | 'denied';
 
 interface AppState {
   ready: boolean;
+  /** 시설 데이터를 처음 받는 중 (스켈레톤 표시용) */
+  loading: boolean;
   /** 서버에서 시설을 못 불러왔을 때 안내 문구. 정상이면 null */
   loadError: string | null;
   reloadData: () => Promise<void>;
@@ -76,6 +78,7 @@ const AppContext = createContext<AppState | null>(null);
 
 export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [stations, setStations] = useState<Station[]>([]);
@@ -129,8 +132,10 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       setRecentViews(views);
       setRecentSearches(searches);
       setNoticesSeenAt(seenAt);
-      await Promise.all([reloadData(), reloadNotices()]);
+      // 저장된 값만 읽으면 화면을 먼저 보여 주고, 시설 데이터는 스켈레톤을 띄운 채 받는다
       setReady(true);
+      await Promise.all([reloadData(), reloadNotices()]);
+      setLoading(false);
     })();
   }, [reloadData, reloadNotices]);
 
@@ -219,6 +224,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
 
   const value: AppState = {
     ready,
+    loading,
     loadError,
     reloadData,
     facilities,

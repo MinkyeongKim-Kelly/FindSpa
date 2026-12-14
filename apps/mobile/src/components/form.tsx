@@ -64,6 +64,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.three,
     fontSize: 15,
+    fontFamily: 'Pretendard-Regular',
   },
   multiline: { minHeight: 140 },
 });

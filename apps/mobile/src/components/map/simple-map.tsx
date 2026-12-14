@@ -3,9 +3,8 @@
 // 손가락으로 끌어서 이동, +/− 버튼으로 확대·축소. 좌표 계산은 실제 지도와 같은 웹 메르카토르.
 
 import {
-  MAX_ZOOM,
-  MIN_ZOOM,
   clusterLabel,
+  formatPrice,
   pinStyle,
   project,
   unproject,
@@ -15,13 +14,13 @@ import { useMemo, useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, View } from 'react-native';
 
 import { T } from '@/components/ui';
-import { Radius, Spacing, useColors } from '@/constants/theme';
+import { Radius, cardShadow, useColors, useIsDark } from '@/constants/theme';
 
 import type { MapCanvasProps } from './map-types';
 
 const GRID_PX = 128;
-const PIN = 18;
-const PIN_SELECTED = 28;
+const PIN_H = 28;
+const PIN_PAD = 12;
 
 export function SimpleMap({
   camera,
@@ -35,6 +34,8 @@ export function SimpleMap({
   userLocation,
 }: MapCanvasProps) {
   const c = useColors();
+  const dark = useIsDark();
+  const road = dark ? '#2A2623' : '#FFFFFF';
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [drag, setDrag] = useState({ dx: 0, dy: 0 });
 
@@ -67,17 +68,12 @@ export function SimpleMap({
   const vLines = size.width ? Math.ceil(size.width / GRID_PX) + 1 : 0;
   const hLines = size.height ? Math.ceil(size.height / GRID_PX) + 1 : 0;
 
-  const zoomBy = (d: number) => {
-    const zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, camera.zoom + d));
-    if (zoom !== camera.zoom) onCameraChange({ center: camera.center, zoom });
-  };
-
   const now = new Date();
   const user = userLocation ? toScreen(userLocation.lat, userLocation.lng) : null;
 
   return (
     <View
-      style={[styles.wrap, { backgroundColor: c.backgroundElement }]}
+      style={[styles.wrap, { backgroundColor: dark ? '#1E1B19' : '#EFECE7' }]}
       onLayout={(e) => {
         const next = { width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height };
         setSize(next);
@@ -88,13 +84,13 @@ export function SimpleMap({
         {Array.from({ length: vLines }, (_, i) => (
           <View
             key={`v${i}`}
-            style={[styles.vLine, { left: gridOffsetX + (i - 1) * GRID_PX, backgroundColor: c.border }]}
+            style={[styles.vLine, { left: gridOffsetX + (i - 1) * GRID_PX, backgroundColor: road, width: i % 3 === 0 ? 6 : 2 }]}
           />
         ))}
         {Array.from({ length: hLines }, (_, i) => (
           <View
             key={`h${i}`}
-            style={[styles.hLine, { top: gridOffsetY + (i - 1) * GRID_PX, backgroundColor: c.border }]}
+            style={[styles.hLine, { top: gridOffsetY + (i - 1) * GRID_PX, backgroundColor: road, height: i % 3 === 1 ? 6 : 2 }]}
           />
         ))}
       </Pressable>
@@ -110,10 +106,6 @@ export function SimpleMap({
         />
       )}
 
-      <View style={styles.zoomBox}>
-        <ZoomButton label="+" a11y="확대" onPress={() => zoomBy(1)} />
-        <ZoomButton label="−" a11y="축소" onPress={() => zoomBy(-1)} />
-      </View>
       <T variant="caption" secondary style={styles.caption} pointerEvents="none">
         임시 지도 · 배경 지도는 네이버 지도 연결 후 표시돼요
       </T>
@@ -131,74 +123,79 @@ export function SimpleMap({
         accessibilityLabel={`시설 ${m.count}곳, 눌러서 확대`}
         style={[
           styles.cluster,
-          { left: pos.left - d / 2, top: pos.top - d / 2, width: d, height: d, backgroundColor: c.tint },
+          { left: pos.left - d / 2, top: pos.top - d / 2, width: d, height: d, backgroundColor: c.text, borderColor: c.background },
+          cardShadow(dark),
         ]}>
-        <T variant="small" color={c.tintText} style={styles.bold}>
+        <T variant="small" color={c.background} style={styles.bold}>
           {clusterLabel(m.count)}
         </T>
       </Pressable>
     );
   }
 
+  // 가격 알약 핀: 고르면 진하게, 지금 영업하지 않으면 흐리게. 아래 작은 점이 실제 위치
   function renderPin(m: Extract<MapMarker, { kind: 'pin' }>) {
     const f = m.facility;
     const style = pinStyle(f, now);
     const selected = f.id === selectedId;
-    const d = selected ? PIN_SELECTED : PIN;
     const pos = toScreen(m.position.lat, m.position.lng);
+    const label = formatPrice(f.baseAdultPrice);
+    const width = PIN_PAD * 2 + label.length * 7.4;
     return (
       <Pressable
         key={f.id}
         onPress={() => onPressPin(f.id)}
-        hitSlop={10}
+        hitSlop={8}
         accessibilityRole="button"
-        accessibilityLabel={`${f.name}${style.dimmed ? ', 지금은 영업하지 않음' : ''}`}
+        accessibilityLabel={`${f.name}, 성인 ${label}${style.dimmed ? ', 지금은 영업하지 않음' : ''}`}
         style={[
           styles.pin,
           {
-            left: pos.left - d / 2,
-            top: pos.top - d / 2,
-            width: d,
-            height: d,
-            backgroundColor: style.color,
-            borderColor: c.background,
-            opacity: style.dimmed ? 0.4 : 1,
-            zIndex: selected ? 2 : 1,
+            left: pos.left - width / 2,
+            top: pos.top - PIN_H - 4,
+            width,
+            backgroundColor: selected ? c.text : c.surface,
+            borderColor: selected ? c.text : dark ? c.border : 'transparent',
+            zIndex: selected ? 3 : style.dimmed ? 1 : 2,
+            transform: [{ scale: selected ? 1.08 : 1 }],
           },
-        ]}
-      />
+          cardShadow(dark),
+        ]}>
+        <View style={[styles.pinDot, { backgroundColor: style.color }]} />
+        <T
+          variant="caption"
+          color={selected ? c.background : style.dimmed ? c.textSecondary : c.text}
+          style={styles.bold}
+          numberOfLines={1}>
+          {label}
+        </T>
+      </Pressable>
     );
   }
 }
 
-function ZoomButton({ label, a11y, onPress }: { label: string; a11y: string; onPress: () => void }) {
-  const c = useColors();
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={a11y}
-      style={({ pressed }) => [
-        styles.zoomButton,
-        { backgroundColor: c.surface, borderColor: c.border },
-        pressed && styles.pressed,
-      ]}>
-      <T variant="heading">{label}</T>
-    </Pressable>
-  );
-}
 
 const styles = StyleSheet.create({
   wrap: { flex: 1, overflow: 'hidden' },
   vLine: { position: 'absolute', top: 0, bottom: 0, width: StyleSheet.hairlineWidth },
   hLine: { position: 'absolute', left: 0, right: 0, height: StyleSheet.hairlineWidth },
-  pin: { position: 'absolute', borderRadius: Radius.pill, borderWidth: 2 },
+  pin: {
+    position: 'absolute',
+    height: PIN_H,
+    borderRadius: Radius.pill,
+    borderWidth: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+  },
+  pinDot: { width: 6, height: 6, borderRadius: 3 },
   cluster: {
     position: 'absolute',
     borderRadius: Radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
-    opacity: 0.9,
+    borderWidth: 2,
     zIndex: 1,
   },
   bold: { fontWeight: '700' },
@@ -211,15 +208,5 @@ const styles = StyleSheet.create({
     backgroundColor: '#1F6FEB',
     zIndex: 3,
   },
-  zoomBox: { position: 'absolute', right: Spacing.three, top: Spacing.three, gap: Spacing.two, zIndex: 4 },
-  zoomButton: {
-    width: 40,
-    height: 40,
-    borderRadius: Radius.medium,
-    borderWidth: StyleSheet.hairlineWidth,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pressed: { opacity: 0.6 },
-  caption: { position: 'absolute', left: Spacing.three, bottom: Spacing.two },
+  caption: { position: 'absolute', left: 0, right: 0, bottom: 6, textAlign: 'center' },
 });

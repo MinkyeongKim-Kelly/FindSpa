@@ -1,9 +1,12 @@
-// 여러 화면에서 쓰는 기본 부품: 글자, 아이콘, 칩, 배지, 버튼, 카드, 구역
-// 색·크기는 모두 constants/theme.ts 의 규칙을 따른다.
+// 여러 화면에서 쓰는 기본 부품: 글자, 아이콘, 칩, 배지, 버튼, 카드, 구역, 스켈레톤, 눌림 효과
+// 색·크기는 모두 constants/theme.ts 의 규칙을 따른다. 아이콘은 Ionicons 한 세트만 쓴다.
 
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { ComponentProps, ReactNode } from 'react';
+import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
 import {
+  Animated,
+  Easing,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -14,7 +17,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { Radius, Spacing, Type, cardShadow, useColors, useIsDark } from '@/constants/theme';
+import { Motion, Radius, Spacing, Type, cardShadow, fontFor, useColors, useIsDark } from '@/constants/theme';
 
 type Variant = keyof typeof Type;
 
@@ -33,11 +36,17 @@ export function T({
   ...rest
 }: TextProps & { variant?: Variant; secondary?: boolean; color?: string }) {
   const c = useColors();
+  const flat = StyleSheet.flatten([
+    Type[variant] as TextStyle,
+    { color: color ?? (secondary ? c.textSecondary : c.text) },
+    style,
+  ]);
   return (
     <Text
       maxFontSizeMultiplier={VARIANT_MAX_SCALE[variant] ?? MAX_FONT_SCALE}
       {...rest}
-      style={[Type[variant] as TextStyle, { color: color ?? (secondary ? c.textSecondary : c.text) }, style]}
+      // 굵기는 글꼴 파일로 고른다 (theme.ts 의 fontFor)
+      style={[flat, { fontFamily: fontFor(flat?.fontWeight), fontWeight: 'normal' }]}
     />
   );
 }
@@ -75,7 +84,7 @@ export function Chip({
   accessibilityLabel?: string;
 }) {
   const c = useColors();
-  const fg = selected ? c.tintText : c.text;
+  const fg = selected ? c.background : c.text;
   return (
     <Pressable
       onPress={onPress}
@@ -86,13 +95,13 @@ export function Chip({
       style={({ pressed }) => [
         styles.chip,
         selected
-          ? { backgroundColor: c.tint, borderColor: c.tint }
+          ? { backgroundColor: c.text, borderColor: c.text }
           : { backgroundColor: c.surface, borderColor: c.border },
         pressed && styles.pressed,
       ]}>
-      {color ? <View style={[styles.dot, { backgroundColor: selected ? c.tintText : color }]} /> : null}
+      {color ? <View style={[styles.dot, { backgroundColor: color }]} /> : null}
       {icon ? <Icon name={icon} size={14} color={fg} /> : null}
-      <T variant="small" color={fg} style={selected ? styles.bold : styles.medium}>
+      <T variant="small" color={fg} style={selected ? styles.semibold : styles.medium}>
         {label}
       </T>
     </Pressable>
@@ -117,7 +126,7 @@ export function Badge({
   const map: Record<BadgeTone, { bg: string; fg: string }> = {
     tint: { bg: c.tintSoft, fg: c.tint },
     neutral: { bg: c.backgroundElement, fg: c.textSecondary },
-    success: { bg: c.backgroundElement, fg: c.success },
+    success: { bg: c.successSoft, fg: c.success },
     warning: { bg: c.backgroundElement, fg: c.warning },
     danger: { bg: c.backgroundElement, fg: c.danger },
     star: { bg: c.tintSoft, fg: c.text },
@@ -302,20 +311,133 @@ export function EmptyState({
   );
 }
 
+const NATIVE_DRIVER = Platform.OS !== 'web';
+
+/** 누르면 살짝 작아졌다 돌아오는 버튼 바탕 (카드·타일). 손끝에 반응하는 느낌을 준다 */
+export function PressableScale({
+  children,
+  onPress,
+  style,
+  accessibilityLabel,
+  accessibilityRole = 'button',
+  scaleTo = 0.97,
+}: {
+  children: ReactNode;
+  onPress?: () => void;
+  style?: StyleProp<ViewStyle>;
+  accessibilityLabel?: string;
+  accessibilityRole?: 'button' | 'link';
+  scaleTo?: number;
+}) {
+  const [scale] = useState(() => new Animated.Value(1));
+  const to = (v: number) =>
+    Animated.spring(scale, { toValue: v, useNativeDriver: NATIVE_DRIVER, speed: 40, bounciness: 4 }).start();
+  return (
+    <Pressable
+      onPress={onPress}
+      onPressIn={() => to(scaleTo)}
+      onPressOut={() => to(1)}
+      accessibilityRole={accessibilityRole}
+      accessibilityLabel={accessibilityLabel}>
+      <Animated.View style={[style, { transform: [{ scale }] }]}>{children}</Animated.View>
+    </Pressable>
+  );
+}
+
+/** 불러오는 동안 보여 주는 회색 상자. 천천히 밝아졌다 어두워진다 */
+export function Skeleton({ style }: { style?: StyleProp<ViewStyle> }) {
+  const c = useColors();
+  const [pulse] = useState(() => new Animated.Value(0.55));
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, { toValue: 1, duration: 700, easing: Easing.inOut(Easing.ease), useNativeDriver: NATIVE_DRIVER }),
+        Animated.timing(pulse, { toValue: 0.55, duration: 700, easing: Easing.inOut(Easing.ease), useNativeDriver: NATIVE_DRIVER }),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [pulse]);
+  return (
+    <Animated.View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={[{ backgroundColor: c.skeleton, borderRadius: Radius.small, opacity: pulse }, style]}
+    />
+  );
+}
+
+/** 처음 나타날 때 아래에서 살짝 떠오르며 보이게 한다 */
+export function FadeIn({ children, delay = 0, style }: { children: ReactNode; delay?: number; style?: StyleProp<ViewStyle> }) {
+  const [v] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    Animated.timing(v, {
+      toValue: 1,
+      duration: Motion.slow,
+      delay,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: NATIVE_DRIVER,
+    }).start();
+  }, [v, delay]);
+  const translateY = v.interpolate({ inputRange: [0, 1], outputRange: [12, 0] });
+  return <Animated.View style={[style, { opacity: v, transform: [{ translateY }] }]}>{children}</Animated.View>;
+}
+
+/** 목록 구역 제목 + 오른쪽 "전체 보기" */
+export function SectionHeader({
+  title,
+  subtitle,
+  action,
+  onAction,
+  style,
+}: {
+  title: string;
+  subtitle?: string;
+  action?: string;
+  onAction?: () => void;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const c = useColors();
+  return (
+    <View style={[styles.sectionHead, style]}>
+      <View style={styles.flex}>
+        <T variant="heading">{title}</T>
+        {subtitle ? (
+          <T variant="small" secondary>
+            {subtitle}
+          </T>
+        ) : null}
+      </View>
+      {action && onAction ? (
+        <Pressable onPress={onAction} hitSlop={8} accessibilityRole="button" style={styles.sectionAction}>
+          <T variant="small" color={c.textSecondary} style={styles.semibold}>
+            {action}
+          </T>
+          <Icon name="chevron-forward" size={14} color={c.textSecondary} />
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
 export const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  semibold: { fontWeight: '600' },
+  sectionHead: { flexDirection: 'row', alignItems: 'flex-end', gap: Spacing.three },
+  sectionAction: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingBottom: 2 },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.one + 2,
     paddingHorizontal: Spacing.three + 2,
-    paddingVertical: Spacing.two,
+    height: 36,
     borderRadius: Radius.pill,
     borderWidth: 1,
   },
   dot: { width: 8, height: 8, borderRadius: Radius.pill },
   bold: { fontWeight: '700' },
   medium: { fontWeight: '500' },
-  pressed: { opacity: 0.6 },
+  pressed: { opacity: 0.6, transform: [{ scale: 0.98 }] },
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -326,7 +448,7 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   button: {
-    minHeight: 50,
+    minHeight: 52,
     flexDirection: 'row',
     gap: Spacing.two,
     paddingHorizontal: Spacing.five,
@@ -336,7 +458,7 @@ export const styles = StyleSheet.create({
   },
   iconButton: { borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center' },
   card: { borderRadius: Radius.large, borderWidth: StyleSheet.hairlineWidth },
-  cardPressed: { opacity: 0.85, transform: [{ scale: 0.99 }] },
+  cardPressed: { opacity: 0.92, transform: [{ scale: 0.985 }] },
   section: {
     marginHorizontal: Spacing.four,
     marginTop: Spacing.three,
