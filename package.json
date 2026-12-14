@@ -10,6 +10,7 @@
     "seed:sql": "tsx scripts/generate-seed.ts",
     "stations:sql": "tsx scripts/import-stations.ts",
     "db:check": "tsx scripts/check-sql.mts",
+    "db:bundle": "tsx scripts/bundle-sql.mts",
     "mobile": "npm run start --workspace mobile",
     "mobile:build": "npm run build:web --workspace mobile",
     "admin": "npm run dev --workspace admin",
