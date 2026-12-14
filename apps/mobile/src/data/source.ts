@@ -22,7 +22,8 @@ export type DataMode = 'sample' | 'supabase';
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim();
 const key = process.env.EXPO_PUBLIC_SUPABASE_KEY?.trim();
 
-const config: SupabaseConfig | null = url && key ? { url, key } : null;
+/** 서버 주소·공개 키. 키가 없으면 null (샘플 모드) */
+export const config: SupabaseConfig | null = url && key ? { url, key } : null;
 
 export const DATA_MODE: DataMode = config ? 'supabase' : 'sample';
 

@@ -12,10 +12,16 @@ import { loadMyReports } from '@/data/user-posts';
 export default function MyReportsScreen() {
   const c = useColors();
   const [list, setList] = useState<Report[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useFocusEffect(
     useCallback(() => {
-      loadMyReports().then(setList);
+      loadMyReports()
+        .then((l) => {
+          setList(l);
+          setError(null);
+        })
+        .catch(() => setError('목록을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'));
     }, []),
   );
 
@@ -25,9 +31,10 @@ export default function MyReportsScreen() {
       keyExtractor={(r) => r.id}
       contentInsetAdjustmentBehavior="automatic"
       ListHeaderComponent={
-        <T secondary style={styles.hint}>
-          시설 화면 아래의 &quot;정보 수정 제안하기&quot;에서 보낼 수 있어요.
-        </T>
+        <View style={styles.hint}>
+          <T secondary>시설 화면 아래의 &quot;정보 수정 제안하기&quot;에서 보낼 수 있어요.</T>
+          {error && <T color={c.danger}>{error}</T>}
+        </View>
       }
       renderItem={({ item }) => (
         <View style={[styles.item, { borderBottomColor: c.border }]}>
@@ -57,7 +64,7 @@ export default function MyReportsScreen() {
 }
 
 const styles = StyleSheet.create({
-  hint: { padding: Spacing.four },
+  hint: { padding: Spacing.four, gap: Spacing.two },
   item: { paddingHorizontal: Spacing.four, paddingVertical: Spacing.three, gap: Spacing.one, borderBottomWidth: StyleSheet.hairlineWidth },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: Spacing.two },
   empty: { alignItems: 'center', padding: Spacing.six },

@@ -12,11 +12,17 @@ import { loadMyInquiries } from '@/data/user-posts';
 export default function InquiriesScreen() {
   const c = useColors();
   const [list, setList] = useState<Inquiry[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   // 문의를 쓰고 돌아오면 목록을 다시 읽는다
   useFocusEffect(
     useCallback(() => {
-      loadMyInquiries().then(setList);
+      loadMyInquiries()
+        .then((l) => {
+          setList(l);
+          setError(null);
+        })
+        .catch(() => setError('목록을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'));
     }, []),
   );
 
@@ -28,6 +34,7 @@ export default function InquiriesScreen() {
       ListHeaderComponent={
         <View style={styles.header}>
           <Button label="문의하기" onPress={() => router.push('/inquiry-new')} />
+          {error && <T color={c.danger}>{error}</T>}
         </View>
       }
       renderItem={({ item }) => (

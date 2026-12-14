@@ -12,3 +12,4 @@ export * from './ops';
 export * from './geocode';
 export * from './stations-import';
 export * from './map';
+export * from './member';
