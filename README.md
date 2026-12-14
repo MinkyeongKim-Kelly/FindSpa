@@ -40,6 +40,7 @@ npm run admin
 | `npm run admin` | 관리자 웹 켜기 (http://localhost:3001) |
 | `npm test` | 영업 상태·필터·검색 자동 테스트 |
 | `npm run seed:sql` | `data/sample-facilities.json` → `supabase/002_seed_sample.sql` 다시 만들기 |
+| `npm run stations:sql` | `data/raw` 의 공공데이터 역 CSV → `supabase/004_stations.sql` (수도권 역만) |
 | `npm run db:check` | DB SQL 파일 오류 확인 (Supabase 없이 PC에서) |
 | `npm run typecheck` | 타입 검사 (앱·관리자 웹·공통 로직) |
 | `npm run lint` | 코드 규칙 검사 (앱·관리자 웹) |
