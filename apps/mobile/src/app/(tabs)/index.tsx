@@ -18,8 +18,17 @@ type ViewMode = 'list' | 'map';
 
 export default function HomeScreen() {
   const c = useColors();
-  const { facilities, filter, sort, origin, refreshLocation, locationStatus, usingDeviceLocation } =
-    useAppStore();
+  const {
+    facilities,
+    filter,
+    sort,
+    origin,
+    refreshLocation,
+    locationStatus,
+    usingDeviceLocation,
+    loadError,
+    reloadData,
+  } = useAppStore();
   const [mode, setMode] = useState<ViewMode>('list');
 
   // 첫 진입 시 현재 위치 요청 (거부하면 서울 시청 기준)
@@ -50,6 +59,12 @@ export default function HomeScreen() {
           />
         }
       />
+      {loadError && (
+        <View style={[styles.errorBox, { backgroundColor: c.backgroundElement }]}>
+          <T variant="small">{loadError}</T>
+          <Chip label="다시 시도" onPress={reloadData} />
+        </View>
+      )}
       {DATA_MODE === 'sample' && (
         <T variant="caption" secondary style={styles.notice}>
           개발용 샘플 데이터예요. 실제 시설이 아닙니다.
@@ -96,6 +111,13 @@ const styles = StyleSheet.create({
     borderRadius: Radius.medium,
   },
   notice: { paddingHorizontal: Spacing.four },
+  errorBox: {
+    marginHorizontal: Spacing.four,
+    padding: Spacing.three,
+    borderRadius: Radius.medium,
+    gap: Spacing.two,
+    alignItems: 'flex-start',
+  },
   mapPlaceholder: {
     flex: 1,
     margin: Spacing.four,

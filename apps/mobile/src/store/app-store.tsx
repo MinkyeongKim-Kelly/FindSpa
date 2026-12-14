@@ -31,6 +31,9 @@ export type LocationStatus = 'unknown' | 'granted' | 'denied';
 
 interface AppState {
   ready: boolean;
+  /** 서버에서 시설을 못 불러왔을 때 안내 문구. 정상이면 null */
+  loadError: string | null;
+  reloadData: () => Promise<void>;
   facilities: Facility[];
   stations: Station[];
   getFacility: (id: string) => Facility | undefined;
@@ -64,6 +67,7 @@ const AppContext = createContext<AppState | null>(null);
 
 export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [stations, setStations] = useState<Station[]>([]);
   const [deviceLocation, setDeviceLocation] = useState<LatLng | null>(null);
@@ -74,29 +78,39 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [recentViews, setRecentViews] = useState<string[]>([]);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
 
+  // 시설·역 데이터 불러오기. 서버 오류가 나도 앱이 멈추지 않게 안내 문구만 남긴다
+  const reloadData = useCallback(async () => {
+    try {
+      const [fs, ss] = await Promise.all([loadFacilities(), loadStations()]);
+      setFacilities(fs);
+      setStations(ss);
+      setLoadError(null);
+    } catch (e) {
+      console.warn('시설 데이터 불러오기 실패', e);
+      setLoadError('시설 정보를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+    }
+  }, []);
+
   // 처음 켤 때 저장된 값과 시설 데이터를 불러온다
   useEffect(() => {
     (async () => {
-      const [fs, ss, savedFilter, savedSort, favs, views, searches] = await Promise.all([
-        loadFacilities(),
-        loadStations(),
+      const [savedFilter, savedSort, favs, views, searches] = await Promise.all([
         loadValue<FilterState>('filter', EMPTY_FILTER),
         loadValue<SortKey>('sort', 'distance'),
         loadValue<string[]>('favorites', []),
         loadValue<string[]>('recentViews', []),
         loadValue<string[]>('recentSearches', []),
       ]);
-      setFacilities(fs);
-      setStations(ss);
       // 저장된 필터에 새 항목이 생겨도 깨지지 않도록 기본값과 합친다
       setFilterState({ ...EMPTY_FILTER, ...savedFilter });
       setSortState(savedSort);
       setFavorites(favs);
       setRecentViews(views);
       setRecentSearches(searches);
+      await reloadData();
       setReady(true);
     })();
-  }, []);
+  }, [reloadData]);
 
   const refreshLocation = useCallback(async () => {
     try {
@@ -174,6 +188,8 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
 
   const value: AppState = {
     ready,
+    loadError,
+    reloadData,
     facilities,
     stations,
     getFacility: (id) => byId.get(id),

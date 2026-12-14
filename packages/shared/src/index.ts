@@ -5,3 +5,4 @@ export * from './openStatus';
 export * from './filter';
 export * from './search';
 export * from './sample';
+export * from './db';
