@@ -1,28 +1,23 @@
 // Supabase 없이 SQL 파일에 오류가 없는지 확인한다 (PC 안에서 도는 Postgres: PGlite).
 // 실행: npm run db:check
-// Supabase 전용 기능(auth.users, auth.uid())은 흉내만 낸다.
-
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+// Supabase 전용 기능(auth.users, auth.uid(), storage)은 흉내만 낸다.
 
 import { PGlite } from '@electric-sql/pglite';
 
-const root = join(import.meta.dirname, '..');
-const read = (f: string) => readFileSync(join(root, 'supabase', f), 'utf8');
+import { readSql, SQL_FILES, SUPABASE_MOCK } from '../packages/shared/src/test-db';
 
+const read = readSql;
 const db = new PGlite();
+await db.exec(SUPABASE_MOCK);
 
-await db.exec(`
-  create schema auth;
-  create table auth.users (id uuid primary key);
-  create function auth.uid() returns uuid language sql stable as $$ select null::uuid $$;
-  create role anon; create role authenticated;
-`);
-
-for (const file of ['001_schema.sql', '002_seed_sample.sql']) {
+for (const file of SQL_FILES) {
   await db.exec(read(file));
   console.log(`✔ ${file}`);
 }
+
+// 관리자 SQL 도 다시 실행해도 안전한지
+await db.exec(read('003_admin.sql'));
+console.log('✔ 003_admin.sql 재실행');
 
 // 시드를 두 번 넣어도 되는지 (다시 실행해도 안전한지)
 await db.exec(read('002_seed_sample.sql'));

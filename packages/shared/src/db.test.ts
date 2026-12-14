@@ -1,40 +1,17 @@
 // DB에 들어간 시드 데이터를 다시 읽어 변환하면 샘플 원본과 똑같은지 확인한다.
 // Supabase 없이 PC 안의 Postgres(PGlite)로 검사한다.
 
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-
-import { PGlite } from '@electric-sql/pglite';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { fetchFacilities, rowToFacility, type FacilityRow } from './db';
 import { ALL_SAMPLE_FACILITIES } from './sample';
-
-const sqlDir = join(import.meta.dirname, '../../../supabase');
-
-// Supabase REST(FACILITY_SELECT)가 돌려주는 모양과 같게 하위 테이블을 붙인다
-const NESTED_QUERY = `
-select to_jsonb(f) || jsonb_build_object(
-  'business_hours', coalesce((select jsonb_agg(jsonb_build_object('day_of_week', h.day_of_week, 'open_time', h.open_time, 'close_time', h.close_time)) from business_hours h where h.facility_id = f.id), '[]'),
-  'closures', coalesce((select jsonb_agg(jsonb_build_object('start_date', c.start_date, 'end_date', c.end_date, 'reason', c.reason)) from closures c where c.facility_id = f.id), '[]'),
-  'prices', coalesce((select jsonb_agg(jsonb_build_object('audience', p.audience, 'time_slot', p.time_slot, 'label', p.label, 'amount', p.amount, 'sort_order', p.sort_order) order by p.sort_order desc) from prices p where p.facility_id = f.id), '[]'),
-  'photos', coalesce((select jsonb_agg(jsonb_build_object('url', p.url, 'tag', p.tag, 'is_main', p.is_main, 'sort_order', p.sort_order) order by p.sort_order desc) from photos p where p.facility_id = f.id), '[]')
-) as row
-from facilities f order by slug`;
+import { createTestDb, NESTED_FACILITY_QUERY } from './test-db';
 
 let rows: FacilityRow[] = [];
 
 beforeAll(async () => {
-  const db = new PGlite();
-  await db.exec(`
-    create schema auth;
-    create table auth.users (id uuid primary key);
-    create function auth.uid() returns uuid language sql stable as $$ select null::uuid $$;
-    create role anon; create role authenticated;
-  `);
-  await db.exec(readFileSync(join(sqlDir, '001_schema.sql'), 'utf8'));
-  await db.exec(readFileSync(join(sqlDir, '002_seed_sample.sql'), 'utf8'));
-  rows = (await db.query<{ row: FacilityRow }>(NESTED_QUERY)).rows.map((r) => r.row);
+  const db = await createTestDb(['001_schema.sql', '002_seed_sample.sql']);
+  rows = (await db.query<{ row: FacilityRow }>(`${NESTED_FACILITY_QUERY} order by slug`)).rows.map((r) => r.row);
   await db.close();
 }, 30_000);
 
