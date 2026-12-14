@@ -3,12 +3,13 @@
 import {
   AMENITY_LABEL,
   BATH_TYPE_LABEL,
-  CATEGORY_COLOR,
   CATEGORY_LABEL,
   distanceMeters,
+  facilityHighlights,
   formatDistance,
   formatPrice,
   getOpenStatus,
+  PLACEHOLDER_PREFIX,
   POLICY_LABEL,
   SAUNA_ROOM_LABEL,
   toKst,
@@ -20,11 +21,12 @@ import {
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { OpenBadge } from '@/components/open-badge';
 import { PhotoView } from '@/components/photo-view';
-import { Chip, Row, Section, T } from '@/components/ui';
-import { Radius, Spacing, useColors } from '@/constants/theme';
+import { Badge, Button, Chip, Icon, Row, Section, T, type IconName } from '@/components/ui';
+import { Radius, Spacing, cardShadow, useColors, useIsDark } from '@/constants/theme';
 import { callFacility, openDirections, openPosting, shareFacility } from '@/lib/actions';
 import { useAppStore } from '@/store/app-store';
 
@@ -55,37 +57,55 @@ export default function FacilityDetailScreen() {
 
 function Detail({ f }: { f: Facility }) {
   const c = useColors();
+  const insets = useSafeAreaInsets();
   const { origin, isFavorite, toggleFavorite } = useAppStore();
   const status = getOpenStatus(f);
   const fav = isFavorite(f.id);
+  const highlights = facilityHighlights(f, 4);
+  const bottomBarHeight = 76 + insets.bottom;
 
   return (
     <>
       <Stack.Screen options={{ title: f.name }} />
-      <ScrollView style={{ backgroundColor: c.background }} contentInsetAdjustmentBehavior="automatic">
+      <ScrollView
+        style={{ backgroundColor: c.background }}
+        contentContainerStyle={{ paddingBottom: bottomBarHeight + Spacing.four }}
+        contentInsetAdjustmentBehavior="automatic">
         <PhotoSlider f={f} />
 
-        <View style={styles.titleBlock}>
-          <T variant="small" color={CATEGORY_COLOR[f.categories[0]]} style={styles.bold}>
-            {f.categories.map((k) => CATEGORY_LABEL[k]).join(' · ')}
-          </T>
-          <T variant="title">{f.name}</T>
+        <View style={[styles.sheet, { backgroundColor: c.background }]}>
+          <Row>
+            {f.categories.map((k) => (
+              <Badge key={k} label={CATEGORY_LABEL[k]} tone="tint" />
+            ))}
+            {highlights.map((h) => (
+              <Badge key={h} label={h} />
+            ))}
+          </Row>
+          <T variant="display">{f.name}</T>
           <OpenBadge status={status} />
           {f.summary ? <T secondary>{f.summary}</T> : null}
-          <T variant="small" secondary>
-            {formatDistance(distanceMeters(origin, f))} · {f.address}
-          </T>
-        </View>
+          <View style={styles.infoRows}>
+            <InfoRow icon="location-outline" text={`${formatDistance(distanceMeters(origin, f))} · ${f.address}`} />
+            {f.nearestStation ? (
+              <InfoRow
+                icon="train-outline"
+                text={`${f.nearestStation}${f.stationWalkMin ? ` 도보 ${f.stationWalkMin}분` : ''}`}
+              />
+            ) : null}
+          </View>
 
-        <View style={[styles.actions, { borderColor: c.border }]}>
-          <Action label="길찾기" onPress={() => openDirections(f)} />
-          {f.phone ? <Action label="전화" onPress={() => callFacility(f)} /> : null}
-          <Action label="공유" onPress={() => shareFacility(f)} />
-          <Action
-            label={fav ? '♥ 찜' : '♡ 찜'}
-            color={fav ? c.danger : undefined}
-            onPress={() => toggleFavorite(f.id)}
-          />
+          <View style={styles.actions}>
+            <Action icon="navigate-outline" label="길찾기" onPress={() => openDirections(f)} />
+            {f.phone ? <Action icon="call-outline" label="전화" onPress={() => callFacility(f)} /> : null}
+            <Action icon="share-social-outline" label="공유" onPress={() => shareFacility(f)} />
+            <Action
+              icon={fav ? 'heart' : 'heart-outline'}
+              label={fav ? '찜 해제' : '찜'}
+              color={fav ? c.danger : undefined}
+              onPress={() => toggleFavorite(f.id)}
+            />
+          </View>
         </View>
 
         <PriceSection f={f} />
@@ -94,24 +114,35 @@ function Detail({ f }: { f: Facility }) {
         <AmenitySection f={f} />
         <PolicySection f={f} />
 
-        <Section title="위치">
+        <Section title="위치" icon="map-outline">
           <T>{f.address}</T>
-          {f.nearestStation ? (
-            <T secondary>
-              {f.nearestStation}
-              {f.stationWalkMin ? ` 도보 ${f.stationWalkMin}분` : ''}
-            </T>
-          ) : null}
           <View style={[styles.mapBox, { backgroundColor: c.backgroundElement }]}>
+            <Icon name="map-outline" size={28} color={c.textSecondary} />
             <T variant="small" secondary>
-              지도는 네이버 지도 키 연결 후 표시돼요
+              지도는 네이버 지도 연결 후 표시돼요
             </T>
           </View>
         </Section>
 
-        <View style={[styles.footer, { borderTopColor: c.backgroundElement }]}>
-          <Pressable onPress={() => openPosting('정보 수정 제안', { pathname: '/report/[id]', params: { id: f.id } })} accessibilityRole="link" hitSlop={8}>
-            <T variant="small" color={c.tint}>
+        <Section title="리뷰" icon="star-outline">
+          <View style={styles.reviewSoon}>
+            <View style={styles.stars}>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Icon key={i} name="star-outline" size={18} color={c.star} />
+              ))}
+            </View>
+            <T secondary>리뷰와 별점은 다음 업데이트에서 열려요.</T>
+          </View>
+        </Section>
+
+        <View style={styles.footer}>
+          <Pressable
+            onPress={() => openPosting('정보 수정 제안', { pathname: '/report/[id]', params: { id: f.id } })}
+            accessibilityRole="link"
+            hitSlop={8}
+            style={styles.reportLink}>
+            <Icon name="create-outline" size={16} color={c.tint} />
+            <T variant="small" color={c.tint} style={styles.bold}>
               틀린 정보가 있나요? 정보 수정 제안하기
             </T>
           </Pressable>
@@ -121,17 +152,61 @@ function Detail({ f }: { f: Facility }) {
           </T>
         </View>
       </ScrollView>
+
+      <View
+        style={[
+          styles.bottomBar,
+          { backgroundColor: c.surface, borderTopColor: c.border, paddingBottom: insets.bottom + Spacing.three },
+        ]}>
+        <View style={styles.flex}>
+          <T variant="caption" secondary>
+            성인 기본
+          </T>
+          <T variant="title" color={c.tint}>
+            {formatPrice(f.baseAdultPrice)}
+          </T>
+        </View>
+        <Button label="길찾기" icon="navigate" onPress={() => openDirections(f)} style={styles.bottomButton} />
+      </View>
     </>
   );
 }
 
-function Action({ label, onPress, color }: { label: string; onPress: () => void; color?: string }) {
+function InfoRow({ icon, text }: { icon: IconName; text: string }) {
+  const c = useColors();
+  return (
+    <View style={styles.infoRow}>
+      <Icon name={icon} size={16} color={c.textSecondary} />
+      <T variant="small" secondary style={styles.flex}>
+        {text}
+      </T>
+    </View>
+  );
+}
+
+function Action({
+  icon,
+  label,
+  onPress,
+  color,
+}: {
+  icon: IconName;
+  label: string;
+  onPress: () => void;
+  color?: string;
+}) {
+  const c = useColors();
+  const dark = useIsDark();
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
+      accessibilityLabel={label}
       style={({ pressed }) => [styles.action, pressed && styles.pressed]}>
-      <T variant="bodyBold" color={color}>
+      <View style={[styles.actionIcon, { backgroundColor: c.surface }, cardShadow(dark)]}>
+        <Icon name={icon} size={22} color={color ?? c.tint} />
+      </View>
+      <T variant="small" style={styles.medium}>
         {label}
       </T>
     </Pressable>
@@ -141,7 +216,9 @@ function Action({ label, onPress, color }: { label: string; onPress: () => void;
 function PhotoSlider({ f }: { f: Facility }) {
   const { width } = useWindowDimensions();
   const [index, setIndex] = useState(0);
-  const height = Math.round(width * 0.62);
+  const height = Math.round(width * 0.72);
+  // 실제 사진이 아니라 자리표시 그림이면 알려 준다
+  const sample = f.photos.some((p) => p.url.startsWith(PLACEHOLDER_PREFIX));
 
   return (
     <View>
@@ -158,14 +235,23 @@ function PhotoSlider({ f }: { f: Facility }) {
             }
             accessibilityRole="imagebutton"
             accessibilityLabel={`사진 ${i + 1}/${f.photos.length}, 크게 보기`}>
-            <PhotoView photo={p} style={{ width, height }} />
+            <PhotoView photo={p} seed={f.id} style={{ width, height }} showSampleLabel={false} />
           </Pressable>
         ))}
       </ScrollView>
       {f.photos.length > 1 && (
+        <View style={styles.dots} pointerEvents="none">
+          {f.photos.map((p, i) => (
+            <View key={`${p.url}-${i}`} style={[styles.dot, i === index && styles.dotActive]} />
+          ))}
+        </View>
+      )}
+      {(f.photos.length > 1 || sample) && (
         <View style={styles.counter}>
           <T variant="caption" color="#FFFFFF">
-            {index + 1} / {f.photos.length}
+            {f.photos.length > 1 ? `${index + 1} / ${f.photos.length}` : ''}
+            {f.photos.length > 1 && sample ? ' · ' : ''}
+            {sample ? '샘플 그림' : ''}
           </T>
         </View>
       )}
@@ -182,6 +268,7 @@ function PriceSection({ f }: { f: Facility }) {
   return (
     <Section
       title="요금"
+      icon="pricetag-outline"
       right={
         f.pricesCheckedAt ? (
           <T variant="caption" secondary>
@@ -190,7 +277,9 @@ function PriceSection({ f }: { f: Facility }) {
         ) : undefined
       }>
       {sorted.map((p, i) => (
-        <View key={`${p.label}-${i}`} style={[styles.tableRow, { borderBottomColor: c.border }]}>
+        <View
+          key={`${p.label}-${i}`}
+          style={[styles.tableRow, { borderBottomColor: c.border }, i === sorted.length - 1 && styles.lastRow]}>
           <T secondary={p.audience === 'extra'}>
             {p.audience === 'extra' ? `추가 · ${p.label}` : p.label}
           </T>
@@ -210,6 +299,7 @@ function HoursSection({ f }: { f: Facility }) {
   return (
     <Section
       title="영업시간"
+      icon="time-outline"
       right={
         f.hoursCheckedAt ? (
           <T variant="caption" secondary>
@@ -224,7 +314,7 @@ function HoursSection({ f }: { f: Facility }) {
           const h = f.weeklyHours[d];
           const isToday = d === today;
           return (
-            <View key={d} style={styles.hoursRow}>
+            <View key={d} style={[styles.hoursRow, isToday && { backgroundColor: c.tintSoft }]}>
               <T variant={isToday ? 'bodyBold' : 'body'} style={styles.dayCol}>
                 {WEEKDAY_LABEL[d]}
                 {isToday ? ' (오늘)' : ''}
@@ -256,7 +346,7 @@ function BathSection({ f }: { f: Facility }) {
   ];
   if (items.length === 0 && !f.springWater) return null;
   return (
-    <Section title="탕·시설">
+    <Section title="탕·시설" icon="water-outline">
       {f.springWater ? (
         <T variant="bodyBold">온천수 사용{f.waterType ? ` · ${f.waterType}` : ''}</T>
       ) : null}
@@ -279,7 +369,7 @@ function AmenitySection({ f }: { f: Facility }) {
         : null;
   if (items.length === 0 && !parking) return null;
   return (
-    <Section title="편의시설">
+    <Section title="편의시설" icon="sparkles-outline">
       <Row>
         {items.map((label) => (
           <Chip key={label} label={label} />
@@ -308,7 +398,7 @@ function PolicySection({ f }: { f: Facility }) {
   if (f.ageLimit) rows.push({ label: '이용 조건', value: f.ageLimit });
 
   return (
-    <Section title="이용 정책">
+    <Section title="이용 정책" icon="shield-checkmark-outline">
       {rows.map((r) => (
         <View key={r.label} style={[styles.tableRow, { borderBottomColor: c.border }]}>
           <T secondary>{r.label}</T>
@@ -325,40 +415,84 @@ function PolicySection({ f }: { f: Facility }) {
 }
 
 const styles = StyleSheet.create({
+  flex: { flex: 1 },
   missing: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.two },
   bold: { fontWeight: '700' },
-  titleBlock: { padding: Spacing.four, gap: Spacing.two },
-  actions: {
-    flexDirection: 'row',
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
-  action: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 52 },
+  medium: { fontWeight: '600' },
   pressed: { opacity: 0.6 },
+  sheet: {
+    marginTop: -Radius.xlarge,
+    borderTopLeftRadius: Radius.xlarge,
+    borderTopRightRadius: Radius.xlarge,
+    paddingHorizontal: Spacing.four,
+    paddingTop: Spacing.five,
+    paddingBottom: Spacing.two,
+    gap: Spacing.two + 2,
+  },
+  infoRows: { gap: Spacing.one + 2, marginTop: Spacing.one },
+  infoRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
+  actions: { flexDirection: 'row', justifyContent: 'space-around', marginTop: Spacing.three },
+  action: { alignItems: 'center', gap: Spacing.two, minWidth: 64 },
+  actionIcon: { width: 52, height: 52, borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center' },
+  dots: {
+    position: 'absolute',
+    bottom: Radius.xlarge + Spacing.three,
+    left: 0,
+    right: 0,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.55)' },
+  dotActive: { width: 18, backgroundColor: '#FFFFFF' },
   counter: {
     position: 'absolute',
     right: Spacing.three,
-    bottom: Spacing.three,
-    backgroundColor: '#00000088',
-    paddingHorizontal: Spacing.two,
-    paddingVertical: 2,
+    top: Spacing.three,
+    backgroundColor: 'rgba(28,20,16,0.55)',
+    paddingHorizontal: Spacing.two + 2,
+    paddingVertical: 3,
     borderRadius: Radius.pill,
   },
   tableRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: Spacing.two,
+    paddingVertical: Spacing.two + 2,
     borderBottomWidth: StyleSheet.hairlineWidth,
     gap: Spacing.three,
   },
-  hoursRow: { flexDirection: 'row' },
+  lastRow: { borderBottomWidth: 0 },
+  hoursRow: {
+    flexDirection: 'row',
+    paddingVertical: Spacing.one + 2,
+    paddingHorizontal: Spacing.two,
+    marginHorizontal: -Spacing.two,
+    borderRadius: Radius.small,
+  },
   dayCol: { width: 80 },
   mapBox: {
     height: 140,
     borderRadius: Radius.medium,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: Spacing.two,
   },
-  footer: { padding: Spacing.four, gap: Spacing.two, borderTopWidth: 8, paddingBottom: Spacing.six },
+  reviewSoon: { alignItems: 'center', gap: Spacing.two, paddingVertical: Spacing.two },
+  stars: { flexDirection: 'row', gap: 2 },
+  footer: { padding: Spacing.five, gap: Spacing.two, alignItems: 'center' },
+  reportLink: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one },
+  bottomBar: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.four,
+    paddingHorizontal: Spacing.four,
+    paddingTop: Spacing.three,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  bottomButton: { minWidth: 150 },
 });
