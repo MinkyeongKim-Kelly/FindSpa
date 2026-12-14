@@ -31,6 +31,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 import { confirmPublish } from '@/lib/confirm';
 import { geocodeAddress } from '@/lib/geocode-client';
+import { useUnsavedGuard } from '@/lib/unsaved';
 
 /** 월~일 순서로 보여 준다 (데이터는 0=일요일) */
 const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
@@ -164,13 +165,8 @@ export default function FacilityForm({
   const issues: FieldIssue[] = useMemo(() => (tried ? validateFacility(f) : []), [tried, f]);
   const dirty = useMemo(() => JSON.stringify(f) !== JSON.stringify(initial), [f, initial]);
 
-  // 저장하지 않고 창을 닫으려 하면 경고
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [dirty]);
+  // 저장하지 않고 창을 닫거나 다른 메뉴로 가려 하면 확인 (저장 중에는 묻지 않음)
+  useUnsavedGuard(dirty && !saving);
 
   const set = <K extends keyof Facility>(key: K, value: Facility[K]) => setF((prev) => ({ ...prev, [key]: value }));
   const bad = (field: string) => issues.some((i) => i.field === field || i.field.startsWith(`${field}.`));

@@ -6,12 +6,21 @@ import { useState } from 'react';
 import { useLoad } from '@/components/use-load';
 import { api } from '@/lib/api';
 import type { NoticeInput } from '@/lib/api-types';
+import { useUnsavedGuard } from '@/lib/unsaved';
 
 const BLANK: NoticeInput = { id: null, title: '', body: '', isPublished: false };
 
 export default function NoticesPage() {
   const { data, error, reload } = useLoad(() => api.listNotices());
   const [editing, setEditing] = useState<NoticeInput | null>(null);
+  // 편집을 시작할 때의 값. 바뀐 게 있으면 다른 메뉴로 갈 때 확인
+  const [original, setOriginal] = useState<NoticeInput | null>(null);
+  useUnsavedGuard(!!editing && JSON.stringify(editing) !== JSON.stringify(original));
+
+  function startEdit(n: NoticeInput | null) {
+    setEditing(n);
+    setOriginal(n);
+  }
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -37,10 +46,10 @@ export default function NoticesPage() {
       return;
     }
     const n = { ...editing, title: editing.title.trim(), body: editing.body.trim() };
-    if (await run(() => api.saveNotice(n))) setEditing(null);
+    if (await run(() => api.saveNotice(n))) startEdit(null);
   }
 
-  const edit = (n: Notice) => setEditing({ id: n.id, title: n.title, body: n.body, isPublished: n.isPublished });
+  const edit = (n: Notice) => startEdit({ id: n.id, title: n.title, body: n.body, isPublished: n.isPublished });
 
   return (
     <>
@@ -48,7 +57,7 @@ export default function NoticesPage() {
         <h1 style={{ margin: 0 }}>공지</h1>
         <span className="spacer" />
         {!editing && (
-          <button className="primary" onClick={() => setEditing({ ...BLANK })}>
+          <button className="primary" onClick={() => startEdit({ ...BLANK })}>
             + 새 공지
           </button>
         )}
@@ -84,7 +93,7 @@ export default function NoticesPage() {
               <button className="primary" disabled={busy} onClick={save}>
                 저장
               </button>
-              <button disabled={busy} onClick={() => setEditing(null)}>
+              <button disabled={busy} onClick={() => startEdit(null)}>
                 취소
               </button>
             </div>
