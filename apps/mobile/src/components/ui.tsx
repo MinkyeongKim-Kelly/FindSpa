@@ -249,30 +249,33 @@ export function Card({
   );
 }
 
-/** 제목이 있는 카드 구역 (상세·필터 화면) */
+/** 제목이 있는 구역 (필터 화면). 상자 없이 위쪽 구분선으로 나눈다 */
 export function Section({
   title,
   icon,
   right,
   children,
+  first,
 }: {
   title: string;
   icon?: IconName;
   right?: ReactNode;
   children: ReactNode;
+  /** 화면 맨 위 구역이면 위쪽 구분선을 그리지 않는다 */
+  first?: boolean;
 }) {
   const c = useColors();
   return (
-    <Card style={styles.section}>
+    <View style={[styles.section, { borderTopColor: c.border }, first && { borderTopWidth: 0 }]}>
       <View style={styles.sectionHeader}>
         <View style={styles.sectionTitle}>
-          {icon ? <Icon name={icon} size={18} color={c.tint} /> : null}
-          <T variant="heading">{title}</T>
+          {icon ? <Icon name={icon} size={19} color={c.text} /> : null}
+          <T variant="subheading">{title}</T>
         </View>
         {right}
       </View>
       {children}
-    </Card>
+    </View>
   );
 }
 
@@ -318,6 +321,7 @@ export function PressableScale({
   children,
   onPress,
   style,
+  containerStyle,
   accessibilityLabel,
   accessibilityRole = 'button',
   scaleTo = 0.97,
@@ -325,6 +329,8 @@ export function PressableScale({
   children: ReactNode;
   onPress?: () => void;
   style?: StyleProp<ViewStyle>;
+  /** 바깥 Pressable 크기(퍼센트 너비 등)를 정할 때 */
+  containerStyle?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
   accessibilityRole?: 'button' | 'link';
   scaleTo?: number;
@@ -337,6 +343,7 @@ export function PressableScale({
       onPress={onPress}
       onPressIn={() => to(scaleTo)}
       onPressOut={() => to(1)}
+      style={containerStyle}
       accessibilityRole={accessibilityRole}
       accessibilityLabel={accessibilityLabel}>
       <Animated.View style={[style, { transform: [{ scale }] }]}>{children}</Animated.View>
@@ -460,10 +467,10 @@ export const styles = StyleSheet.create({
   card: { borderRadius: Radius.large, borderWidth: StyleSheet.hairlineWidth },
   cardPressed: { opacity: 0.92, transform: [{ scale: 0.985 }] },
   section: {
-    marginHorizontal: Spacing.four,
-    marginTop: Spacing.three,
-    padding: Spacing.four,
-    gap: Spacing.three,
+    marginHorizontal: 20,
+    paddingVertical: Spacing.five,
+    gap: Spacing.three + 2,
+    borderTopWidth: StyleSheet.hairlineWidth,
   },
   sectionHeader: {
     flexDirection: 'row',

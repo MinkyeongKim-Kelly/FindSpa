@@ -14,12 +14,13 @@ import {
   PRICE_OPTIONS,
   toggleInList,
 } from '@fandspa/shared';
-import { router } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { router, Stack } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button, Chip, Row, Section, T } from '@/components/ui';
-import { Spacing, useColors } from '@/constants/theme';
+import { Button, Chip, Icon, Row, Section, T } from '@/components/ui';
+import { CATEGORY_ICON } from '@/constants/icons';
+import { Gutter, Spacing, useColors } from '@/constants/theme';
 import { useAppStore } from '@/store/app-store';
 
 export default function FilterScreen() {
@@ -30,14 +31,24 @@ export default function FilterScreen() {
 
   return (
     <SafeAreaView style={[styles.flex, { backgroundColor: c.background }]} edges={['bottom']}>
+      <Stack.Screen
+        options={{
+          headerLeft: () => (
+            <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="닫기" hitSlop={10} style={styles.close}>
+              <Icon name="close" size={24} />
+            </Pressable>
+          ),
+          headerTitleAlign: 'center',
+        }}
+      />
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Section title="시설 유형" icon="business-outline">
+        <Section first title="시설 유형" icon="business-outline">
           <Row>
             {CATEGORIES.map((cat) => (
               <Chip
                 key={cat.key}
                 label={cat.label}
-                color={cat.color}
+                icon={CATEGORY_ICON[cat.key]}
                 selected={filter.categories.includes(cat.key)}
                 onPress={() => setFilter({ ...filter, categories: toggleInList(filter.categories, cat.key) })}
               />
@@ -131,14 +142,18 @@ export default function FilterScreen() {
       </ScrollView>
 
       <View style={[styles.bottom, { borderTopColor: c.border, backgroundColor: c.surface }]}>
-        <Button
-          label={`초기화${activeCount ? ` (${activeCount})` : ''}`}
-          kind="secondary"
-          icon="refresh-outline"
+        <Pressable
           onPress={() => setFilter(EMPTY_FILTER)}
           disabled={activeCount === 0}
-        />
-        <Button label={`${resultCount}곳 보기`} onPress={() => router.back()} style={styles.flex} />
+          accessibilityRole="button"
+          accessibilityState={{ disabled: activeCount === 0 }}
+          hitSlop={8}
+          style={[styles.reset, activeCount === 0 && styles.disabled]}>
+          <T variant="bodyBold" style={styles.underline}>
+            전체 해제{activeCount ? ` (${activeCount})` : ''}
+          </T>
+        </Pressable>
+        <Button label={`${resultCount}곳 보기`} onPress={() => router.back()} style={styles.show} />
       </View>
     </SafeAreaView>
   );
@@ -147,11 +162,18 @@ export default function FilterScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   scroll: { paddingBottom: Spacing.two },
-  rule: { padding: Spacing.four, textAlign: 'center' },
+  rule: { paddingHorizontal: Gutter, paddingVertical: Spacing.four, textAlign: 'center' },
+  close: { paddingHorizontal: Spacing.two },
+  reset: { flex: 1, paddingVertical: Spacing.two },
+  disabled: { opacity: 0.35 },
+  underline: { textDecorationLine: 'underline' },
+  show: { minWidth: 160 },
   bottom: {
     flexDirection: 'row',
+    alignItems: 'center',
     gap: Spacing.three,
-    padding: Spacing.four,
+    paddingHorizontal: Gutter,
+    paddingVertical: Spacing.three,
     borderTopWidth: StyleSheet.hairlineWidth,
   },
 });

@@ -29,7 +29,7 @@ const checks: [string, number, number][] = [
   ['노출 시설', await one(`select count(*)::int v from facilities where review_status = 'published'`), 29],
   ['영업시간 행', await one('select count(*)::int v from business_hours'), 7 * 30 - 6],
   ['임시 휴무', await one('select count(*)::int v from closures'), 1],
-  ['사진', await one('select count(*)::int v from photos'), 120],
+  ['사진', await one('select count(*)::int v from photos'), 150], // 시설 30곳 × 예시 사진 5장
   ['역', await one('select count(*)::int v from stations'), 27],
 ];
 

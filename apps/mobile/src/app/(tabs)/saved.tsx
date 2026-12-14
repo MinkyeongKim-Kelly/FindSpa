@@ -9,7 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FacilityList } from '@/components/facility-list';
 import { Badge, Button, Chip, EmptyState, Row, T } from '@/components/ui';
-import { Spacing, useColors } from '@/constants/theme';
+import { Gutter, Spacing, useColors } from '@/constants/theme';
 import { useAppStore } from '@/store/app-store';
 
 type SavedSort = 'saved' | 'distance' | 'price';
@@ -46,7 +46,7 @@ export default function SavedScreen() {
           <View style={styles.header}>
             <View style={styles.titleRow}>
               <T variant="display">찜</T>
-              {list.length > 0 && <Badge label={`${list.length}곳`} tone="tint" />}
+              {list.length > 0 && <Badge label={`${list.length}곳`} tone="neutral" />}
             </View>
             <T variant="small" secondary>
               로그인 기능 연결 전이라 이 휴대폰에만 저장돼요.
@@ -67,7 +67,7 @@ export default function SavedScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  header: { paddingHorizontal: Spacing.four, paddingTop: Spacing.three, paddingBottom: Spacing.four, gap: Spacing.two },
+  header: { paddingHorizontal: Gutter, paddingTop: Spacing.three, paddingBottom: Spacing.five, gap: Spacing.two },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   sorts: { marginTop: Spacing.two },
 });

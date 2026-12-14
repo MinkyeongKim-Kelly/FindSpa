@@ -6,8 +6,8 @@ import type { ReactNode } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Badge, Button, Card, Icon, T, type IconName } from '@/components/ui';
-import { Radius, Spacing, useColors } from '@/constants/theme';
+import { Badge, Button, Icon, T, type IconName } from '@/components/ui';
+import { Gutter, Radius, Spacing, useColors } from '@/constants/theme';
 import { comingSoon, openPosting } from '@/lib/actions';
 import { DATA_MODE } from '@/data/source';
 import { useAppStore } from '@/store/app-store';
@@ -39,9 +39,7 @@ function MenuItem({
         !last && { borderBottomColor: c.border, borderBottomWidth: StyleSheet.hairlineWidth },
         pressed && styles.pressed,
       ]}>
-      <View style={[styles.itemIcon, { backgroundColor: c.tintSoft }]}>
-        <Icon name={icon} size={18} color={c.tint} />
-      </View>
+      <Icon name={icon} size={22} color={c.text} />
       <T style={styles.flex}>{label}</T>
       {badge ? <View style={styles.center}>{badge}</View> : null}
       {value ? (
@@ -57,10 +55,10 @@ function MenuItem({
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <View style={styles.group}>
-      <T variant="small" secondary style={styles.groupTitle}>
+      <T variant="heading" style={styles.groupTitle}>
         {title}
       </T>
-      <Card style={styles.groupCard}>{children}</Card>
+      <View>{children}</View>
     </View>
   );
 }
@@ -72,8 +70,8 @@ function Stat({ value, label, onPress }: { value: number; label: string; onPress
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${label} ${value}`}
-      style={({ pressed }) => [styles.stat, pressed && styles.pressed]}>
-      <T variant="title" color={c.tint}>
+      style={({ pressed }) => [styles.stat, { backgroundColor: c.backgroundElement }, pressed && styles.pressed]}>
+      <T variant="title">
         {value}
       </T>
       <T variant="small" secondary>
@@ -104,10 +102,10 @@ export default function MyScreen() {
           내 정보
         </T>
 
-        <Card style={styles.profile}>
+        <View style={styles.profile}>
           <View style={styles.profileRow}>
-            <View style={[styles.avatar, { backgroundColor: c.tintSoft }]}>
-              <Icon name="person" size={28} color={c.tint} />
+            <View style={[styles.avatar, { backgroundColor: c.backgroundElement }]}>
+              <Icon name="person" size={28} color={c.textSecondary} />
             </View>
             <View style={styles.flex}>
               <T variant="heading">로그인하고 더 편하게</T>
@@ -117,12 +115,11 @@ export default function MyScreen() {
             </View>
           </View>
           <Button label="로그인 / 회원가입" icon="log-in-outline" onPress={() => comingSoon('로그인')} />
-          <View style={[styles.stats, { borderTopColor: c.border }]}>
+          <View style={styles.stats}>
             <Stat value={recentViews.length} label="최근 본 시설" onPress={() => router.push('/recent')} />
-            <View style={[styles.statDivider, { backgroundColor: c.border }]} />
-            <Stat value={favorites.length} label="찜" onPress={() => router.navigate('/saved')} />
+            <Stat value={favorites.length} label="찜한 시설" onPress={() => router.navigate('/saved')} />
           </View>
-        </Card>
+        </View>
 
         <Group title="내 활동">
           <MenuItem icon="time-outline" label="최근 본 시설" onPress={() => router.push('/recent')} />
@@ -175,17 +172,14 @@ const styles = StyleSheet.create({
   center: { alignSelf: 'center' },
   flex: { flex: 1 },
   pressed: { opacity: 0.6 },
-  content: { paddingBottom: Spacing.six },
-  pageTitle: { paddingHorizontal: Spacing.four, paddingTop: Spacing.three, paddingBottom: Spacing.three },
-  profile: { marginHorizontal: Spacing.four, padding: Spacing.four, gap: Spacing.four },
+  content: { paddingBottom: Spacing.seven },
+  pageTitle: { paddingHorizontal: Gutter, paddingTop: Spacing.three, paddingBottom: Spacing.four },
+  profile: { marginHorizontal: Gutter, gap: Spacing.four },
   profileRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
-  avatar: { width: 56, height: 56, borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center' },
-  stats: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, paddingTop: Spacing.three },
-  stat: { flex: 1, alignItems: 'center', gap: 2 },
-  statDivider: { width: StyleSheet.hairlineWidth },
-  group: { marginTop: Spacing.five, paddingHorizontal: Spacing.four },
-  groupTitle: { paddingHorizontal: Spacing.one, paddingBottom: Spacing.two, fontWeight: '600' },
-  groupCard: { paddingHorizontal: Spacing.four },
-  item: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, minHeight: 56 },
-  itemIcon: { width: 34, height: 34, borderRadius: Radius.small + 2, alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 60, height: 60, borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center' },
+  stats: { flexDirection: 'row', gap: Spacing.three },
+  stat: { flex: 1, alignItems: 'flex-start', gap: 2, padding: Spacing.four, borderRadius: Radius.large },
+  group: { marginTop: Spacing.six, paddingHorizontal: Gutter },
+  groupTitle: { paddingBottom: Spacing.one },
+  item: { flexDirection: 'row', alignItems: 'center', gap: Spacing.four, minHeight: 58 },
 });
