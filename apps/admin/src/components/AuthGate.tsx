@@ -113,7 +113,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
           {state.user.email}
           {api.mode === 'supabase' && (
             <div>
-              <button className="link small" style={{ color: '#9aa5b1', padding: 0 }} onClick={logout}>
+              <button className="link small" style={{ color: '#b9aa9e', padding: 0 }} onClick={logout}>
                 로그아웃
               </button>
             </div>

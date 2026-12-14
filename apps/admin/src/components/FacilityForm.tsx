@@ -130,7 +130,7 @@ function Checks<K extends string>({
 export function PhotoView({ photo }: { photo: Photo }) {
   if (photo.url.startsWith(PLACEHOLDER_PREFIX)) {
     const tag = PHOTO_TAGS.find((t) => t.key === photo.tag)?.label ?? '';
-    return <div className="img" style={{ background: '#9aa5b1' }}>샘플 자리표시 · {tag}</div>;
+    return <div className="img" style={{ background: '#b9aa9e' }}>샘플 자리표시 · {tag}</div>;
   }
   return <img className="img" src={photo.url} alt="" />;
 }
