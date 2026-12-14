@@ -13,7 +13,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Radius, Spacing, useColors } from '@/constants/theme';
 import { useAppStore } from '@/store/app-store';
 
-import { Chip, T } from './ui';
+import { Chip, Icon, T } from './ui';
 
 export function CategoryTabs() {
   const { filter, setFilter } = useAppStore();
@@ -25,7 +25,7 @@ export function CategoryTabs() {
       horizontal
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={styles.chips}>
-      <Chip label="전체" selected={filter.categories.length === 0} onPress={() => select(null)} />
+      <Chip label="전체" icon="apps-outline" selected={filter.categories.length === 0} onPress={() => select(null)} />
       {CATEGORIES.map((cat) => (
         <Chip
           key={cat.key}
@@ -57,7 +57,11 @@ export function FilterSortBar({ resultCount, right }: { resultCount: number; rig
         onPress={() => router.push('/filter')}
         accessibilityRole="button"
         accessibilityLabel={`필터, ${count}개 적용됨`}
-        style={[styles.barButton, { borderColor: count ? c.tint : c.border }]}>
+        style={[
+          styles.barButton,
+          count ? { borderColor: c.tint, backgroundColor: c.tintSoft } : { borderColor: c.border, backgroundColor: c.surface },
+        ]}>
+        <Icon name="options-outline" size={16} color={count ? c.tint : c.text} />
         <T variant="small" color={count ? c.tint : c.text} style={styles.bold}>
           필터{count ? ` ${count}` : ''}
         </T>
@@ -66,8 +70,11 @@ export function FilterSortBar({ resultCount, right }: { resultCount: number; rig
         onPress={chooseSort}
         accessibilityRole="button"
         accessibilityLabel={`정렬: ${sortLabel}`}
-        style={[styles.barButton, { borderColor: c.border }]}>
-        <T variant="small">{sortLabel} ▾</T>
+        style={[styles.barButton, { borderColor: c.border, backgroundColor: c.surface }]}>
+        <Icon name="swap-vertical-outline" size={16} />
+        <T variant="small" style={styles.medium}>
+          {sortLabel}
+        </T>
       </Pressable>
       <T variant="small" secondary style={styles.count}>
         {resultCount}곳{sort === 'distance' && !usingDeviceLocation ? ' · 서울 시청 기준' : ''}
@@ -86,11 +93,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.four,
   },
   barButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.one,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
-    borderRadius: Radius.medium,
+    borderRadius: Radius.pill,
     borderWidth: 1,
   },
   bold: { fontWeight: '700' },
+  medium: { fontWeight: '500' },
   count: { flex: 1 },
 });

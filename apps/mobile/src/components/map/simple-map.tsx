@@ -180,7 +180,7 @@ function ZoomButton({ label, a11y, onPress }: { label: string; a11y: string; onP
       accessibilityLabel={a11y}
       style={({ pressed }) => [
         styles.zoomButton,
-        { backgroundColor: c.background, borderColor: c.border },
+        { backgroundColor: c.surface, borderColor: c.border },
         pressed && styles.pressed,
       ]}>
       <T variant="heading">{label}</T>

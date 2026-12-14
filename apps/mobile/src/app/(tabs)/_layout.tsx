@@ -7,10 +7,15 @@ import { useColors } from '@/constants/theme';
 export default function TabLayout() {
   const c = useColors();
   return (
-    <NativeTabs backgroundColor={c.background} labelStyle={{ selected: { color: c.tint } }}>
+    <NativeTabs
+      backgroundColor={c.surface}
+      tintColor={c.tint}
+      iconColor={{ default: c.textSecondary, selected: c.tint }}
+      indicatorColor={c.tintSoft}
+      labelStyle={{ default: { color: c.textSecondary }, selected: { color: c.tint, fontWeight: '700' } }}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>홈</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} md="map" />
+        <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md="home" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="search">
         <NativeTabs.Trigger.Label>검색</NativeTabs.Trigger.Label>

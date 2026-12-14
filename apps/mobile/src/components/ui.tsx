@@ -1,6 +1,8 @@
-// 여러 화면에서 쓰는 기본 부품: 글자, 칩, 버튼, 구역 제목
+// 여러 화면에서 쓰는 기본 부품: 글자, 아이콘, 칩, 배지, 버튼, 카드, 구역
+// 색·크기는 모두 constants/theme.ts 의 규칙을 따른다.
 
-import type { ReactNode } from 'react';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import type { ComponentProps, ReactNode } from 'react';
 import {
   Pressable,
   StyleSheet,
@@ -12,25 +14,16 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { Radius, Spacing, useColors } from '@/constants/theme';
+import { Radius, Spacing, Type, cardShadow, useColors, useIsDark } from '@/constants/theme';
 
-type Variant = 'title' | 'heading' | 'body' | 'bodyBold' | 'small' | 'caption';
+type Variant = keyof typeof Type;
 
 /**
  * 휴대폰 설정의 글자 크기를 따르되, 가장 큰 설정(최대 3배 이상)에서 화면이 깨지지 않게 상한을 둔다.
  * 큰 제목은 이미 크므로 덜 키운다. 입력칸도 같은 값을 쓴다 (form.tsx, 검색창).
  */
 export const MAX_FONT_SCALE = 1.6;
-const VARIANT_MAX_SCALE: Partial<Record<Variant, number>> = { title: 1.3, heading: 1.4 };
-
-const VARIANT_STYLE: Record<Variant, TextStyle> = {
-  title: { fontSize: 22, fontWeight: '700', lineHeight: 30 },
-  heading: { fontSize: 17, fontWeight: '700', lineHeight: 24 },
-  body: { fontSize: 15, lineHeight: 22 },
-  bodyBold: { fontSize: 15, lineHeight: 22, fontWeight: '600' },
-  small: { fontSize: 13, lineHeight: 18 },
-  caption: { fontSize: 12, lineHeight: 16 },
-};
+const VARIANT_MAX_SCALE: Partial<Record<Variant, number>> = { display: 1.25, title: 1.3, heading: 1.4 };
 
 export function T({
   variant = 'body',
@@ -44,11 +37,23 @@ export function T({
     <Text
       maxFontSizeMultiplier={VARIANT_MAX_SCALE[variant] ?? MAX_FONT_SCALE}
       {...rest}
-      style={[
-        VARIANT_STYLE[variant],
-        { color: color ?? (secondary ? c.textSecondary : c.text) },
-        style,
-      ]}
+      style={[Type[variant] as TextStyle, { color: color ?? (secondary ? c.textSecondary : c.text) }, style]}
+    />
+  );
+}
+
+export type IconName = ComponentProps<typeof Ionicons>['name'];
+
+/** 아이콘 (Ionicons). 꾸밈용이라 화면 읽기에서는 건너뛴다 — 뜻은 옆 글자나 버튼 이름으로 전한다 */
+export function Icon({ name, size = 18, color }: { name: IconName; size?: number; color?: string }) {
+  const c = useColors();
+  return (
+    <Ionicons
+      name={name}
+      size={size}
+      color={color ?? c.text}
+      accessibilityElementsHidden
+      importantForAccessibility="no"
     />
   );
 }
@@ -58,17 +63,19 @@ export function Chip({
   selected,
   onPress,
   color,
+  icon,
   accessibilityLabel,
 }: {
   label: string;
   selected?: boolean;
   onPress?: () => void;
-  /** 선택 시 배경색 (카테고리 색 등) */
+  /** 카테고리 색 등: 글자 앞에 작은 점으로 표시 */
   color?: string;
+  icon?: IconName;
   accessibilityLabel?: string;
 }) {
   const c = useColors();
-  const bg = selected ? (color ?? c.tint) : c.backgroundElement;
+  const fg = selected ? c.tintText : c.text;
   return (
     <Pressable
       onPress={onPress}
@@ -78,13 +85,52 @@ export function Chip({
       accessibilityLabel={accessibilityLabel ?? label}
       style={({ pressed }) => [
         styles.chip,
-        { backgroundColor: bg, borderColor: selected ? bg : c.border },
+        selected
+          ? { backgroundColor: c.tint, borderColor: c.tint }
+          : { backgroundColor: c.surface, borderColor: c.border },
         pressed && styles.pressed,
       ]}>
-      <T variant="small" color={selected ? '#FFFFFF' : c.text} style={selected && styles.bold}>
+      {color ? <View style={[styles.dot, { backgroundColor: selected ? c.tintText : color }]} /> : null}
+      {icon ? <Icon name={icon} size={14} color={fg} /> : null}
+      <T variant="small" color={fg} style={selected ? styles.bold : styles.medium}>
         {label}
       </T>
     </Pressable>
+  );
+}
+
+type BadgeTone = 'tint' | 'neutral' | 'success' | 'warning' | 'danger' | 'star' | 'scrim';
+
+/** 작은 알약 모양 표시 (가격·영업 상태·인기 등) */
+export function Badge({
+  label,
+  icon,
+  tone = 'neutral',
+  style,
+}: {
+  label: string;
+  icon?: IconName;
+  tone?: BadgeTone;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const c = useColors();
+  const map: Record<BadgeTone, { bg: string; fg: string }> = {
+    tint: { bg: c.tintSoft, fg: c.tint },
+    neutral: { bg: c.backgroundElement, fg: c.textSecondary },
+    success: { bg: c.backgroundElement, fg: c.success },
+    warning: { bg: c.backgroundElement, fg: c.warning },
+    danger: { bg: c.backgroundElement, fg: c.danger },
+    star: { bg: c.tintSoft, fg: c.text },
+    scrim: { bg: c.scrim, fg: '#FFFFFF' },
+  };
+  const { bg, fg } = map[tone];
+  return (
+    <View style={[styles.badge, { backgroundColor: bg }, style]}>
+      {icon ? <Icon name={icon} size={12} color={tone === 'star' ? c.star : fg} /> : null}
+      <T variant="caption" color={fg} style={styles.bold}>
+        {label}
+      </T>
+    </View>
   );
 }
 
@@ -92,56 +138,132 @@ export function Button({
   label,
   onPress,
   kind = 'primary',
+  icon,
   style,
   disabled,
 }: {
   label: string;
   onPress: () => void;
-  kind?: 'primary' | 'secondary';
+  kind?: 'primary' | 'secondary' | 'ghost';
+  icon?: IconName;
   style?: StyleProp<ViewStyle>;
   disabled?: boolean;
 }) {
   const c = useColors();
-  const primary = kind === 'primary';
+  const bg = kind === 'primary' ? c.tint : kind === 'secondary' ? c.backgroundElement : 'transparent';
+  const fg = kind === 'primary' ? c.tintText : kind === 'ghost' ? c.tint : c.text;
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
+      accessibilityState={{ disabled: !!disabled }}
       style={({ pressed }) => [
         styles.button,
-        {
-          backgroundColor: primary ? c.tint : c.backgroundElement,
-          opacity: disabled ? 0.5 : 1,
-        },
+        { backgroundColor: bg, opacity: disabled ? 0.45 : 1 },
         pressed && styles.pressed,
         style,
       ]}>
-      <T variant="bodyBold" color={primary ? c.tintText : c.text}>
+      {icon ? <Icon name={icon} size={18} color={fg} /> : null}
+      <T variant="bodyBold" color={fg}>
         {label}
       </T>
     </Pressable>
   );
 }
 
+/** 동그란 아이콘 버튼 (찜·닫기 등). 사진 위에는 kind="surface" */
+export function IconButton({
+  icon,
+  label,
+  onPress,
+  color,
+  kind = 'plain',
+  size = 40,
+}: {
+  icon: IconName;
+  /** 화면 읽기용 이름 (예: 찜하기) */
+  label: string;
+  onPress: () => void;
+  color?: string;
+  kind?: 'plain' | 'surface' | 'soft';
+  size?: number;
+}) {
+  const c = useColors();
+  const dark = useIsDark();
+  const bg = kind === 'surface' ? c.surface : kind === 'soft' ? c.backgroundElement : 'transparent';
+  return (
+    <Pressable
+      onPress={onPress}
+      hitSlop={6}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={({ pressed }) => [
+        styles.iconButton,
+        { width: size, height: size, backgroundColor: bg },
+        kind === 'surface' && cardShadow(dark),
+        pressed && styles.pressed,
+      ]}>
+      <Icon name={icon} size={Math.round(size * 0.5)} color={color ?? c.text} />
+    </Pressable>
+  );
+}
+
+/** 흰 바탕 둥근 카드 */
+export function Card({
+  children,
+  style,
+  onPress,
+  accessibilityLabel,
+}: {
+  children: ReactNode;
+  style?: StyleProp<ViewStyle>;
+  onPress?: () => void;
+  accessibilityLabel?: string;
+}) {
+  const c = useColors();
+  const dark = useIsDark();
+  const base = [
+    styles.card,
+    { backgroundColor: c.surface, borderColor: dark ? c.border : 'transparent' },
+    cardShadow(dark),
+  ];
+  if (!onPress) return <View style={[base, style]}>{children}</View>;
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      style={({ pressed }) => [base, pressed && styles.cardPressed, style]}>
+      {children}
+    </Pressable>
+  );
+}
+
+/** 제목이 있는 카드 구역 (상세·필터 화면) */
 export function Section({
   title,
+  icon,
   right,
   children,
 }: {
   title: string;
+  icon?: IconName;
   right?: ReactNode;
   children: ReactNode;
 }) {
   const c = useColors();
   return (
-    <View style={[styles.section, { borderTopColor: c.backgroundElement }]}>
+    <Card style={styles.section}>
       <View style={styles.sectionHeader}>
-        <T variant="heading">{title}</T>
+        <View style={styles.sectionTitle}>
+          {icon ? <Icon name={icon} size={18} color={c.tint} /> : null}
+          <T variant="heading">{title}</T>
+        </View>
         {right}
       </View>
       {children}
-    </View>
+    </Card>
   );
 }
 
@@ -149,32 +271,86 @@ export function Row({ children, style }: { children: ReactNode; style?: StylePro
   return <View style={[styles.row, style]}>{children}</View>;
 }
 
+/** 빈 화면 안내 (찜 없음 등) */
+export function EmptyState({
+  icon,
+  title,
+  message,
+  action,
+}: {
+  icon: IconName;
+  title: string;
+  message?: string;
+  action?: ReactNode;
+}) {
+  const c = useColors();
+  return (
+    <View style={styles.empty}>
+      <View style={[styles.emptyIcon, { backgroundColor: c.tintSoft }]}>
+        <Icon name={icon} size={30} color={c.tint} />
+      </View>
+      <T variant="heading" style={styles.center}>
+        {title}
+      </T>
+      {message ? (
+        <T secondary style={styles.center}>
+          {message}
+        </T>
+      ) : null}
+      {action}
+    </View>
+  );
+}
+
 export const styles = StyleSheet.create({
   chip: {
-    paddingHorizontal: Spacing.three,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.one + 2,
+    paddingHorizontal: Spacing.three + 2,
     paddingVertical: Spacing.two,
     borderRadius: Radius.pill,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
   },
+  dot: { width: 8, height: 8, borderRadius: Radius.pill },
   bold: { fontWeight: '700' },
+  medium: { fontWeight: '500' },
   pressed: { opacity: 0.6 },
+  badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 3,
+    paddingHorizontal: Spacing.two,
+    paddingVertical: 3,
+    borderRadius: Radius.pill,
+  },
   button: {
-    minHeight: 48,
-    paddingHorizontal: Spacing.four,
+    minHeight: 50,
+    flexDirection: 'row',
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.five,
     borderRadius: Radius.medium,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  iconButton: { borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center' },
+  card: { borderRadius: Radius.large, borderWidth: StyleSheet.hairlineWidth },
+  cardPressed: { opacity: 0.85, transform: [{ scale: 0.99 }] },
   section: {
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.four,
+    marginHorizontal: Spacing.four,
+    marginTop: Spacing.three,
+    padding: Spacing.four,
     gap: Spacing.three,
-    borderTopWidth: 8,
   },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
+  sectionTitle: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  empty: { alignItems: 'center', paddingHorizontal: Spacing.six, paddingVertical: Spacing.seven, gap: Spacing.three },
+  emptyIcon: { width: 72, height: 72, borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center' },
+  center: { textAlign: 'center' },
 });

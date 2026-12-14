@@ -4,6 +4,7 @@ import type {
   Amenity,
   BathType,
   Category,
+  Facility,
   PhotoTag,
   PolicyValue,
   SaunaRoom,
@@ -73,4 +74,20 @@ export const WEEKDAY_LABEL = ['일', '월', '화', '수', '목', '금', '토'];
 export function formatPrice(amount: number): string {
   // toLocaleString 은 기기마다 결과가 달라 직접 쉼표를 넣는다
   return `${String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}원`;
+}
+
+/**
+ * 목록 카드에 보여 줄 대표 특징 (중요한 순서대로 최대 max 개).
+ * 손님이 고를 때 가장 많이 따지는 것부터: 24시간 → 온천수 → 노천탕 → 불한증막 → 수면실 → 개별탕 → 무료 주차
+ */
+export function facilityHighlights(f: Facility, max = 3): string[] {
+  const out: string[] = [];
+  if (f.is24h) out.push('24시간');
+  if (f.springWater) out.push('온천수');
+  if (f.bathTypes.includes('outdoor')) out.push('노천탕');
+  if (f.saunaRooms.includes('bulhanjeungmak')) out.push('불한증막');
+  if (f.amenities.includes('sleeping_room')) out.push('수면실');
+  if (f.hasPrivateBath) out.push('개별탕');
+  if (f.parkingAvailable && f.parkingFree) out.push('무료 주차');
+  return out.slice(0, max);
 }

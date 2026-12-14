@@ -13,7 +13,7 @@ import { Spacing } from '@/constants/theme';
 import { useAppStore } from '@/store/app-store';
 
 import { FacilityCard } from './facility-card';
-import { Chip, Row, T } from './ui';
+import { Chip, EmptyState, Row } from './ui';
 
 export function FacilityList({
   data,
@@ -38,6 +38,7 @@ export function FacilityList({
       ListEmptyComponent={<EmptyResult title={emptyTitle} base={relaxBase} filter={filter} />}
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.content}
     />
   );
 }
@@ -55,11 +56,10 @@ function EmptyResult({
   const suggestions = base && filter ? suggestRelaxations(base, filter, { origin }) : [];
 
   return (
-    <View style={styles.empty}>
-      <T variant="heading">{title}</T>
+    <View>
+      <EmptyState icon={filter ? 'search-outline' : 'leaf-outline'} title={title} message={filter ? '조건을 줄여 보세요.' : undefined} />
       {filter ? (
         <>
-          <T secondary>조건을 줄여 보세요.</T>
           {suggestions.length > 0 && (
             <Row style={styles.center}>
               {suggestions.map((s) => (
@@ -78,6 +78,6 @@ function EmptyResult({
 }
 
 const styles = StyleSheet.create({
-  empty: { alignItems: 'center', padding: Spacing.six, gap: Spacing.three },
-  center: { justifyContent: 'center' },
+  content: { paddingTop: Spacing.one, paddingBottom: Spacing.six },
+  center: { justifyContent: 'center', paddingHorizontal: Spacing.four, marginTop: -Spacing.five },
 });

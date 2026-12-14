@@ -1,9 +1,28 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider, type Theme } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
+import { Colors } from '@/constants/theme';
 import { AppStoreProvider, useAppStore } from '@/store/app-store';
+
+/** 화면 위 제목줄·바탕을 앱 색 규칙에 맞춘다 */
+function navTheme(dark: boolean): Theme {
+  const base = dark ? DarkTheme : DefaultTheme;
+  const c = Colors[dark ? 'dark' : 'light'];
+  return {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: c.tint,
+      background: c.background,
+      card: c.background,
+      text: c.text,
+      border: c.border,
+      notification: c.tint,
+    },
+  };
+}
 
 SplashScreen.preventAutoHideAsync();
 
@@ -17,7 +36,12 @@ function RootStack() {
   if (!ready) return null;
 
   return (
-    <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
+    <Stack
+      screenOptions={{
+        headerBackButtonDisplayMode: 'minimal',
+        headerShadowVisible: false,
+        headerTitleStyle: { fontWeight: '700' },
+      }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="facility/[id]" options={{ title: '' }} />
       <Stack.Screen name="gallery/[id]" options={{ title: '사진' }} />
@@ -36,7 +60,7 @@ function RootStack() {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={navTheme(colorScheme === 'dark')}>
       <AppStoreProvider>
         <RootStack />
       </AppStoreProvider>

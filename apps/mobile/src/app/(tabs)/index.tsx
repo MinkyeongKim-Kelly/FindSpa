@@ -10,8 +10,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { FacilityList } from '@/components/facility-list';
 import { MapExplore } from '@/components/map/map-explore';
 import { CategoryTabs, FilterSortBar } from '@/components/list-toolbar';
-import { Chip, T } from '@/components/ui';
-import { Radius, Spacing, useColors } from '@/constants/theme';
+import { Badge, Button, Icon, IconButton, T } from '@/components/ui';
+import { Radius, Spacing, cardShadow, useColors, useIsDark } from '@/constants/theme';
 import { DATA_MODE } from '@/data/source';
 import { useAppStore } from '@/store/app-store';
 
@@ -19,6 +19,7 @@ type ViewMode = 'list' | 'map';
 
 export default function HomeScreen() {
   const c = useColors();
+  const dark = useIsDark();
   const {
     facilities,
     filter,
@@ -44,32 +45,52 @@ export default function HomeScreen() {
 
   const header = (
     <View style={styles.header}>
+      <View style={styles.greetRow}>
+        <View style={styles.flex}>
+          <View style={styles.place}>
+            <Icon name="navigate" size={13} color={c.tint} />
+            <T variant="small" color={c.tint} style={styles.bold}>
+              {usingDeviceLocation ? '내 주변' : '서울 시청 주변'}
+            </T>
+          </View>
+          {mode === 'list' && <T variant="display">오늘은 어디서{'\n'}몸을 녹여볼까요?</T>}
+        </View>
+        <IconButton
+          icon={mode === 'list' ? 'map-outline' : 'list-outline'}
+          label={mode === 'list' ? '지도로 보기' : '목록으로 보기'}
+          kind="surface"
+          size={44}
+          onPress={() => setMode(mode === 'list' ? 'map' : 'list')}
+        />
+      </View>
       <Pressable
         onPress={() => router.navigate('/search')}
         accessibilityRole="search"
-        style={[styles.searchBox, { backgroundColor: c.backgroundElement }]}>
+        accessibilityLabel="시설명, 지역, 역 이름 검색"
+        style={({ pressed }) => [
+          styles.searchBox,
+          { backgroundColor: c.surface, borderColor: c.border },
+          cardShadow(dark),
+          pressed && styles.pressed,
+        ]}>
+        <Icon name="search" size={18} color={c.tint} />
         <T secondary>시설명, 지역, 역 이름 검색</T>
       </Pressable>
       <CategoryTabs />
-      <FilterSortBar
-        resultCount={results.length}
-        right={
-          <Chip
-            label={mode === 'list' ? '지도' : '목록'}
-            onPress={() => setMode(mode === 'list' ? 'map' : 'list')}
-          />
-        }
-      />
+      <FilterSortBar resultCount={results.length} />
       {loadError && (
-        <View style={[styles.errorBox, { backgroundColor: c.backgroundElement }]}>
-          <T variant="small">{loadError}</T>
-          <Chip label="다시 시도" onPress={reloadData} />
+        <View style={[styles.errorBox, { backgroundColor: c.surface, borderColor: c.danger }]}>
+          <View style={styles.place}>
+            <Icon name="cloud-offline-outline" size={16} color={c.danger} />
+            <T variant="small" style={styles.flex}>
+              {loadError}
+            </T>
+          </View>
+          <Button label="다시 시도" kind="secondary" icon="refresh" onPress={reloadData} />
         </View>
       )}
-      {DATA_MODE === 'sample' && (
-        <T variant="caption" secondary style={styles.notice}>
-          개발용 샘플 데이터예요. 실제 시설이 아닙니다.
-        </T>
+      {DATA_MODE === 'sample' && mode === 'list' && (
+        <Badge icon="flask-outline" label="개발용 샘플 데이터예요 · 실제 시설이 아닙니다" style={styles.notice} />
       )}
     </View>
   );
@@ -82,8 +103,8 @@ export default function HomeScreen() {
         <View style={styles.flex}>
           {header}
           {locationStatus === 'denied' && (
-            <T variant="caption" secondary style={styles.notice}>
-              위치 권한이 꺼져 있어 서울 시청 기준으로 보여드려요. 내 정보 → 설정에서 켤 수 있어요.
+            <T variant="caption" secondary style={styles.hint}>
+              위치 권한이 꺼져 있어 서울 시청 기준이에요 · 내 정보 → 설정에서 켜기
             </T>
           )}
           <MapExplore
@@ -100,19 +121,33 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  header: { gap: Spacing.three, paddingTop: Spacing.two, paddingBottom: Spacing.two },
+  bold: { fontWeight: '700' },
+  pressed: { opacity: 0.8 },
+  header: { gap: Spacing.three + 2, paddingTop: Spacing.three, paddingBottom: Spacing.three },
+  greetRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: Spacing.three,
+    paddingHorizontal: Spacing.four,
+  },
+  place: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one, marginBottom: Spacing.one },
   searchBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two + 2,
     marginHorizontal: Spacing.four,
     paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.three,
-    borderRadius: Radius.medium,
+    minHeight: 52,
+    borderRadius: Radius.large,
+    borderWidth: StyleSheet.hairlineWidth,
   },
-  notice: { paddingHorizontal: Spacing.four },
+  notice: { marginHorizontal: Spacing.four },
+  hint: { paddingHorizontal: Spacing.four, paddingBottom: Spacing.two },
   errorBox: {
     marginHorizontal: Spacing.four,
     padding: Spacing.three,
     borderRadius: Radius.medium,
-    gap: Spacing.two,
-    alignItems: 'flex-start',
+    borderWidth: 1,
+    gap: Spacing.three,
   },
 });

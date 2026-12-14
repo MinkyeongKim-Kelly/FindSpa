@@ -105,7 +105,7 @@ export function MapExplore({
             accessibilityRole="button"
             style={({ pressed }) => [
               styles.floating,
-              { backgroundColor: c.background, borderColor: c.border },
+              { backgroundColor: c.surface, borderColor: c.border },
               pressed && styles.pressed,
             ]}>
             <T variant="bodyBold" color={c.tint}>
@@ -117,7 +117,7 @@ export function MapExplore({
 
       {searched && visible.length === 0 && !offerResearch && (
         <View style={styles.researchWrap} pointerEvents="none">
-          <View style={[styles.floating, { backgroundColor: c.background, borderColor: c.border }]}>
+          <View style={[styles.floating, { backgroundColor: c.surface, borderColor: c.border }]}>
             <T variant="small" secondary>
               이 지역에는 조건에 맞는 시설이 없어요. 지도를 움직이거나 축소해 보세요.
             </T>
@@ -132,7 +132,7 @@ export function MapExplore({
           accessibilityLabel={usingDeviceLocation ? '내 위치로 이동' : '현재 위치 사용'}
           style={({ pressed }) => [
             styles.locationButton,
-            { backgroundColor: c.background, borderColor: c.border },
+            { backgroundColor: c.surface, borderColor: c.border },
             pressed && styles.pressed,
           ]}>
           <T variant="heading" color={usingDeviceLocation ? c.tint : c.textSecondary}>
@@ -140,8 +140,8 @@ export function MapExplore({
           </T>
         </Pressable>
         {selected && (
-          <View style={[styles.preview, { backgroundColor: c.background, borderColor: c.border }]}>
-            <FacilityCard facility={selected} />
+          <View style={[styles.preview, { backgroundColor: c.surface, borderColor: c.border }]}>
+            <FacilityCard facility={selected} compact />
           </View>
         )}
       </View>
