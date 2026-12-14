@@ -181,3 +181,40 @@ export function publishedNotices(list: Notice[]): Notice[] {
 export function countNewNotices(list: Notice[], lastSeenAt: string | null): number {
   return publishedNotices(list).filter((n) => !lastSeenAt || (n.publishedAt ?? n.createdAt) > lastSeenAt).length;
 }
+
+// ---------- 이용자가 쓰는 제보·문의 (앱) ----------
+
+export const REPORT_CONTENT_MAX = 1000;
+export const INQUIRY_TITLE_MAX = 100;
+export const INQUIRY_BODY_MAX = 2000;
+
+export interface ReportDraft {
+  facilityId: string;
+  field: string;
+  content: string;
+}
+
+export interface InquiryDraft {
+  title: string;
+  body: string;
+}
+
+/** 보내기 전에 확인. 문제가 없으면 null, 있으면 안내 문구 */
+export function validateReportDraft(d: ReportDraft): string | null {
+  if (!d.facilityId) return '어느 시설에 대한 제안인지 알 수 없어요';
+  if (!REPORT_FIELDS.includes(d.field)) return '어떤 정보가 틀렸는지 골라 주세요';
+  const text = d.content.trim();
+  if (text.length < 5) return '바뀐 내용을 5자 이상 적어 주세요';
+  if (text.length > REPORT_CONTENT_MAX) return `${REPORT_CONTENT_MAX}자 이하로 적어 주세요`;
+  return null;
+}
+
+export function validateInquiryDraft(d: InquiryDraft): string | null {
+  const title = d.title.trim();
+  const body = d.body.trim();
+  if (!title) return '제목을 적어 주세요';
+  if (title.length > INQUIRY_TITLE_MAX) return `제목은 ${INQUIRY_TITLE_MAX}자 이하로 적어 주세요`;
+  if (body.length < 5) return '문의 내용을 5자 이상 적어 주세요';
+  if (body.length > INQUIRY_BODY_MAX) return `문의 내용은 ${INQUIRY_BODY_MAX}자 이하로 적어 주세요`;
+  return null;
+}

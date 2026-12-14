@@ -8,7 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { T } from '@/components/ui';
 import { Spacing, useColors } from '@/constants/theme';
-import { comingSoon } from '@/lib/actions';
+import { comingSoon, openPosting } from '@/lib/actions';
 import { DATA_MODE } from '@/data/source';
 import { useAppStore } from '@/store/app-store';
 
@@ -74,13 +74,13 @@ export default function MyScreen() {
         </Group>
 
         <Group title="고객 지원">
-          <MenuItem label="정보 수정 제안" onPress={() => comingSoon('정보 수정 제안')} />
+          <MenuItem label="정보 수정 제안" onPress={() => openPosting('정보 수정 제안', '/my-reports')} />
           <MenuItem
             label="공지사항"
             value={newNoticeCount > 0 ? `새 공지 ${newNoticeCount} ›` : undefined}
             onPress={() => router.push('/notices')}
           />
-          <MenuItem label="1:1 문의" onPress={() => comingSoon('1:1 문의')} />
+          <MenuItem label="1:1 문의" onPress={() => openPosting('1:1 문의', '/inquiries')} />
         </Group>
 
         <Group title="설정">

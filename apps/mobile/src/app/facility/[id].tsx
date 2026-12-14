@@ -25,7 +25,7 @@ import { OpenBadge } from '@/components/open-badge';
 import { PhotoView } from '@/components/photo-view';
 import { Chip, Row, Section, T } from '@/components/ui';
 import { Radius, Spacing, useColors } from '@/constants/theme';
-import { callFacility, comingSoon, openDirections, shareFacility } from '@/lib/actions';
+import { callFacility, openDirections, openPosting, shareFacility } from '@/lib/actions';
 import { useAppStore } from '@/store/app-store';
 
 /** 한국식으로 월요일부터 표시 */
@@ -110,7 +110,7 @@ function Detail({ f }: { f: Facility }) {
         </Section>
 
         <View style={[styles.footer, { borderTopColor: c.backgroundElement }]}>
-          <Pressable onPress={() => comingSoon('정보 수정 제안')} accessibilityRole="link" hitSlop={8}>
+          <Pressable onPress={() => openPosting('정보 수정 제안', { pathname: '/report/[id]', params: { id: f.id } })} accessibilityRole="link" hitSlop={8}>
             <T variant="small" color={c.tint}>
               틀린 정보가 있나요? 정보 수정 제안하기
             </T>

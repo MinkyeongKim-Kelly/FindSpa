@@ -1,0 +1,57 @@
+// 입력 칸 (제보·문의 작성)
+
+import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+
+import { Radius, Spacing, useColors } from '@/constants/theme';
+
+import { T } from './ui';
+
+export function Field({
+  label,
+  value,
+  onChangeText,
+  max,
+  multiline,
+  ...rest
+}: TextInputProps & { label: string; value: string; onChangeText: (v: string) => void; max: number }) {
+  const c = useColors();
+  return (
+    <View style={styles.field}>
+      <View style={styles.labelRow}>
+        <T variant="bodyBold">{label}</T>
+        <T variant="caption" secondary>
+          {value.length}/{max}
+        </T>
+      </View>
+      <TextInput
+        {...rest}
+        value={value}
+        onChangeText={onChangeText}
+        maxLength={max}
+        multiline={multiline}
+        accessibilityLabel={label}
+        placeholderTextColor={c.textSecondary}
+        textAlignVertical={multiline ? 'top' : 'center'}
+        style={[
+          styles.input,
+          multiline && styles.multiline,
+          { color: c.text, backgroundColor: c.backgroundElement, borderColor: c.border },
+        ]}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  field: { gap: Spacing.two },
+  labelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  input: {
+    minHeight: 48,
+    borderRadius: Radius.medium,
+    borderWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
+    fontSize: 15,
+  },
+  multiline: { minHeight: 140 },
+});

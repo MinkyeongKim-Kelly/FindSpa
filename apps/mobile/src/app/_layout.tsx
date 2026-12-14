@@ -25,6 +25,10 @@ function RootStack() {
       <Stack.Screen name="recent" options={{ title: '최근 본 시설' }} />
       <Stack.Screen name="notices" options={{ title: '공지사항' }} />
       <Stack.Screen name="notice/[id]" options={{ title: '공지사항' }} />
+      <Stack.Screen name="report/[id]" options={{ title: '정보 수정 제안' }} />
+      <Stack.Screen name="my-reports" options={{ title: '내가 보낸 정보 수정 제안' }} />
+      <Stack.Screen name="inquiries" options={{ title: '1:1 문의' }} />
+      <Stack.Screen name="inquiry-new" options={{ title: '문의하기' }} />
     </Stack>
   );
 }

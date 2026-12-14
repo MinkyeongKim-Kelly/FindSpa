@@ -1,7 +1,10 @@
 // 길찾기·전화·공유 (기능정의서 F-11, F-12)
 
 import type { Facility } from '@fandspa/shared';
+import { router, type Href } from 'expo-router';
 import { Alert, Linking, Platform, Share } from 'react-native';
+
+import { postingBlockedReason } from '@/data/user-posts';
 
 const APP_ID = 'com.fandspa.app';
 
@@ -62,4 +65,11 @@ export function shareFacility(f: Facility) {
 /** 아직 키가 없어서 준비 중인 기능 안내 */
 export function comingSoon(feature: string) {
   Alert.alert(feature, '서버(Supabase) 연결 후 사용할 수 있어요.');
+}
+
+/** 제보·문의 화면 열기. 아직 보낼 수 없는 상태(서버 모드, 로그인 전)면 안내만 한다 */
+export function openPosting(feature: string, href: Href) {
+  const reason = postingBlockedReason();
+  if (reason) Alert.alert(feature, reason);
+  else router.push(href);
 }
