@@ -1,9 +1,19 @@
 // 주소 → 좌표 변환 (네이버 Geocoding). Client Secret 은 이 서버 코드에서만 쓴다.
 // 호출: GET /api/geocode?query=서울 중구 세종대로 110
-// Supabase 모드에서는 관리자 로그인 토큰이 있어야 쓸 수 있다 (남이 네이버 사용량을 쓰지 못하게).
+// 남이 네이버 사용량을 쓰지 못하게:
+// - Supabase 모드: 관리자 로그인 토큰이 있어야 함
+// - 샘플 모드(Supabase 설정 없음): 내 PC(localhost)에서 온 요청만 받음. 인터넷에 올린 사이트에서는 거절
 
 import { NAVER_GEOCODE_URL, parseNaverGeocode } from '@fandspa/shared';
 import type { NextRequest } from 'next/server';
+
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+/** 요청을 받은 주소가 내 PC인지. 배포한 사이트는 Host 가 그 사이트 주소라 여기서 걸러진다 */
+function isLocalRequest(req: NextRequest): boolean {
+  const host = (req.headers.get('host') ?? '').replace(/:\d+$/, '').toLowerCase();
+  return LOCAL_HOSTS.has(host);
+}
 
 const json = (body: unknown, status = 200) => Response.json(body, { status });
 
@@ -11,7 +21,7 @@ const json = (body: unknown, status = 200) => Response.json(body, { status });
 async function isAdminToken(token: string): Promise<boolean> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/$/, '');
   const key = process.env.NEXT_PUBLIC_SUPABASE_KEY?.trim();
-  if (!url || !key) return true; // 샘플 모드 (내 PC에서만 쓰는 경우)
+  if (!url || !key) return false;
   const res = await fetch(`${url}/rest/v1/rpc/is_admin`, {
     method: 'POST',
     headers: { apikey: key, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
@@ -29,6 +39,8 @@ export async function GET(req: NextRequest) {
   if (supabaseOn) {
     const token = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ?? '';
     if (!token || !(await isAdminToken(token))) return json({ error: '관리자 로그인이 필요합니다' }, 401);
+  } else if (!isLocalRequest(req)) {
+    return json({ error: '샘플 모드에서는 내 PC(localhost)에서만 좌표 변환을 쓸 수 있습니다. 배포한 사이트에는 Supabase 설정을 넣으세요.' }, 401);
   }
 
   const id = process.env.NAVER_MAP_CLIENT_ID?.trim();

@@ -64,7 +64,13 @@ export function createSupabaseApi(url: string, key: string): AdminApi {
       }
     },
     async signUp(email, password) {
-      const { data, error } = await sb().auth.signUp({ email, password });
+      // 가입 확인 메일의 링크를 누르면 이 관리자 사이트의 로그인 화면으로 돌아오게 한다
+      // (Supabase > Authentication > URL Configuration 의 Redirect URLs 에 이 주소가 있어야 함)
+      const { data, error } = await sb().auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: `${location.origin}/login` },
+      });
       if (error) fail(error);
       return data.session
         ? '가입되었습니다. 이제 관리자로 지정해야 합니다 (화면 안내 참고).'

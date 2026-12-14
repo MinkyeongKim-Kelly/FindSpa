@@ -16,6 +16,9 @@ type State =
   | { kind: 'not-admin'; user: AdminUser }
   | { kind: 'ok'; user: AdminUser };
 
+/** 내 PC에서 띄운 관리자 웹인지 (배포한 사이트가 아닌지) */
+const isLocal = () => ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+
 const MENU = [
   { href: '/facilities', label: '시설' },
   { href: '/import', label: 'CSV 대량 등록' },
@@ -118,6 +121,12 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
         </div>
       </nav>
       <main className="main">
+        {api.mode === 'sample' && !isLocal() && (
+          <div className="notice error">
+            <b>인터넷에 올린 사이트가 샘플 모드입니다.</b> 배포 설정(Vercel 환경 변수)에 NEXT_PUBLIC_SUPABASE_URL 과
+            NEXT_PUBLIC_SUPABASE_KEY 를 넣고 다시 배포하세요. 지금 화면에서 고친 내용은 실제 앱에 반영되지 않습니다.
+          </div>
+        )}
         {api.mode === 'sample' && (
           <div className="notice warn">
             <b>샘플 모드</b> — Supabase 키가 없어 샘플 시설 30곳으로 동작합니다. 고친 내용은 이 브라우저에만 임시 저장되고
