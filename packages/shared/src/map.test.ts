@@ -91,10 +91,15 @@ describe('이 지역 재검색', () => {
     expect(shouldOfferResearch(searched, shift(0, -0.03))).toBe(true);
   });
 
-  it('많이 확대하거나 축소하면 보인다', () => {
+  it('많이 축소하면 보인다', () => {
     expect(shouldOfferResearch(searched, padBounds(searched, 0.5))).toBe(true); // 넓이 4배
-    expect(shouldOfferResearch(searched, padBounds(searched, -0.3))).toBe(true); // 넓이 0.16배
     expect(shouldOfferResearch(searched, padBounds(searched, 0.1))).toBe(false); // 넓이 1.44배
+  });
+
+  it('검색한 영역 안에서 확대만 하면 안 보이고, 영역 밖으로 걸치면서 많이 확대하면 보인다', () => {
+    expect(shouldOfferResearch(searched, padBounds(searched, -0.3))).toBe(false);
+    const zoomedOutside: Bounds = { south: 37.59, north: 37.62, west: 126.95, east: 126.98 };
+    expect(shouldOfferResearch(searched, zoomedOutside)).toBe(true);
   });
 });
 

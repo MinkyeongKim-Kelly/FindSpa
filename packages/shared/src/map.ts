@@ -105,6 +105,7 @@ export function zoomToFit(
 /**
  * 마지막으로 검색한 영역에서 지도를 충분히 움직였거나 확대·축소했는지.
  * true 이면 "이 지역 재검색" 버튼을 보여 준다 (기능정의서 5장).
+ * - 검색한 영역 안에서 확대만 했으면 이미 다 불러온 곳이라 묻지 않음 (묶음을 눌러 확대할 때 등)
  * - 가운데가 화면 폭·높이의 25% 넘게 이동
  * - 보이는 넓이가 2배 넘게 커지거나 절반 밑으로 작아짐
  */
@@ -112,6 +113,12 @@ export function shouldOfferResearch(searched: Bounds, current: Bounds): boolean 
   const sLat = searched.north - searched.south;
   const sLng = searched.east - searched.west;
   if (sLat <= 0 || sLng <= 0) return true;
+  const inside =
+    current.south >= searched.south &&
+    current.north <= searched.north &&
+    current.west >= searched.west &&
+    current.east <= searched.east;
+  if (inside) return false;
   const a = boundsCenter(searched);
   const b = boundsCenter(current);
   if (Math.abs(a.lat - b.lat) > sLat * 0.25 || Math.abs(a.lng - b.lng) > sLng * 0.25) return true;

@@ -1,5 +1,5 @@
 // 홈 (지도 탐색 + 목록) — 기능정의서 F-01~F-03, F-05, F-06
-// 지도는 네이버 지도 키 발급 후 붙인다 (PLAN.md C1). 지금은 목록이 기본.
+// 지도 보기는 components/map. 네이버 지도 키 발급 전에는 배경 지도 없는 임시 지도로 동작한다 (PLAN.md C1).
 
 import { applyFilter, sortFacilities } from '@fandspa/shared';
 import { router } from 'expo-router';
@@ -8,6 +8,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FacilityList } from '@/components/facility-list';
+import { MapExplore } from '@/components/map/map-explore';
 import { CategoryTabs, FilterSortBar } from '@/components/list-toolbar';
 import { Chip, T } from '@/components/ui';
 import { Radius, Spacing, useColors } from '@/constants/theme';
@@ -80,21 +81,17 @@ export default function HomeScreen() {
       ) : (
         <View style={styles.flex}>
           {header}
-          <View style={[styles.mapPlaceholder, { backgroundColor: c.backgroundElement }]}>
-            <T variant="heading">지도 준비 중</T>
-            <T secondary style={styles.centerText}>
-              네이버 지도 키를 연결하면 이 자리에 지도와 시설 핀이 표시돼요.
+          {locationStatus === 'denied' && (
+            <T variant="caption" secondary style={styles.notice}>
+              위치 권한이 꺼져 있어 서울 시청 기준으로 보여드려요. 내 정보 → 설정에서 켤 수 있어요.
             </T>
-            <Chip
-              label={usingDeviceLocation ? '내 위치 다시 찾기' : '현재 위치 사용'}
-              onPress={refreshLocation}
-            />
-            {locationStatus === 'denied' && (
-              <T variant="small" secondary style={styles.centerText}>
-                위치 권한이 꺼져 있어 서울 시청 기준으로 보여드려요. 내 정보 → 설정에서 켤 수 있어요.
-              </T>
-            )}
-          </View>
+          )}
+          <MapExplore
+            facilities={results}
+            origin={origin}
+            usingDeviceLocation={usingDeviceLocation}
+            onPressLocation={refreshLocation}
+          />
         </View>
       )}
     </SafeAreaView>
@@ -118,14 +115,4 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
     alignItems: 'flex-start',
   },
-  mapPlaceholder: {
-    flex: 1,
-    margin: Spacing.four,
-    borderRadius: Radius.large,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: Spacing.three,
-    padding: Spacing.five,
-  },
-  centerText: { textAlign: 'center' },
 });
