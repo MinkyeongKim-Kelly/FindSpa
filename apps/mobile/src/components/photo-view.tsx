@@ -1,18 +1,37 @@
-// 시설 사진. 샘플 데이터의 자리표시 사진(placeholder:태그)은 일러스트로 그린다 (placeholder-art.tsx).
-// thumbnail 을 켜면 관리자 웹이 함께 올린 작은 사진을 쓰고, 없으면 원본으로 대신한다 (shared/admin.ts).
-// 사진은 휴대폰에 저장(캐시)해 두고 다시 받지 않는다. 목록은 화면에 보이는 카드만 그리므로 저절로 지연 로딩된다.
+// 시설 사진.
+// - 샘플 시설은 Unsplash 예시 사진을 쓴다 (packages/shared/src/stock-photos.ts). 실제 그 시설 사진이 아니므로 "예시 사진"이라고 표시한다.
+// - 서버에 남아 있는 예전 자리표시 주소(placeholder:태그)도 같은 예시 사진으로 바꿔 보여 준다.
+// - thumbnail 을 켜면 작은 사진을 쓰고, 없으면 원본으로 대신한다. 사진을 못 받으면(오프라인 등) 일러스트로 대신한다.
+// - 사진은 휴대폰에 저장(캐시)해 두고 다시 받지 않는다.
 
-import { PHOTO_TAGS, PLACEHOLDER_PREFIX, thumbnailUrl, type Photo, type PhotoTag } from '@fandspa/shared';
+import {
+  isStockPhotoUrl,
+  PHOTO_TAGS,
+  placeholderToStock,
+  thumbnailUrl,
+  type Photo,
+  type PhotoTag,
+} from '@fandspa/shared';
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useColors } from '@/constants/theme';
 
 import { PlaceholderArt } from './placeholder-art';
+import { T } from './ui';
 
 /** 없다고 확인된 작은 사진 주소. 목록을 다시 그려도 또 받으려 하지 않게 앱이 켜져 있는 동안 기억한다 */
 const missingThumbs = new Set<string>();
+
+/** 사진 원래 주소 → 실제로 불러올 주소 (자리표시면 예시 사진) */
+export function displayUrl(photo: Photo, seed = ''): string {
+  return placeholderToStock(photo.url, seed) ?? photo.url;
+}
+
+export function isExamplePhoto(photo: Photo | undefined, seed = ''): boolean {
+  return !!photo && isStockPhotoUrl(displayUrl(photo, seed));
+}
 
 export function PhotoView({
   photo,
@@ -22,46 +41,75 @@ export function PhotoView({
   showSampleLabel = true,
 }: {
   photo?: Photo;
-  /** 자리표시 그림의 색 조합을 고르는 값 (시설 id) */
+  /** 예시 사진·일러스트를 고르는 값 (시설 id) */
   seed?: string;
   /** 목록 카드처럼 작게 보여 줄 때 */
   thumbnail?: boolean;
   style?: StyleProp<ViewStyle>;
-  /** 자리표시 그림에 "샘플 그림" 표시 */
+  /** 예시 사진에 "예시 사진" 표시 */
   showSampleLabel?: boolean;
 }) {
   const c = useColors();
   const tagLabel = PHOTO_TAGS.find((t) => t.key === photo?.tag)?.label ?? '사진';
-  // 작은 사진을 못 받으면 원본으로 다시 그리기 위한 값
+  // 작은 사진을 못 받으면 원본으로, 원본도 못 받으면 일러스트로 다시 그리기 위한 값
   const [failedThumb, setFailedThumb] = useState<string | null>(null);
+  const [failedFull, setFailedFull] = useState<string | null>(null);
 
-  if (!photo || photo.url.startsWith(PLACEHOLDER_PREFIX)) {
+  const full = photo ? displayUrl(photo, seed) : null;
+  if (!photo || !full || failedFull === full) {
     const tag = (photo?.tag ?? 'etc') as PhotoTag;
     return (
       <View accessible accessibilityRole="image" accessibilityLabel={`${tagLabel} 그림 (실제 사진 아님)`} style={style}>
-        <PlaceholderArt tag={tag} seed={seed} style={{ flex: 1 }} showLabel={showSampleLabel} />
+        <PlaceholderArt tag={tag} seed={seed} style={styles.fill} showLabel={showSampleLabel} />
       </View>
     );
   }
 
-  const thumb = thumbnail ? thumbnailUrl(photo.url) : null;
-  const uri = thumb && failedThumb !== thumb && !missingThumbs.has(thumb) ? thumb : photo.url;
+  const example = isStockPhotoUrl(full);
+  const thumb = thumbnail ? thumbnailUrl(full) : null;
+  const uri = thumb && failedThumb !== thumb && !missingThumbs.has(thumb) ? thumb : full;
 
   return (
-    <Image
-      source={{ uri }}
-      onError={() => {
-        if (thumb && uri === thumb) {
-          missingThumbs.add(thumb);
-          setFailedThumb(thumb);
-        }
-      }}
-      recyclingKey={photo.url}
-      cachePolicy="memory-disk"
-      style={[{ backgroundColor: c.backgroundElement }, style as object]}
-      contentFit="cover"
-      transition={150}
-      accessibilityLabel={`${tagLabel} 사진`}
-    />
+    <View style={[{ backgroundColor: c.backgroundElement }, styles.clip, style]}>
+      <Image
+        source={{ uri }}
+        onError={() => {
+          if (thumb && uri === thumb) {
+            missingThumbs.add(thumb);
+            setFailedThumb(thumb);
+          } else {
+            setFailedFull(full);
+          }
+        }}
+        recyclingKey={full}
+        cachePolicy="memory-disk"
+        style={StyleSheet.absoluteFill}
+        contentFit="cover"
+        transition={250}
+        accessibilityLabel={example ? `${tagLabel} 예시 사진 (실제 시설 사진 아님)` : `${tagLabel} 사진`}
+      />
+      {example && showSampleLabel ? (
+        <View style={styles.label} pointerEvents="none">
+          <T variant="caption" color="#FFFFFF" style={styles.labelText}>
+            예시 사진
+          </T>
+        </View>
+      ) : null}
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  clip: { overflow: 'hidden' },
+  label: {
+    position: 'absolute',
+    right: 10,
+    bottom: 10,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 6,
+    backgroundColor: 'rgba(0,0,0,0.42)',
+  },
+  labelText: { fontSize: 10, fontWeight: '600' },
+});

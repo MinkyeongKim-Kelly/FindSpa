@@ -96,7 +96,7 @@ ALL_SAMPLE_FACILITIES.forEach((f, i) => {
   });
   f.photos.forEach((p, order) => {
     lines.push(
-      `insert into photos (facility_id, url, tag, is_main, source, sort_order) values (${ref}, ${q(p.url)}, ${q(p.tag)}, ${b(p.isMain)}, '샘플 자리표시', ${order});`,
+      `insert into photos (facility_id, url, tag, is_main, source, sort_order) values (${ref}, ${q(p.url)}, ${q(p.tag)}, ${b(p.isMain)}, '예시 사진 (Unsplash)', ${order});`,
     );
   });
   lines.push('');

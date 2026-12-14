@@ -3,6 +3,7 @@
 
 import type { FacilityRow } from './db';
 import type { Facility, OperatingStatus, ReviewStatus } from './types';
+import { isStockPhotoUrl, resizeStockUrl, STOCK_THUMB_WIDTH } from './stock-photos';
 
 export const REVIEW_STATUS_LABEL: Record<ReviewStatus, string> = {
   draft: '초안',
@@ -282,6 +283,8 @@ export function thumbnailPath(path: string): string | null {
 
 /** 원본 사진 주소 → 작은 사진 주소. 우리 저장소 사진이 아니면 null (원본을 그대로 씀) */
 export function thumbnailUrl(url: string, bucket: string = PHOTO_BUCKET): string | null {
+  // 예시 사진(Unsplash)은 주소의 폭 값만 줄이면 작은 사진이 된다
+  if (isStockPhotoUrl(url)) return resizeStockUrl(url, STOCK_THUMB_WIDTH);
   if (!storagePathFromUrl(url, bucket)) return null;
   const [base, rest] = url.split(/(?=[?#])/);
   const thumb = thumbnailPath(base);

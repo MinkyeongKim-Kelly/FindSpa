@@ -3,6 +3,7 @@
 
 import facilitiesJson from '../../../data/sample-facilities.json';
 import stationsJson from '../../../data/sample-stations.json';
+import { sampleStockPhotos, stableHash } from './stock-photos';
 import type {
   Amenity,
   BathType,
@@ -62,7 +63,7 @@ export interface RawSampleFacility {
   operatingStatus?: string;
 }
 
-/** 사진이 아직 없을 때 쓰는 자리표시. 앱은 이 주소를 보면 색 상자로 그린다 */
+/** 사진이 아직 없을 때 쓰는 자리표시. 앱은 이 주소를 보면 예시 사진(stock-photos.ts)으로 바꿔 보여 준다 */
 export const PLACEHOLDER_PREFIX = 'placeholder:';
 const PLACEHOLDER_TAGS: PhotoTag[] = ['exterior', 'bath', 'lounge', 'restaurant'];
 
@@ -87,7 +88,8 @@ export function expandWeeklyHours(raw: RawSampleFacility): (DayHours | null)[] {
   });
 }
 
-export function toFacility(raw: RawSampleFacility, checkedAt: string): Facility {
+/** index: 샘플 목록에서 몇 번째인지 (예시 사진을 고르는 데 씀) */
+export function toFacility(raw: RawSampleFacility, checkedAt: string, index: number = stableHash(raw.slug)): Facility {
   return {
     id: raw.slug,
     name: raw.name,
@@ -121,7 +123,7 @@ export function toFacility(raw: RawSampleFacility, checkedAt: string): Facility 
     genderSeparated: raw.genderSeparated ?? null,
     mixedBath: raw.mixedBath ?? null,
     ageLimit: raw.ageLimit ?? null,
-    photos: placeholderPhotos(),
+    photos: sampleStockPhotos(index),
     dataSource: 'sample',
     pricesCheckedAt: checkedAt,
     hoursCheckedAt: checkedAt,
@@ -136,8 +138,8 @@ export const RAW_SAMPLE_FACILITIES = facilitiesJson.facilities as RawSampleFacil
 export const SAMPLE_CHECKED_AT = facilitiesJson.checkedAt;
 
 /** 샘플 전체 (초안 포함) */
-export const ALL_SAMPLE_FACILITIES: Facility[] = RAW_SAMPLE_FACILITIES.map((r) =>
-  toFacility(r, SAMPLE_CHECKED_AT),
+export const ALL_SAMPLE_FACILITIES: Facility[] = RAW_SAMPLE_FACILITIES.map((r, i) =>
+  toFacility(r, SAMPLE_CHECKED_AT, i),
 );
 
 /** 이용자에게 보이는 시설만 (노출 상태 + 폐업 아님). DB 접근 규칙과 같은 기준 */

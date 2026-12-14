@@ -309,10 +309,11 @@ insert into prices (facility_id, audience, time_slot, label, amount, sort_order)
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's01'), 'adult', 'night', '성인 야간', 15000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's01'), 'child', 'all', '아동', 9000, 2);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's01'), 'extra', 'all', '찜질복 추가', 2000, 3);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'https://images.unsplash.com/photo-1790700908403-2f702c2d3354?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'https://images.unsplash.com/photo-1707327085506-c4f31c951a1a?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'https://images.unsplash.com/photo-1660735698223-23a4edefa264?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'https://images.unsplash.com/photo-1786800093023-33e6b7b6e847?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's01'), 'https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s02 소담 스파라운지
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -327,10 +328,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's02'), 'adult', 'day', '성인 주간', 18000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's02'), 'adult', 'night', '성인 야간', 22000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's02'), 'adult', 'weekend', '성인 주말', 24000, 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'https://images.unsplash.com/photo-1792942375784-7f76fee3e50d?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'https://images.unsplash.com/photo-1784704161960-26770b684595?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'https://images.unsplash.com/photo-1717356495389-6ab1e5ff9d84?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'https://images.unsplash.com/photo-1774876549464-8be169a4669c?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's02'), 'https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s03 연남 동네목욕탕
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -344,10 +346,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's03'), 'adult', 'all', '성인', 9000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's03'), 'child', 'all', '아동', 6000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's03'), 'extra', 'all', '세신', 25000, 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'https://images.unsplash.com/photo-1617372607364-f55cb6fa0502?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'https://images.unsplash.com/photo-1633618309980-ad765f2cea20?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'https://images.unsplash.com/photo-1757940556610-a114be4733bf?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'https://images.unsplash.com/photo-1776763018829-ad685e621871?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's03'), 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s04 호수 스파앤찜
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -363,10 +366,11 @@ insert into prices (facility_id, audience, time_slot, label, amount, sort_order)
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's04'), 'adult', 'night', '성인 야간', 18000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's04'), 'child', 'all', '아동', 11000, 2);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's04'), 'senior', 'all', '경로', 12000, 3);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'https://images.unsplash.com/photo-1559141956-f80d440ecd4a?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'https://images.unsplash.com/photo-1764057145833-8baa3efbe58f?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'https://images.unsplash.com/photo-1678988227223-45112511eca2?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's04'), 'https://images.unsplash.com/photo-1609501676725-7186f017a4b7?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s05 자양 사우나
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -380,10 +384,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's05'), 6, '05:00', '22:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's05'), 'adult', 'all', '성인', 9500, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's05'), 'child', 'all', '아동', 6000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'https://images.unsplash.com/photo-1766485108563-4fa16ba48140?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'https://images.unsplash.com/photo-1783094724116-ff5f8362a581?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'https://images.unsplash.com/photo-1786799901347-e45b3e2d64ea?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'https://images.unsplash.com/photo-1660735698223-23a4edefa264?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's05'), 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s06 신림 황토 찜질방
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -397,10 +402,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's06'), 6, '06:00', '02:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's06'), 'adult', 'all', '성인', 11000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's06'), 'child', 'all', '아동', 8000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'https://images.unsplash.com/photo-1757937176646-d943553b5f09?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'https://images.unsplash.com/photo-1676302144341-10563603f99a?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'https://images.unsplash.com/photo-1773924093206-9a433a14bb44?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'https://images.unsplash.com/photo-1717356495389-6ab1e5ff9d84?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's06'), 'https://images.unsplash.com/photo-1635363638580-c2809d049eee?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s07 불암 가족탕
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -414,10 +420,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's07'), 'adult', 'all', '가족탕 1시간 (4인)', 30000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's07'), 'adult', 'weekend', '가족탕 1시간 주말 (4인)', 35000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's07'), 'extra', 'all', '인원 추가 (1인)', 5000, 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'https://images.unsplash.com/photo-1759302354886-f2c37dd3dd8c?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'https://images.unsplash.com/photo-1582490841511-81e1363fb48c?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'https://images.unsplash.com/photo-1672983665896-e02f28d14173?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'https://images.unsplash.com/photo-1757940556610-a114be4733bf?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's07'), 'https://images.unsplash.com/photo-1771339140258-17f090ef6007?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s08 영등포 24 사우나
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -431,10 +438,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's08'), 6, '00:00', '00:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's08'), 'adult', 'day', '성인 주간', 10000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's08'), 'adult', 'night', '성인 야간', 13000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'https://images.unsplash.com/photo-1764942711945-32b66ef549cd?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'https://images.unsplash.com/photo-1773423386572-4ad451dc6c26?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'https://images.unsplash.com/photo-1633839323577-fe4bd3079fab?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'https://images.unsplash.com/photo-1678988227223-45112511eca2?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's08'), 'https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s09 성동 숯가마 찜질
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -448,10 +456,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's09'), 6, '05:00', '00:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's09'), 'adult', 'all', '성인', 12000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's09'), 'child', 'all', '아동', 8000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'https://images.unsplash.com/photo-1568729937315-2ef5ee9cf4f2?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'https://images.unsplash.com/photo-1776763019081-dd0b07a19846?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'https://images.unsplash.com/photo-1786799966417-bead801334e7?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'https://images.unsplash.com/photo-1786799901347-e45b3e2d64ea?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's09'), 'https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s10 한강뷰 스파
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -467,10 +476,11 @@ insert into prices (facility_id, audience, time_slot, label, amount, sort_order)
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's10'), 'adult', 'weekend', '성인 주말', 32000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's10'), 'child', 'all', '아동', 18000, 2);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's10'), 'extra', 'all', '수영복 대여', 5000, 3);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'https://images.unsplash.com/photo-1604609165678-096d20fab1ad?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'https://images.unsplash.com/photo-1603077864615-538e955d1ad1?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'https://images.unsplash.com/photo-1757940661240-f2e8d2ff93bf?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'https://images.unsplash.com/photo-1773924093206-9a433a14bb44?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's10'), 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s11 종로 목욕탕
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -484,10 +494,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's11'), 'adult', 'all', '성인', 8000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's11'), 'child', 'all', '아동', 5000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's11'), 'senior', 'all', '경로', 6000, 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'https://images.unsplash.com/photo-1790700908403-2f702c2d3354?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'https://images.unsplash.com/photo-1707327085506-c4f31c951a1a?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'https://images.unsplash.com/photo-1712659604528-b179a3634560?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'https://images.unsplash.com/photo-1672983665896-e02f28d14173?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's11'), 'https://images.unsplash.com/photo-1609501676725-7186f017a4b7?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s12 북한산 찜질스파
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -502,10 +513,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's12'), 'adult', 'day', '성인 주간', 12000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's12'), 'adult', 'night', '성인 야간', 14000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's12'), 'child', 'all', '아동', 8000, 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'https://images.unsplash.com/photo-1792942375784-7f76fee3e50d?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'https://images.unsplash.com/photo-1784704161960-26770b684595?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'https://images.unsplash.com/photo-1786800093023-33e6b7b6e847?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'https://images.unsplash.com/photo-1633839323577-fe4bd3079fab?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's12'), 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s13 오목 키즈스파
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -519,10 +531,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's13'), 6, '09:00', '21:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's13'), 'adult', 'all', '성인', 22000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's13'), 'child', 'all', '아동', 17000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'https://images.unsplash.com/photo-1617372607364-f55cb6fa0502?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'https://images.unsplash.com/photo-1633618309980-ad765f2cea20?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'https://images.unsplash.com/photo-1774876549464-8be169a4669c?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'https://images.unsplash.com/photo-1786799966417-bead801334e7?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's13'), 'https://images.unsplash.com/photo-1635363638580-c2809d049eee?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s14 사당 소금방 찜질
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -537,10 +550,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into closures (facility_id, start_date, end_date, reason) values ((select id from facilities where slug = 's14'), '2026-12-10', '2027-01-10', '내부 수리');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's14'), 'adult', 'all', '성인', 12000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's14'), 'child', 'all', '아동', 8000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'https://images.unsplash.com/photo-1559141956-f80d440ecd4a?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'https://images.unsplash.com/photo-1764057145833-8baa3efbe58f?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'https://images.unsplash.com/photo-1776763018829-ad685e621871?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'https://images.unsplash.com/photo-1757940661240-f2e8d2ff93bf?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's14'), 'https://images.unsplash.com/photo-1771339140258-17f090ef6007?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s15 천호 대중탕
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -552,10 +566,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's15'), 5, '05:30', '21:00');
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's15'), 6, '05:30', '21:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's15'), 'adult', 'all', '성인', 9000, 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'https://images.unsplash.com/photo-1766485108563-4fa16ba48140?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'https://images.unsplash.com/photo-1783094724116-ff5f8362a581?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'https://images.unsplash.com/photo-1712659604528-b179a3634560?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's15'), 'https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s16 여의 호텔 스파
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -569,10 +584,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's16'), 6, '07:00', '22:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's16'), 'adult', 'all', '성인 (비투숙)', 45000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's16'), 'adult', 'weekend', '성인 주말 (비투숙)', 55000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'https://images.unsplash.com/photo-1757937176646-d943553b5f09?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'https://images.unsplash.com/photo-1676302144341-10563603f99a?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'https://images.unsplash.com/photo-1660735698223-23a4edefa264?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'https://images.unsplash.com/photo-1786800093023-33e6b7b6e847?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's16'), 'https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s17 팔달 온천랜드
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -587,10 +603,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's17'), 'adult', 'day', '성인 주간', 14000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's17'), 'adult', 'night', '성인 야간', 16000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's17'), 'child', 'all', '아동', 10000, 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'https://images.unsplash.com/photo-1759302354886-f2c37dd3dd8c?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'https://images.unsplash.com/photo-1582490841511-81e1363fb48c?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'https://images.unsplash.com/photo-1717356495389-6ab1e5ff9d84?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'https://images.unsplash.com/photo-1774876549464-8be169a4669c?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's17'), 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s18 서현 스파월드
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -605,10 +622,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's18'), 'adult', 'day', '성인 주간', 17000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's18'), 'adult', 'night', '성인 야간', 20000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's18'), 'child', 'all', '아동', 12000, 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'https://images.unsplash.com/photo-1764942711945-32b66ef549cd?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'https://images.unsplash.com/photo-1773423386572-4ad451dc6c26?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'https://images.unsplash.com/photo-1757940556610-a114be4733bf?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'https://images.unsplash.com/photo-1776763018829-ad685e621871?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's18'), 'https://images.unsplash.com/photo-1609501676725-7186f017a4b7?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s19 호수공원 찜질방
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -622,10 +640,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's19'), 6, '00:00', '00:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's19'), 'adult', 'all', '성인', 13000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's19'), 'child', 'all', '아동', 9000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'https://images.unsplash.com/photo-1568729937315-2ef5ee9cf4f2?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'https://images.unsplash.com/photo-1776763019081-dd0b07a19846?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'https://images.unsplash.com/photo-1678988227223-45112511eca2?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's19'), 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s20 부천 목욕센터
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -639,10 +658,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's20'), 6, '05:00', '22:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's20'), 'adult', 'all', '성인', 9000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's20'), 'child', 'all', '아동', 6000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'https://images.unsplash.com/photo-1604609165678-096d20fab1ad?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'https://images.unsplash.com/photo-1603077864615-538e955d1ad1?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'https://images.unsplash.com/photo-1786799901347-e45b3e2d64ea?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'https://images.unsplash.com/photo-1660735698223-23a4edefa264?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's20'), 'https://images.unsplash.com/photo-1635363638580-c2809d049eee?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s21 범계 사우나
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -654,10 +674,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's21'), 5, '05:30', '21:30');
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's21'), 6, '05:30', '21:30');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's21'), 'adult', 'all', '성인', 9000, 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'https://images.unsplash.com/photo-1790700908403-2f702c2d3354?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'https://images.unsplash.com/photo-1707327085506-c4f31c951a1a?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'https://images.unsplash.com/photo-1773924093206-9a433a14bb44?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'https://images.unsplash.com/photo-1717356495389-6ab1e5ff9d84?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's21'), 'https://images.unsplash.com/photo-1771339140258-17f090ef6007?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s22 회룡 가족탕
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -671,10 +692,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's22'), 6, '10:00', '23:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's22'), 'adult', 'all', '개별탕 1시간 (4인)', 35000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's22'), 'adult', 'night', '개별탕 1시간 야간 (4인)', 40000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'https://images.unsplash.com/photo-1792942375784-7f76fee3e50d?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'https://images.unsplash.com/photo-1784704161960-26770b684595?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'https://images.unsplash.com/photo-1672983665896-e02f28d14173?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'https://images.unsplash.com/photo-1757940556610-a114be4733bf?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's22'), 'https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s23 설봉 온천
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -689,10 +711,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's23'), 'adult', 'all', '성인', 12000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's23'), 'child', 'all', '아동', 8000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's23'), 'senior', 'all', '경로', 9000, 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'https://images.unsplash.com/photo-1617372607364-f55cb6fa0502?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'https://images.unsplash.com/photo-1633618309980-ad765f2cea20?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'https://images.unsplash.com/photo-1633839323577-fe4bd3079fab?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'https://images.unsplash.com/photo-1678988227223-45112511eca2?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's23'), 'https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s24 신북 노천온천
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -707,10 +730,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's24'), 'adult', 'day', '성인 평일', 20000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's24'), 'adult', 'weekend', '성인 주말', 26000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's24'), 'child', 'all', '아동', 14000, 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'https://images.unsplash.com/photo-1559141956-f80d440ecd4a?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'https://images.unsplash.com/photo-1764057145833-8baa3efbe58f?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'https://images.unsplash.com/photo-1786799966417-bead801334e7?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'https://images.unsplash.com/photo-1786799901347-e45b3e2d64ea?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's24'), 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s25 청평 리조트 스파
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -724,10 +748,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's25'), 6, '10:00', '19:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's25'), 'adult', 'all', '성인 (비투숙)', 35000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's25'), 'child', 'all', '아동 (비투숙)', 25000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'https://images.unsplash.com/photo-1766485108563-4fa16ba48140?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'https://images.unsplash.com/photo-1783094724116-ff5f8362a581?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'https://images.unsplash.com/photo-1757940661240-f2e8d2ff93bf?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'https://images.unsplash.com/photo-1773924093206-9a433a14bb44?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's25'), 'https://images.unsplash.com/photo-1609501676725-7186f017a4b7?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s26 율암 온천 가족탕
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -741,10 +766,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's26'), 6, '09:00', '21:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's26'), 'adult', 'all', '가족탕 1시간 (4인)', 40000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's26'), 'extra', 'all', '대중탕 성인', 10000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'https://images.unsplash.com/photo-1757937176646-d943553b5f09?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'https://images.unsplash.com/photo-1676302144341-10563603f99a?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'https://images.unsplash.com/photo-1712659604528-b179a3634560?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'https://images.unsplash.com/photo-1672983665896-e02f28d14173?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's26'), 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s27 부평 대형찜질방
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -759,10 +785,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's27'), 'adult', 'day', '성인 주간', 12000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's27'), 'adult', 'night', '성인 야간', 14000, 1);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's27'), 'child', 'all', '아동', 8000, 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'https://images.unsplash.com/photo-1759302354886-f2c37dd3dd8c?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'https://images.unsplash.com/photo-1582490841511-81e1363fb48c?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'https://images.unsplash.com/photo-1786800093023-33e6b7b6e847?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'https://images.unsplash.com/photo-1633839323577-fe4bd3079fab?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's27'), 'https://images.unsplash.com/photo-1635363638580-c2809d049eee?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s28 센트럴 스파
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -776,10 +803,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's28'), 6, '10:00', '22:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's28'), 'adult', 'all', '성인', 28000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's28'), 'adult', 'weekend', '성인 주말', 33000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'https://images.unsplash.com/photo-1764942711945-32b66ef549cd?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'https://images.unsplash.com/photo-1773423386572-4ad451dc6c26?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'https://images.unsplash.com/photo-1774876549464-8be169a4669c?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'https://images.unsplash.com/photo-1786799966417-bead801334e7?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's28'), 'https://images.unsplash.com/photo-1771339140258-17f090ef6007?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s29 바다 리조트 스파
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -793,10 +821,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's29'), 6, '07:00', '22:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's29'), 'adult', 'all', '성인 (비투숙)', 50000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's29'), 'child', 'all', '아동 (비투숙)', 35000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'https://images.unsplash.com/photo-1568729937315-2ef5ee9cf4f2?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'https://images.unsplash.com/photo-1776763019081-dd0b07a19846?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'https://images.unsplash.com/photo-1776763018829-ad685e621871?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'https://images.unsplash.com/photo-1757940661240-f2e8d2ff93bf?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's29'), 'https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- s30 석모 해수온천
 insert into facilities (slug, name, categories, summary, phone, website, address, lat, lng, nearest_station, station_walk_min, parking_available, parking_free, is_24h, last_entry_minutes, holiday_note, base_adult_price, bath_types, spring_water, water_type, sauna_rooms, has_private_bath, amenities, tattoo_policy, pet_policy, overnight_policy, gender_separated, mixed_bath, age_limit, data_source, prices_checked_at, hours_checked_at, last_verified_at, review_status, operating_status)
@@ -809,10 +838,11 @@ insert into business_hours (facility_id, day_of_week, open_time, close_time) val
 insert into business_hours (facility_id, day_of_week, open_time, close_time) values ((select id from facilities where slug = 's30'), 6, '07:00', '19:00');
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's30'), 'adult', 'all', '성인', 9000, 0);
 insert into prices (facility_id, audience, time_slot, label, amount, sort_order) values ((select id from facilities where slug = 's30'), 'child', 'all', '아동', 6000, 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'placeholder:exterior', 'exterior', true, '샘플 자리표시', 0);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'placeholder:bath', 'bath', false, '샘플 자리표시', 1);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'placeholder:lounge', 'lounge', false, '샘플 자리표시', 2);
-insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'placeholder:restaurant', 'restaurant', false, '샘플 자리표시', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'https://images.unsplash.com/photo-1604609165678-096d20fab1ad?auto=format&fit=crop&w=1200&q=70', 'exterior', true, '예시 사진 (Unsplash)', 0);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'https://images.unsplash.com/photo-1603077864615-538e955d1ad1?auto=format&fit=crop&w=1200&q=70', 'bath', false, '예시 사진 (Unsplash)', 1);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 2);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'https://images.unsplash.com/photo-1712659604528-b179a3634560?auto=format&fit=crop&w=1200&q=70', 'lounge', false, '예시 사진 (Unsplash)', 3);
+insert into photos (facility_id, url, tag, is_main, source, sort_order) values ((select id from facilities where slug = 's30'), 'https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=70', 'restaurant', false, '예시 사진 (Unsplash)', 4);
 
 -- 개발용 역 (공공데이터를 넣으면 이 목록은 덮어써도 됨)
 insert into stations (name, line, lat, lng) values ('서울역', '1호선', 37.5547, 126.9707) on conflict (name, line) do nothing;
