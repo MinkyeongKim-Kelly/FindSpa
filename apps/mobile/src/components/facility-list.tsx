@@ -22,10 +22,13 @@ export function FacilityList({
   /** 0건일 때 해제 제안을 계산할 필터 적용 전 목록 */
   relaxBase,
   filter,
+  empty,
 }: {
   data: Facility[];
   header?: ReactElement;
   emptyTitle?: string;
+  /** 0건일 때 보여 줄 화면을 직접 정할 때 (찜 목록 등) */
+  empty?: ReactElement;
   relaxBase?: Facility[];
   filter?: FilterState;
 }) {
@@ -35,7 +38,7 @@ export function FacilityList({
       keyExtractor={(f) => f.id}
       renderItem={({ item }) => <FacilityCard facility={item} />}
       ListHeaderComponent={header}
-      ListEmptyComponent={<EmptyResult title={emptyTitle} base={relaxBase} filter={filter} />}
+      ListEmptyComponent={empty ?? <EmptyResult title={emptyTitle} base={relaxBase} filter={filter} />}
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={styles.content}

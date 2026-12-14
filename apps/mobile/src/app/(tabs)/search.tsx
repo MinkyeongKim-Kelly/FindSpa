@@ -16,8 +16,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FacilityList } from '@/components/facility-list';
 import { FilterSortBar } from '@/components/list-toolbar';
-import { Chip, MAX_FONT_SCALE, Row, T } from '@/components/ui';
-import { Radius, Spacing, useColors } from '@/constants/theme';
+import { Chip, EmptyState, Icon, MAX_FONT_SCALE, Row, T, type IconName } from '@/components/ui';
+import { Radius, Spacing, cardShadow, useColors, useIsDark } from '@/constants/theme';
 import { useAppStore } from '@/store/app-store';
 
 /** 역으로 검색할 때 보여줄 반경 */
@@ -29,17 +29,26 @@ interface Submitted {
   station?: LatLng;
 }
 
-const SUGGESTION_ICON: Record<Suggestion['type'], string> = {
-  facility: '시설',
-  station: '역',
-  region: '지역',
+const SUGGESTION_ICON: Record<Suggestion['type'], { icon: IconName; label: string }> = {
+  facility: { icon: 'business-outline', label: '시설' },
+  station: { icon: 'train-outline', label: '역' },
+  region: { icon: 'location-outline', label: '지역' },
 };
+
+const EXAMPLES: { q: string; icon: IconName }[] = [
+  { q: '강남역', icon: 'train-outline' },
+  { q: '온천', icon: 'water-outline' },
+  { q: '마포구', icon: 'location-outline' },
+  { q: '찜질방', icon: 'flame-outline' },
+];
 
 export default function SearchScreen() {
   const c = useColors();
+  const dark = useIsDark();
   const store = useAppStore();
   const { facilities, stations, filter, sort, recentSearches } = store;
   const [text, setText] = useState('');
+  const [focused, setFocused] = useState(false);
   const [submitted, setSubmitted] = useState<Submitted | null>(null);
 
   const typing = text.trim().length > 0 && text !== submitted?.label;
@@ -102,9 +111,13 @@ export default function SearchScreen() {
   return (
     <SafeAreaView style={[styles.flex, { backgroundColor: c.background }]} edges={['top']}>
       <View style={styles.inputRow}>
-        <TextInput
+        <View style={[styles.inputBox, { backgroundColor: c.surface, borderColor: focused ? c.tint : c.border }, cardShadow(dark)]}>
+          <Icon name="search" size={18} color={c.tint} />
+          <TextInput
           value={text}
           onChangeText={setText}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           onSubmitEditing={() => submitText(text)}
           placeholder="시설명, 지역, 역 이름"
           placeholderTextColor={c.textSecondary}
@@ -112,13 +125,14 @@ export default function SearchScreen() {
           autoCorrect={false}
           accessibilityLabel="검색어 입력"
           maxFontSizeMultiplier={MAX_FONT_SCALE}
-          style={[styles.input, { backgroundColor: c.backgroundElement, color: c.text }]}
+          style={[styles.input, { color: c.text }]}
         />
-        {text.length > 0 && (
-          <Pressable onPress={clear} accessibilityRole="button" accessibilityLabel="검색어 지우기" hitSlop={8}>
-            <T secondary>취소</T>
-          </Pressable>
-        )}
+          {text.length > 0 && (
+            <Pressable onPress={clear} accessibilityRole="button" accessibilityLabel="검색어 지우기" hitSlop={8}>
+              <Icon name="close-circle" size={18} color={c.textSecondary} />
+            </Pressable>
+          )}
+        </View>
       </View>
 
       {typing ? (
@@ -131,10 +145,11 @@ export default function SearchScreen() {
               onPress={() => onSuggestion(item)}
               accessibilityRole="button"
               style={({ pressed }) => [styles.suggestion, { borderBottomColor: c.border }, pressed && styles.pressed]}>
-              <View style={[styles.badge, { backgroundColor: c.backgroundElement }]}>
-                <T variant="caption" secondary>
-                  {SUGGESTION_ICON[item.type]}
-                </T>
+              <View
+                style={[styles.badge, { backgroundColor: c.tintSoft }]}
+                accessible
+                accessibilityLabel={SUGGESTION_ICON[item.type].label}>
+                <Icon name={SUGGESTION_ICON[item.type].icon} size={18} color={c.tint} />
               </View>
               <View style={styles.flex}>
                 <T>{item.label}</T>
@@ -147,9 +162,11 @@ export default function SearchScreen() {
             </Pressable>
           )}
           ListEmptyComponent={
-            <T secondary style={styles.padded}>
-              일치하는 시설·역·지역이 없어요. 검색 버튼을 누르면 주소까지 찾아봐요.
-            </T>
+            <EmptyState
+              icon="search-outline"
+              title="일치하는 시설·역·지역이 없어요"
+              message="키보드의 검색 버튼을 누르면 주소까지 찾아봐요."
+            />
           }
         />
       ) : submitted ? (
@@ -172,7 +189,10 @@ export default function SearchScreen() {
       ) : (
         <View style={styles.padded}>
           <View style={styles.recentHeader}>
-            <T variant="heading">최근 검색어</T>
+            <View style={styles.titleRow}>
+              <Icon name="time-outline" size={18} color={c.tint} />
+              <T variant="heading">최근 검색어</T>
+            </View>
             {recentSearches.length > 0 && (
               <Pressable onPress={store.clearRecentSearches} accessibilityRole="button" hitSlop={8}>
                 <T variant="small" secondary>
@@ -186,7 +206,7 @@ export default function SearchScreen() {
           ) : (
             <Row>
               {recentSearches.map((q) => (
-                <View key={q} style={[styles.recentChip, { backgroundColor: c.backgroundElement }]}>
+                <View key={q} style={[styles.recentChip, { backgroundColor: c.surface, borderColor: c.border }]}>
                   <Pressable onPress={() => submitText(q)} accessibilityRole="button">
                     <T variant="small">{q}</T>
                   </Pressable>
@@ -195,20 +215,19 @@ export default function SearchScreen() {
                     accessibilityRole="button"
                     accessibilityLabel={`${q} 삭제`}
                     hitSlop={8}>
-                    <T variant="small" secondary>
-                      ✕
-                    </T>
+                    <Icon name="close" size={14} color={c.textSecondary} />
                   </Pressable>
                 </View>
               ))}
             </Row>
           )}
-          <T variant="heading" style={styles.examplesTitle}>
-            이렇게 찾아보세요
-          </T>
+          <View style={[styles.titleRow, styles.examplesTitle]}>
+            <Icon name="bulb-outline" size={18} color={c.tint} />
+            <T variant="heading">이렇게 찾아보세요</T>
+          </View>
           <Row>
-            {['강남역', '온천', '마포구', '찜질방'].map((q) => (
-              <Chip key={q} label={q} onPress={() => submitText(q)} />
+            {EXAMPLES.map((e) => (
+              <Chip key={e.q} label={e.q} icon={e.icon} onPress={() => submitText(e.q)} />
             ))}
           </Row>
         </View>
@@ -226,13 +245,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.four,
     paddingVertical: Spacing.two,
   },
-  input: {
+  inputBox: {
     flex: 1,
-    fontSize: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
     paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.three,
-    borderRadius: Radius.medium,
+    minHeight: 52,
+    borderRadius: Radius.large,
+    borderWidth: StyleSheet.hairlineWidth,
   },
+  input: { flex: 1, fontSize: 16, paddingVertical: Spacing.three, outlineWidth: 0 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   suggestion: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -242,7 +266,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   pressed: { opacity: 0.6 },
-  badge: { paddingHorizontal: Spacing.two, paddingVertical: 2, borderRadius: Radius.small },
+  badge: { width: 38, height: 38, borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center' },
   padded: { padding: Spacing.four, gap: Spacing.three },
   hPad: { paddingHorizontal: Spacing.four },
   resultHeader: { gap: Spacing.two, paddingVertical: Spacing.two },
@@ -254,6 +278,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
     borderRadius: Radius.pill,
+    borderWidth: 1,
   },
   examplesTitle: { marginTop: Spacing.four },
 });
