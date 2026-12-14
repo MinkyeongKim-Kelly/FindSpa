@@ -2,6 +2,7 @@
 // 앱과 관리자 웹이 같은 변환을 쓰도록 여기 한 곳에만 둔다.
 // DB 스키마: supabase/001_schema.sql
 
+import { rowToNotice, type Notice, type NoticeRow } from './ops';
 import type {
   Amenity,
   BathType,
@@ -223,4 +224,10 @@ export async function fetchFacilities(cfg: SupabaseConfig): Promise<Facility[]> 
 export async function fetchStations(cfg: SupabaseConfig): Promise<Station[]> {
   const rows = await restGet<StationRow[]>(cfg, `stations?select=${STATION_SELECT}&order=name`);
   return rows.map(rowToStation);
+}
+
+/** 게시된 공지. 공지는 공개 데이터라 로그인 없이 읽는다 (DB 접근 규칙이 게시된 것만 보여 줌) */
+export async function fetchNotices(cfg: SupabaseConfig): Promise<Notice[]> {
+  const rows = await restGet<NoticeRow[]>(cfg, 'notices?select=*&is_published=eq.true&order=published_at.desc');
+  return rows.map(rowToNotice);
 }

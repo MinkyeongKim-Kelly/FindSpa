@@ -139,3 +139,45 @@ export function formatDateTime(iso: string | null | undefined): string {
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
+
+// ---------- 공지 (앱) ----------
+
+/** 개발용 샘플 공지. 키가 없을 때 앱과 관리자 웹이 함께 쓴다 */
+export const SAMPLE_NOTICES: Notice[] = [
+  {
+    id: 'n1',
+    title: 'Fand Spa 서비스를 시작합니다',
+    body: '수도권 찜질방·스파·온천·목욕탕 정보를 한곳에서 찾아보세요.\n\n영업 중인 곳만 보기, 편의시설 필터, 찜 기능을 쓸 수 있어요. 틀린 정보가 보이면 시설 화면 아래의 "정보 수정 제안"으로 알려 주세요.',
+    isPublished: true,
+    publishedAt: '2026-12-01T00:00:00.000Z',
+    createdAt: '2026-11-30T09:00:00.000Z',
+  },
+  {
+    id: 'n2',
+    title: '연말연시 영업시간 안내',
+    body: '12월 31일과 1월 1일은 시설마다 영업시간이 다를 수 있어요. 방문 전에 시설에 전화로 확인해 주세요.',
+    isPublished: true,
+    publishedAt: '2026-12-10T00:00:00.000Z',
+    createdAt: '2026-12-09T09:00:00.000Z',
+  },
+  {
+    id: 'n3',
+    title: '(작성 중) 새 기능 안내',
+    body: '관리자 화면에서만 보이는 게시 전 공지입니다.',
+    isPublished: false,
+    publishedAt: null,
+    createdAt: '2026-12-12T09:00:00.000Z',
+  },
+];
+
+/** 이용자에게 보여 줄 공지: 게시된 것만, 최근 게시 순 */
+export function publishedNotices(list: Notice[]): Notice[] {
+  return list
+    .filter((n) => n.isPublished)
+    .sort((a, b) => (b.publishedAt ?? b.createdAt).localeCompare(a.publishedAt ?? a.createdAt));
+}
+
+/** 마지막으로 공지 목록을 본 뒤 새로 게시된 공지 수 (처음이면 전부 새 공지) */
+export function countNewNotices(list: Notice[], lastSeenAt: string | null): number {
+  return publishedNotices(list).filter((n) => !lastSeenAt || (n.publishedAt ?? n.createdAt) > lastSeenAt).length;
+}

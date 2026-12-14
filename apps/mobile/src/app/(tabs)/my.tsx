@@ -40,7 +40,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 
 export default function MyScreen() {
   const c = useColors();
-  const { recentViews, favorites, locationStatus, usingDeviceLocation, refreshLocation } = useAppStore();
+  const { recentViews, favorites, locationStatus, usingDeviceLocation, refreshLocation, newNoticeCount } = useAppStore();
 
   const locationText =
     locationStatus === 'granted'
@@ -75,7 +75,11 @@ export default function MyScreen() {
 
         <Group title="고객 지원">
           <MenuItem label="정보 수정 제안" onPress={() => comingSoon('정보 수정 제안')} />
-          <MenuItem label="공지사항" onPress={() => comingSoon('공지사항')} />
+          <MenuItem
+            label="공지사항"
+            value={newNoticeCount > 0 ? `새 공지 ${newNoticeCount} ›` : undefined}
+            onPress={() => router.push('/notices')}
+          />
           <MenuItem label="1:1 문의" onPress={() => comingSoon('1:1 문의')} />
         </Group>
 

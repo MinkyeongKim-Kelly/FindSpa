@@ -23,6 +23,8 @@ function RootStack() {
       <Stack.Screen name="gallery/[id]" options={{ title: '사진' }} />
       <Stack.Screen name="filter" options={{ title: '필터', presentation: 'modal' }} />
       <Stack.Screen name="recent" options={{ title: '최근 본 시설' }} />
+      <Stack.Screen name="notices" options={{ title: '공지사항' }} />
+      <Stack.Screen name="notice/[id]" options={{ title: '공지사항' }} />
     </Stack>
   );
 }

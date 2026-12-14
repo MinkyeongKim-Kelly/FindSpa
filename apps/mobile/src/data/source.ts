@@ -5,10 +5,14 @@
 
 import {
   SAMPLE_FACILITIES,
+  SAMPLE_NOTICES,
   SAMPLE_STATIONS,
   fetchFacilities,
+  fetchNotices,
   fetchStations,
+  publishedNotices,
   type Facility,
+  type Notice,
   type Station,
   type SupabaseConfig,
 } from '@fandspa/shared';
@@ -28,4 +32,9 @@ export async function loadFacilities(): Promise<Facility[]> {
 
 export async function loadStations(): Promise<Station[]> {
   return config ? fetchStations(config) : SAMPLE_STATIONS;
+}
+
+/** 게시된 공지 (최근 순). 공지는 공개 데이터라 로그인 없이 읽는다 */
+export async function loadNotices(): Promise<Notice[]> {
+  return publishedNotices(config ? await fetchNotices(config) : SAMPLE_NOTICES);
 }

@@ -3,6 +3,7 @@
 
 import {
   ALL_SAMPLE_FACILITIES,
+  SAMPLE_NOTICES,
   noticePublishedAt,
   type Facility,
   type Inquiry,
@@ -32,12 +33,8 @@ function sampleReports(): Report[] {
   ];
 }
 
-function sampleNotices(): Notice[] {
-  return [
-    { id: 'n1', title: 'Fand Spa 서비스를 시작합니다', body: '수도권 찜질방·스파·온천 정보를 한곳에서 찾아보세요.', isPublished: true, publishedAt: daysAgo(14), createdAt: daysAgo(15) },
-    { id: 'n2', title: '연말 영업시간 안내 (작성 중)', body: '시설마다 연말 영업시간이 다를 수 있습니다.', isPublished: false, publishedAt: null, createdAt: daysAgo(1) },
-  ];
-}
+/** 공지 샘플은 앱과 같은 것을 쓴다 (packages/shared/src/ops.ts) */
+const sampleNotices = (): Notice[] => structuredClone(SAMPLE_NOTICES);
 
 function sampleInquiries(): Inquiry[] {
   return [

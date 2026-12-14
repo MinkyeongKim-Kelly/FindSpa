@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { decodeCsvBytes } from './csv';
 import { parseNaverGeocode } from './geocode';
-import { noticePublishedAt, rowToReport } from './ops';
+import { SAMPLE_NOTICES, countNewNotices, noticePublishedAt, publishedNotices, rowToReport } from './ops';
 
 describe('parseNaverGeocode', () => {
   it('위도=y, 경도=x 로 읽고 한국 밖·이상한 값은 버린다', () => {
@@ -55,5 +55,17 @@ describe('rowToReport', () => {
     });
     expect(r.facilityName).toBeNull();
     expect(r.status).toBe('pending');
+  });
+});
+
+describe('공지 (앱)', () => {
+  it('게시된 공지만 최근 순으로', () => {
+    expect(publishedNotices(SAMPLE_NOTICES).map((n) => n.id)).toEqual(['n2', 'n1']);
+  });
+
+  it('마지막으로 본 시각 뒤에 게시된 공지만 새 공지', () => {
+    expect(countNewNotices(SAMPLE_NOTICES, null)).toBe(2);
+    expect(countNewNotices(SAMPLE_NOTICES, '2026-12-05T00:00:00.000Z')).toBe(1);
+    expect(countNewNotices(SAMPLE_NOTICES, '2026-12-10T00:00:00.000Z')).toBe(0);
   });
 });
