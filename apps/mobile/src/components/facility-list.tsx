@@ -12,8 +12,8 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import { Spacing } from '@/constants/theme';
 import { useAppStore } from '@/store/app-store';
 
-import { FacilityCard } from './facility-card';
-import { Chip, Row, T } from './ui';
+import { FacilityCard, FacilityCardSkeleton } from './facility-card';
+import { Chip, EmptyState, Row } from './ui';
 
 export function FacilityList({
   data,
@@ -22,12 +22,18 @@ export function FacilityList({
   /** 0건일 때 해제 제안을 계산할 필터 적용 전 목록 */
   relaxBase,
   filter,
+  empty,
+  loading,
 }: {
   data: Facility[];
   header?: ReactElement;
   emptyTitle?: string;
+  /** 0건일 때 보여 줄 화면을 직접 정할 때 (찜 목록 등) */
+  empty?: ReactElement;
   relaxBase?: Facility[];
   filter?: FilterState;
+  /** 데이터를 받는 중이면 스켈레톤 카드 */
+  loading?: boolean;
 }) {
   return (
     <FlatList
@@ -35,9 +41,19 @@ export function FacilityList({
       keyExtractor={(f) => f.id}
       renderItem={({ item }) => <FacilityCard facility={item} />}
       ListHeaderComponent={header}
-      ListEmptyComponent={<EmptyResult title={emptyTitle} base={relaxBase} filter={filter} />}
+      ListEmptyComponent={
+        loading ? (
+          <View>
+            <FacilityCardSkeleton />
+            <FacilityCardSkeleton />
+          </View>
+        ) : (
+          (empty ?? <EmptyResult title={emptyTitle} base={relaxBase} filter={filter} />)
+        )
+      }
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.content}
     />
   );
 }
@@ -55,11 +71,10 @@ function EmptyResult({
   const suggestions = base && filter ? suggestRelaxations(base, filter, { origin }) : [];
 
   return (
-    <View style={styles.empty}>
-      <T variant="heading">{title}</T>
+    <View>
+      <EmptyState icon={filter ? 'search-outline' : 'leaf-outline'} title={title} message={filter ? '조건을 줄여 보세요.' : undefined} />
       {filter ? (
         <>
-          <T secondary>조건을 줄여 보세요.</T>
           {suggestions.length > 0 && (
             <Row style={styles.center}>
               {suggestions.map((s) => (
@@ -78,6 +93,7 @@ function EmptyResult({
 }
 
 const styles = StyleSheet.create({
-  empty: { alignItems: 'center', padding: Spacing.six, gap: Spacing.three },
-  center: { justifyContent: 'center' },
+  // 아래쪽은 떠 있는 지도 버튼에 가리지 않게 넉넉히
+  content: { paddingTop: Spacing.one, paddingBottom: 96 },
+  center: { justifyContent: 'center', paddingHorizontal: Spacing.four, marginTop: -Spacing.five },
 });

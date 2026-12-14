@@ -1,0 +1,36 @@
+# 코드를 올릴 때마다 자동 검사: 테스트, 타입 검사, 린트, 관리자 웹·앱 빌드, DB SQL 검사
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 공통 로직 테스트
+        run: npm test
+      - name: 타입 검사
+        run: npm run typecheck
+      - name: 린트
+        run: npm run lint
+      - name: 관리자 웹 빌드
+        run: npm run admin:build
+      - name: 앱 빌드 (웹으로 내보내기)
+        run: npm run mobile:build
+      - name: DB SQL 검사
+        run: npm run db:check
+      - name: 시드 SQL·합친 설치 SQL(setup_all.sql) 최신 여부
+        run: |
+          npm run seed:sql
+          npm run db:bundle
+          git diff --exit-code supabase/ || (echo "샘플 데이터나 SQL 을 고쳤다면 npm run seed:sql 과 npm run db:bundle 을 실행해 결과를 함께 올리세요" && exit 1)

@@ -69,7 +69,7 @@ export default function GalleryScreen() {
             maximumZoomScale={3}
             minimumZoomScale={1}
             centerContent>
-            <PhotoView photo={p} style={{ width, height: Math.min(width * 0.75, height * 0.6) }} />
+            <PhotoView photo={p} seed={f.id} style={{ width, height: Math.min(width * 0.75, height * 0.6) }} />
           </ScrollView>
         ))}
       </ScrollView>

@@ -14,3 +14,7 @@ out/
 
 # 공공데이터 원본 (용량이 크고 다시 받을 수 있음)
 data/raw/
+
+# Next.js 가 자동으로 만드는 파일
+next-env.d.ts
+*.tsbuildinfo

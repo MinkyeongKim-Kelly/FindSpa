@@ -2,10 +2,12 @@
 
 import {
   EMPTY_FILTER,
+  countNewNotices,
   SEOUL_CITY_HALL,
   type Facility,
   type FilterState,
   type LatLng,
+  type Notice,
   type SortKey,
   type Station,
 } from '@fandspa/shared';
@@ -20,7 +22,7 @@ import {
   type ReactNode,
 } from 'react';
 
-import { loadFacilities, loadStations } from '@/data/source';
+import { loadFacilities, loadNotices, loadStations } from '@/data/source';
 
 import { loadValue, saveValue } from './persist';
 
@@ -31,6 +33,11 @@ export type LocationStatus = 'unknown' | 'granted' | 'denied';
 
 interface AppState {
   ready: boolean;
+  /** 시설 데이터를 처음 받는 중 (스켈레톤 표시용) */
+  loading: boolean;
+  /** 서버에서 시설을 못 불러왔을 때 안내 문구. 정상이면 null */
+  loadError: string | null;
+  reloadData: () => Promise<void>;
   facilities: Facility[];
   stations: Station[];
   getFacility: (id: string) => Facility | undefined;
@@ -54,6 +61,13 @@ interface AppState {
   addRecentView: (id: string) => void;
   clearRecentViews: () => void;
 
+  /** 게시된 공지 (최근 순). 못 불러오면 빈 목록 */
+  notices: Notice[];
+  /** 공지 목록을 마지막으로 본 뒤 새로 올라온 공지 수 */
+  newNoticeCount: number;
+  markNoticesSeen: () => void;
+  reloadNotices: () => Promise<void>;
+
   recentSearches: string[];
   addRecentSearch: (q: string) => void;
   removeRecentSearch: (q: string) => void;
@@ -64,6 +78,8 @@ const AppContext = createContext<AppState | null>(null);
 
 export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [stations, setStations] = useState<Station[]>([]);
   const [deviceLocation, setDeviceLocation] = useState<LatLng | null>(null);
@@ -73,30 +89,55 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recentViews, setRecentViews] = useState<string[]>([]);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const [notices, setNotices] = useState<Notice[]>([]);
+  const [noticesSeenAt, setNoticesSeenAt] = useState<string | null>(null);
+
+  // 공지는 앱 사용에 꼭 필요하지 않아서, 못 불러와도 시설 화면은 그대로 쓴다
+  const reloadNotices = useCallback(async () => {
+    try {
+      setNotices(await loadNotices());
+    } catch (e) {
+      console.warn('공지 불러오기 실패', e);
+    }
+  }, []);
+
+  // 시설·역 데이터 불러오기. 서버 오류가 나도 앱이 멈추지 않게 안내 문구만 남긴다
+  const reloadData = useCallback(async () => {
+    try {
+      const [fs, ss] = await Promise.all([loadFacilities(), loadStations()]);
+      setFacilities(fs);
+      setStations(ss);
+      setLoadError(null);
+    } catch (e) {
+      console.warn('시설 데이터 불러오기 실패', e);
+      setLoadError('시설 정보를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+    }
+  }, []);
 
   // 처음 켤 때 저장된 값과 시설 데이터를 불러온다
   useEffect(() => {
     (async () => {
-      const [fs, ss, savedFilter, savedSort, favs, views, searches] = await Promise.all([
-        loadFacilities(),
-        loadStations(),
+      const [savedFilter, savedSort, favs, views, searches, seenAt] = await Promise.all([
         loadValue<FilterState>('filter', EMPTY_FILTER),
         loadValue<SortKey>('sort', 'distance'),
         loadValue<string[]>('favorites', []),
         loadValue<string[]>('recentViews', []),
         loadValue<string[]>('recentSearches', []),
+        loadValue<string | null>('noticesSeenAt', null),
       ]);
-      setFacilities(fs);
-      setStations(ss);
       // 저장된 필터에 새 항목이 생겨도 깨지지 않도록 기본값과 합친다
       setFilterState({ ...EMPTY_FILTER, ...savedFilter });
       setSortState(savedSort);
       setFavorites(favs);
       setRecentViews(views);
       setRecentSearches(searches);
+      setNoticesSeenAt(seenAt);
+      // 저장된 값만 읽으면 화면을 먼저 보여 주고, 시설 데이터는 스켈레톤을 띄운 채 받는다
       setReady(true);
+      await Promise.all([reloadData(), reloadNotices()]);
+      setLoading(false);
     })();
-  }, []);
+  }, [reloadData, reloadNotices]);
 
   const refreshLocation = useCallback(async () => {
     try {
@@ -167,6 +208,15 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  // 본 시점은 '가장 최근 공지의 게시 시각'으로 저장한다 (서버와 같은 시간 표기끼리 비교하기 위해)
+  const markNoticesSeen = useCallback(() => {
+    const newest = notices[0];
+    if (!newest) return;
+    const at = newest.publishedAt ?? newest.createdAt;
+    setNoticesSeenAt(at);
+    saveValue('noticesSeenAt', at);
+  }, [notices]);
+
   const clearRecentSearches = useCallback(() => {
     setRecentSearches([]);
     saveValue('recentSearches', []);
@@ -174,6 +224,9 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
 
   const value: AppState = {
     ready,
+    loading,
+    loadError,
+    reloadData,
     facilities,
     stations,
     getFacility: (id) => byId.get(id),
@@ -191,6 +244,10 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     recentViews,
     addRecentView,
     clearRecentViews,
+    notices,
+    newNoticeCount: countNewNotices(notices, noticesSeenAt),
+    markNoticesSeen,
+    reloadNotices,
     recentSearches,
     addRecentSearch,
     removeRecentSearch,
