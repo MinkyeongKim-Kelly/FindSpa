@@ -40,8 +40,13 @@ export interface AdminApi {
   // ---- 시설 ----
   listFacilities(): Promise<Facility[]>;
   getFacility(id: string): Promise<Facility | null>;
-  /** 등록·수정. 저장된 시설 id 를 돌려준다 */
-  saveFacility(f: Facility): Promise<string>;
+  /**
+   * 등록·수정. 저장된 시설 id 를 돌려준다.
+   * uploaded: 이번 편집 중 새로 올린 사진 주소. 저장 후 쓰이지 않는 사진 파일은 저장소에서 지운다
+   */
+  saveFacility(f: Facility, uploaded?: string[]): Promise<string>;
+  /** 저장하지 않고 나갈 때, 이번 편집 중 올린 사진 파일을 지운다 */
+  discardUploads(urls: string[]): Promise<void>;
   updateStatus(id: string, patch: StatusPatch): Promise<void>;
   deleteFacility(id: string): Promise<void>;
   /** 사진 파일을 올리고 주소(URL)를 돌려준다 */

@@ -3,13 +3,16 @@
 
 import {
   FACILITY_SELECT,
+  PHOTO_BUCKET,
   REPORT_SELECT,
   facilityToSavePayload,
   noticePublishedAt,
+  photoFilesToDelete,
   rowToFacility,
   rowToInquiry,
   rowToNotice,
   rowToReport,
+  storagePathFromUrl,
   type FacilityRow,
   type InquiryRow,
   type NoticeRow,
@@ -19,8 +22,6 @@ import { createClient, type PostgrestError, type SupabaseClient } from '@supabas
 
 import type { AdminApi } from './api-types';
 import { resizeImage } from './image';
-
-export const PHOTO_BUCKET = 'facility-photos';
 
 /** DB 오류를 관리자가 이해할 수 있는 문장으로 */
 function fail(error: PostgrestError | Error | null): never {
@@ -35,13 +36,6 @@ function fail(error: PostgrestError | Error | null): never {
     throw new Error('사진 저장소가 없습니다. Supabase SQL Editor 에서 supabase/003_admin.sql 을 실행하세요.');
   }
   throw new Error(msg);
-}
-
-/** 공개 사진 주소에서 저장소 안의 파일 경로를 꺼낸다. 우리 저장소 사진이 아니면 null */
-function storagePath(url: string): string | null {
-  const marker = `/storage/v1/object/public/${PHOTO_BUCKET}/`;
-  const at = url.indexOf(marker);
-  return at < 0 ? null : decodeURIComponent(url.slice(at + marker.length));
 }
 
 export function createSupabaseApi(url: string, key: string): AdminApi {
@@ -99,10 +93,23 @@ export function createSupabaseApi(url: string, key: string): AdminApi {
       if (error) fail(error);
       return data ? rowToFacility(data as unknown as FacilityRow) : null;
     },
-    async saveFacility(f) {
+    async saveFacility(f, uploaded = []) {
+      // 저장 전 사진 목록 (빠진 사진 파일을 지우기 위해)
+      let before: string[] = [];
+      if (f.id) {
+        const { data } = await sb().from('photos').select('url').eq('facility_id', f.id);
+        before = (data ?? []).map((p) => p.url as string);
+      }
       const { data, error } = await sb().rpc('save_facility', { payload: facilityToSavePayload(f) });
       if (error) fail(error);
+      // 저장소 정리는 실패해도 시설 저장은 이미 끝났으므로 무시 (남은 파일은 용량만 차지)
+      const stale = photoFilesToDelete(before, f.photos.map((p) => p.url), uploaded);
+      if (stale.length) await sb().storage.from(PHOTO_BUCKET).remove(stale).catch(() => {});
       return data as string;
+    },
+    async discardUploads(urls) {
+      const paths = photoFilesToDelete(urls, []);
+      if (paths.length) await sb().storage.from(PHOTO_BUCKET).remove(paths).catch(() => {});
     },
     async updateStatus(id, patch) {
       const row: Record<string, string> = {};
@@ -116,7 +123,7 @@ export function createSupabaseApi(url: string, key: string): AdminApi {
       const { error } = await sb().from('facilities').delete().eq('id', id);
       if (error) fail(error);
       // 우리 저장소에 올린 사진 파일도 정리 (실패해도 시설 삭제는 이미 끝났으므로 무시)
-      const paths = (photos ?? []).map((p) => storagePath(p.url)).filter((p): p is string => !!p);
+      const paths = (photos ?? []).map((p) => storagePathFromUrl(p.url)).filter((p): p is string => !!p);
       if (paths.length) await sb().storage.from(PHOTO_BUCKET).remove(paths);
     },
     async uploadPhoto(file) {

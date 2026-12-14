@@ -234,3 +234,32 @@ export function facilityToSavePayload(f: Facility, slug: string | null = null): 
     photos: f.photos.map((p, i) => ({ url: p.url, tag: p.tag, is_main: p.isMain, sort_order: i })),
   };
 }
+
+// ---------- 사진 파일 정리 ----------
+
+/** 관리자 웹이 사진을 올리는 Supabase 저장소 버킷 (supabase/003_admin.sql) */
+export const PHOTO_BUCKET = 'facility-photos';
+
+/**
+ * 공개 사진 주소에서 저장소 안의 파일 경로를 꺼낸다.
+ * 우리 저장소에 올린 사진이 아니면(외부 주소·샘플 자리표시) null — 지우면 안 되는 파일.
+ */
+export function storagePathFromUrl(url: string, bucket: string = PHOTO_BUCKET): string | null {
+  const marker = `/storage/v1/object/public/${bucket}/`;
+  const at = url.indexOf(marker);
+  if (at < 0) return null;
+  const path = decodeURIComponent(url.slice(at + marker.length).split(/[?#]/)[0]);
+  return path || null;
+}
+
+/**
+ * 저장 후 지워도 되는 사진 파일 경로.
+ * - before: 저장 전 DB에 있던 사진 주소
+ * - after: 이번에 저장한 사진 주소
+ * - uploaded: 이번 편집 중에 새로 올린 사진 주소 (올렸다가 빼면 DB에 한 번도 안 들어간 파일이 남음)
+ */
+export function photoFilesToDelete(before: string[], after: string[], uploaded: string[] = []): string[] {
+  const keep = new Set(after);
+  const gone = [...before, ...uploaded].filter((u) => !keep.has(u));
+  return [...new Set(gone.map((u) => storagePathFromUrl(u)).filter((p): p is string => !!p))];
+}

@@ -121,6 +121,9 @@ export const sampleApi: AdminApi = {
       facilities().filter((f) => f.id !== id),
     );
   },
+  async discardUploads() {
+    // 샘플 모드 사진은 시설 데이터 안에만 있어서 따로 지울 파일이 없다
+  },
   async uploadPhoto(file) {
     // 브라우저 저장 공간(약 5MB)이 작아서 작게 줄여 글자(data URL)로 저장
     return blobToDataUrl(await resizeImage(file, 640, 0.7));

@@ -26,7 +26,7 @@ import {
   type PolicyValue,
   type PriceItem,
 } from '@fandspa/shared';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { api } from '@/lib/api';
 import { confirmPublish } from '@/lib/confirm';
@@ -150,6 +150,15 @@ export default function FacilityForm({
   const [geo, setGeo] = useState<{ busy: boolean; error?: string; candidates?: GeocodeCandidate[] }>({ busy: false });
   const [uploading, setUploading] = useState(0);
   const [photoUrl, setPhotoUrl] = useState('');
+  // 이번 편집 중 올린 사진. 저장하면 쓰이지 않는 파일만 지우고, 저장 없이 나가면 모두 지운다
+  const uploadedRef = useRef<string[]>([]);
+  const savedRef = useRef(false);
+  useEffect(
+    () => () => {
+      if (!savedRef.current && uploadedRef.current.length) api.discardUploads(uploadedRef.current);
+    },
+    [],
+  );
 
   const issues: FieldIssue[] = useMemo(() => (tried ? validateFacility(f) : []), [tried, f]);
   const dirty = useMemo(() => JSON.stringify(f) !== JSON.stringify(initial), [f, initial]);
@@ -229,7 +238,9 @@ export default function FacilityForm({
     try {
       for (const file of Array.from(files)) {
         if (!file.type.startsWith('image/')) throw new Error(`${file.name}: 사진 파일이 아닙니다`);
-        addPhotos([await api.uploadPhoto(file)]);
+        const url = await api.uploadPhoto(file);
+        uploadedRef.current.push(url);
+        addPhotos([url]);
         setUploading((n) => n - 1);
       }
     } catch (e) {
@@ -257,7 +268,8 @@ export default function FacilityForm({
     if (f.reviewStatus === 'published' && initial.reviewStatus !== 'published' && !confirmPublish(f)) return;
     setSaving(true);
     try {
-      const id = await api.saveFacility(f);
+      const id = await api.saveFacility(f, uploadedRef.current);
+      savedRef.current = true;
       onSaved(id);
     } catch (e) {
       setSaveError((e as Error).message);
